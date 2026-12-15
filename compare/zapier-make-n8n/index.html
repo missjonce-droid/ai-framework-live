@@ -63,6 +63,10 @@
   th, td { border:1px solid #2B2718; padding:10px 12px; text-align:left; vertical-align:top; color:#D8D2C4; line-height:1.45; }
   th { color:#F0CE7E; background:#141311; }
   td:first-child { color:#F4F1EA; font-weight:bold; white-space:nowrap; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:28px 0; }
+  .card { background:#141311; border:1px solid #2B2718; padding:20px; }
+  .card h3 { color:#F0CE7E; font-size:19px; margin:0 0 8px; }
+  .card p { font-size:15px; margin:0; font-family: Arial, sans-serif; line-height:1.55; }
   .cta { background:#141311; padding:28px; margin-top:40px; text-align:center; }
   .cta p { margin:0 0 16px; }
   .cta a { display:inline-block; color:#1A1206; background:linear-gradient(#F0CE7E,#C2913B); padding:12px 24px; text-decoration:none; font-family: Arial, sans-serif; font-weight:bold; border-radius:4px; margin:4px; }
@@ -75,39 +79,40 @@
   <p class="home"><a href="https://ai-framework.io/">← AI Framework home</a></p>
   <p class="kicker">AI Framework · Comparison · December 2026</p>
   <h1>Engines run the work. <span>Blueprints decide what work to run.</span></h1>
-  <p class="lede">Zapier, Make, and n8n are automation engines. AI Framework is where you choose the right AI tools, build a practical system for a goal, save it, publish it, and verify what AI assistants say about your business. Different jobs — and they work well together.</p>
+  <p class="lede">Zapier, Make, and n8n run automations. AI Framework helps you pick the right AI tools, build the system, save it, publish it — and check what AI says about your business.</p>
 
-  <div class="note"><strong>The short answer:</strong> if you already know exactly which apps to connect and just need automations to run, pick an engine. If you are deciding which AI tools to use, designing a system, reusing it across a team or clients, or checking what ChatGPT and other assistants tell customers about you, that is AI Framework's job. Most businesses end up using both: AI Framework to design and verify, an engine to execute.</div>
+  <div class="note"><strong>Short answer:</strong> know exactly what to connect? Use an engine. Deciding what to build, reusing it, or verifying what AI tells your customers? That's AI Framework. Most people use both.</div>
 
-  <h2>Side by side</h2>
   <div class="tablewrap">
   <table>
     <tr><th></th><th>AI Framework</th><th>Zapier</th><th>Make</th><th>n8n</th></tr>
-    <tr><td>What it is</td><td>Blueprint and verification layer for AI systems</td><td>Automation engine</td><td>Visual automation engine</td><td>Workflow automation, cloud or self-hosted</td></tr>
-    <tr><td>Runs automations for you</td><td>No — it designs the system; engines run it</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-    <tr><td>Helps you choose AI tools</td><td>Yes — directory of 11,147 tools plus a builder matched to your goal</td><td>App catalog for connections</td><td>App catalog for connections</td><td>Node catalog for connections</td></tr>
-    <tr><td>Saved systems and workspaces</td><td>Yes — save frameworks, favorites sync on paid plans</td><td>Saved Zaps</td><td>Saved scenarios</td><td>Saved workflows</td></tr>
-    <tr><td>Publish and share your system</td><td>Yes — AI Pages, and others can Steel your system with credit</td><td>Templates</td><td>Templates</td><td>Workflow templates</td></tr>
-    <tr><td>Checks what AI says about your business</td><td>Yes — AI Answer Audits, correction, and monthly re-checks</td><td>No</td><td>No</td><td>No</td></tr>
-    <tr><td>Playbooks and prompts</td><td>100 AI Business Playbooks, free Prompt Lab</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><td>Free plan</td><td>Yes</td><td>Yes — 100 tasks/month</td><td>Yes — 1,000 credits/month</td><td>Self-hosted Community edition is free; cloud has a 14-day trial</td></tr>
-    <tr><td>Paid plans start</td><td>Pro $29/month; Business $99/month; Agency $299/month</td><td>Professional from $19.99/month billed yearly</td><td>Core from $12/month billed yearly (US pricing)</td><td>Cloud Starter €20/month billed yearly</td></tr>
-    <tr><td>Best for</td><td>Choosing tools, designing systems, proving what AI says about you</td><td>Connecting apps with the least setup</td><td>Visual, branching automations on a budget</td><td>Technical teams who want control or self-hosting</td></tr>
+    <tr><td>Job</td><td>Design and verify AI systems</td><td>Run automations</td><td>Run automations, visually</td><td>Run workflows, cloud or self-hosted</td></tr>
+    <tr><td>Runs automations</td><td>No — engines do that</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Pick your AI tools</td><td>11,147-tool directory + builder matched to your goal</td><td>App catalog</td><td>App catalog</td><td>Node catalog</td></tr>
+    <tr><td>Save and reuse</td><td>Workspaces, synced favorites</td><td>Saved Zaps</td><td>Saved scenarios</td><td>Saved workflows</td></tr>
+    <tr><td>Publish your system</td><td>AI Pages — others Steel it, you keep credit</td><td>Templates</td><td>Templates</td><td>Templates</td></tr>
+    <tr><td>Check what AI says about you</td><td>Yes — audits, fixes, monthly re-checks</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>Free plan</td><td>Yes</td><td>100 tasks/month</td><td>1,000 credits/month</td><td>Free self-hosted; 14-day cloud trial</td></tr>
+    <tr><td>Paid from</td><td>Pro $29/mo · Business $99/mo · Agency $299/mo</td><td>$19.99/mo billed yearly</td><td>$12/mo billed yearly (US)</td><td>€20/mo billed yearly (cloud)</td></tr>
   </table>
   </div>
 
-  <h2>When an engine is the right tool</h2>
-  <p>If your problem is "when a form is submitted, add a row, send an email, and post to Slack," you need an engine, full stop. Zapier is the easiest on-ramp, Make gives you a visual canvas and cheaper credits, and n8n suits technical teams who want to self-host. AI Framework does not run your automations, and it does not pretend to.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>1 · Design it here</h3>
+      <p>Tell us the goal. Get the right tools, in the right order, with costs, setup steps, and prompts. 100 playbooks and a free Prompt Lab included.</p>
+    </div>
+    <div class="card">
+      <h3>2 · Run it anywhere</h3>
+      <p>Build the automation in Zapier, Make, or n8n. Your blueprint stays saved in your workspace for the next hire, client, or location.</p>
+    </div>
+    <div class="card">
+      <h3>3 · Prove what AI says</h3>
+      <p>We checked ten AI companies: <a href="https://ai-framework.io/accuracy/" style="color:#F0CE7E">67% of AI's claims were wrong, stale, or missing</a>. Audits fix your answers at the source — $499, monitoring $299/month.</p>
+    </div>
+  </div>
 
-  <h2>When AI Framework earns its keep</h2>
-  <p>Engines assume you already know what to build. Most people don't — they know the outcome they want. AI Framework starts there: tell us what you want to accomplish, and the builder matches tools from the 11,147-tool directory into a practical system with costs, setup steps, and reusable prompts. Save it in your workspace, publish it on your AI Page, and let others Steel it with credit. Paid plans are for saving more frameworks, syncing favorites, and running systems for a team or clients. The Premium Vault adds playbooks 51–100 for a one-time $39.</p>
-  <p>There is one more job no engine does: checking what AI assistants say about your business. When we audited ten well-known AI companies, <a href="https://ai-framework.io/accuracy/" style="color:#F0CE7E">67% of AI's claims were wrong, stale, or missing</a> — old prices, retired plans, features that no longer exist. Customers ask AI first now. An AI Answer Audit checks those answers against your live pages, fixes the sources AI reads, and re-checks monthly to prove the answers moved. Audits are $499, with monitoring at $299/month.</p>
-
-  <h2>Using both</h2>
-  <p>A typical flow: design a lead follow-up system in AI Framework — which tools, in what order, with what prompts. Build the running automation in Zapier, Make, or n8n. Save the blueprint in your workspace so the next hire, client, or location starts from the system that works, not from a blank canvas. Then audit what AI tells customers about the offer, so the storefront matches the system behind it.</p>
-
-  <h2>Is AI Framework worth paying for?</h2>
-  <p>Free is enough to explore the directory, use the Prompt Lab, read playbooks 1–50, and build your first frameworks. Pay when the system becomes something you run on: more saved frameworks, synced favorites, team seats, client workspaces, or an audit that fixes what AI says about you. If all you need is automations running between apps you have already chosen, an engine alone may be the right spend — we'd rather tell you that here than sell you the wrong tool.</p>
+  <p><strong>Worth paying for?</strong> Free covers exploring and your first frameworks. Pay when you save more, sync favorites, add a team or clients — or want your AI answers fixed. Only need automations running between apps you already picked? An engine alone may be your best spend.</p>
 
   <div class="cta">
     <p><strong>Start with your goal. We'll handle the stack.</strong></p>
@@ -116,7 +121,7 @@
   </div>
 
   <p class="foot">AI Framework LLC · hello@ai-framework.io · ai-framework.io<br>
-  Competitor pricing checked December 14, 2026 against public pricing pages; prices change, so confirm on each vendor's site before buying. AI Framework is not affiliated with Zapier, Make, or n8n. No one outside the AI companies controls when their answers update — monitoring provides monthly evidence of movement, not a guaranteed update schedule.</p>
+  Competitor pricing checked December 14, 2026; confirm on each vendor's site before buying. Not affiliated with Zapier, Make, or n8n. No one outside the AI companies controls when their answers update — monitoring provides monthly evidence of movement, not a guaranteed schedule.</p>
 </div>
 </body>
 </html>
