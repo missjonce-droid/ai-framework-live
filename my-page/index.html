@@ -59,6 +59,28 @@
   var host = document.getElementById('host');
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function state(h, t){ host.innerHTML = '<div class="state"><h2>' + h + '</h2><p>' + t + '</p></div>'; }
+  function signInState(){
+    host.innerHTML = '<div class="state"><h2>Sign in first</h2>'
+      + '<p>AI Pages belong to members. Enter your email and we will send you a sign-in link.</p>'
+      + '<form id="afSignInForm" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px">'
+      + '<input type="email" required placeholder="you@work.com" aria-label="Email address" autocomplete="email" '
+      + 'style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.25);border-radius:10px;color:inherit;font-size:15px;padding:10px 14px;min-width:240px">'
+      + '<button class="btn btn-primary btn-sm" type="submit">Send link</button></form>'
+      + '<p id="afSignInMsg" style="font-size:13px;margin-top:10px"></p></div>';
+    var form = document.getElementById('afSignInForm');
+    var msg = document.getElementById('afSignInMsg');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = form.querySelector('input').value.trim();
+      msg.textContent = 'Sending\u2026';
+      api('/api/v1/auth/magic-link', { method:'POST', credentials:'same-origin',
+        headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ email: email }) }).then(function(res){
+        msg.textContent = res.j && res.j.error ? res.j.error : 'Check your email for the sign-in link.';
+      }).catch(function(){ msg.textContent = 'Something went wrong. Try again.'; });
+    });
+    form.querySelector('input').focus();
+  }
   function api(path, opts){
     return fetch(path, opts).then(function(r){
       return r.json().then(function(j){ return { status: r.status, ok: r.ok, j: j }; });
@@ -67,7 +89,7 @@
 
   api('/api/v1/me').then(function(me){
     if (!me.ok || !me.j.user) {
-      state('Sign in first', 'AI Pages belong to members. <a href="/build-my-framework/">Sign in with your email</a>, then come back here.');
+      signInState();
       return null;
     }
     return api('/api/v1/profile');
