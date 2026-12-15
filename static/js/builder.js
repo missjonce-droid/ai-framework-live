@@ -575,6 +575,7 @@
         + '<div class="result-block"><div class="save-bar"><div class="s-info"><strong>Keep this framework</strong><span>Saved in this browser — no account needed yet.</span></div>'
         + '<div class="save-actions"><button class="btn btn-primary btn-sm" id="saveFw">Save</button>'
         + '<button class="btn btn-secondary btn-sm" id="saveCloud" style="display:none">Save to workspace</button>'
+        + '<a class="btn btn-primary btn-sm" id="viewMyPage" href="/my-page/" style="display:none">View in My Page →</a>'
         + '<button class="btn btn-secondary btn-sm" id="exportMd">Export .md</button>'
         + '<button class="btn btn-secondary btn-sm" id="copyAll">Copy all</button>'
         + '<button class="btn btn-secondary btn-sm" id="editInputs">Edit inputs</button>'
@@ -690,6 +691,10 @@
               .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
               .then(function (res) {
                 btn.textContent = res.ok ? "Saved to workspace ✓" : "Error: " + (res.j.error || "try again");
+                if (res.ok) {
+                  var mp = document.getElementById("viewMyPage");
+                  if (mp) mp.style.display = "";
+                }
                 setTimeout(function () { btn.disabled = false; btn.textContent = "Save to workspace"; }, 2200);
               })
               .catch(function () {
