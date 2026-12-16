@@ -105,7 +105,7 @@
     if (path === "/") {
       setMetadata(
         "AI Framework — Find the Right AI Tools & Build a Working Stack",
-        "Find the right AI tools, compare the tradeoffs, and build a practical AI stack for your exact goal. Explore 1,500+ indexed tools and step-by-step frameworks.",
+        "Find the right AI tools, compare the tradeoffs, and build a practical AI stack for your exact goal. Explore 11,150 indexed tools and step-by-step frameworks.",
         SITE + "/",
         "website",
       );
@@ -152,7 +152,7 @@
 
     var routeMetadata = {
       "/browse": [
-        "Browse 1,500+ AI Tools by Category | AI Framework",
+        "Browse 11,150 AI Tools by Category | AI Framework",
         "Browse the complete AI Framework directory by category, use case, price, verification status, and platform.",
       ],
       "/discover": [
@@ -699,7 +699,7 @@
 
       var style = el("style");
       style.textContent =
-        "#af-tool-fallback{max-width:760px;margin:0 auto;padding:20px 18px 48px;color:#F4F1EA;font-family:Arial,sans-serif}" +
+        "#af-tool-fallback{max-width:760px;margin:0 auto;padding:20px 18px 48px;color:#F4F1EA;font-family:Inter,sans-serif}" +
         "#af-tool-fallback .af-top{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:28px}" +
         "#af-tool-fallback .af-top a{color:#C9A25E;text-decoration:none;font-size:15px}" +
         "#af-tool-fallback h1{font-size:34px;line-height:1.15;margin:0 0 10px}" +
@@ -717,7 +717,7 @@
       box.id = "af-tool-fallback";
 
       var top = el("div", "af-top");
-      [["← AI Framework home", "/"], ["Directory", "/directory/"], ["My Page", "/my-page/"]].forEach(function (pair) {
+      [["← AI Framework home", "/"], ["Directory", "/directory/"]].forEach(function (pair) {
         var a = el("a", null, pair[0]);
         a.href = pair[1];
         top.appendChild(a);
