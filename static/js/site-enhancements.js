@@ -663,3 +663,141 @@
   }, 12000);
 })();
 
+
+/* Tool-page fallback (Dec 15, 2026): tools added after the SPA bundle
+   snapshot render "Tool not found". If that happens and the slug exists
+   in /data/directory-index.json, render the listing from live data. */
+(function () {
+  "use strict";
+  try {
+    var match = window.location.pathname.match(/^\/tool\/([^\/]+)\/?$/);
+    if (!match) return;
+    var slug = decodeURIComponent(match[1]).toLowerCase();
+    var done = false;
+    var started = Date.now();
+
+    function el(tag, cls, text) {
+      var node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    function pricingLabel(p) {
+      var labels = {
+        free: "Free",
+        freemium: "Freemium — free to start",
+        paid: "Paid",
+        trial: "Free trial",
+      };
+      return labels[String(p || "").toLowerCase()] || "";
+    }
+
+    function render(entry, visitUrl) {
+      var root = document.getElementById("root");
+      if (!root || document.getElementById("af-tool-fallback")) return;
+
+      var style = el("style");
+      style.textContent =
+        "#af-tool-fallback{max-width:760px;margin:0 auto;padding:20px 18px 48px;color:#F4F1EA;font-family:Arial,sans-serif}" +
+        "#af-tool-fallback .af-top{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:28px}" +
+        "#af-tool-fallback .af-top a{color:#C9A25E;text-decoration:none;font-size:15px}" +
+        "#af-tool-fallback h1{font-size:34px;line-height:1.15;margin:0 0 10px}" +
+        "#af-tool-fallback .af-meta{color:#C9A25E;font-size:15px;margin:0 0 16px}" +
+        "#af-tool-fallback .af-desc{font-size:17px;line-height:1.55;margin:0 0 22px}" +
+        "#af-tool-fallback .af-visit{display:inline-block;background:#C9A25E;color:#0B0B0B;font-weight:bold;padding:13px 22px;border-radius:8px;text-decoration:none;font-size:16px;margin:0 0 26px}" +
+        "#af-tool-fallback .af-tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}" +
+        "#af-tool-fallback .af-tag{border:1px solid #C9A25E;color:#F4F1EA;border-radius:999px;padding:5px 12px;font-size:13px}" +
+        "#af-tool-fallback .af-foot{border-top:1px solid #333;padding-top:18px;display:flex;gap:16px;flex-wrap:wrap}" +
+        "#af-tool-fallback .af-foot a{color:#C9A25E;text-decoration:none;font-size:15px}";
+      document.head.appendChild(style);
+
+      var box = el("div");
+      box.id = "af-tool-fallback";
+
+      var top = el("div", "af-top");
+      [["← AI Framework home", "/"], ["Directory", "/directory/"], ["My Page", "/my-page/"]].forEach(function (pair) {
+        var a = el("a", null, pair[0]);
+        a.href = pair[1];
+        top.appendChild(a);
+      });
+      box.appendChild(top);
+
+      box.appendChild(el("h1", null, entry.name || slug));
+
+      var cats = entry.categories && entry.categories.length
+        ? entry.categories.join(" · ")
+        : entry.category || "";
+      var meta = [cats, pricingLabel(entry.pricing)].filter(Boolean).join("  ·  ");
+      if (meta) box.appendChild(el("p", "af-meta", meta));
+
+      if (entry.description) box.appendChild(el("p", "af-desc", entry.description));
+
+      if (visitUrl) {
+        var visit = el("a", "af-visit", "Visit " + (entry.name || slug) + " →");
+        visit.href = visitUrl;
+        visit.rel = "noopener";
+        box.appendChild(visit);
+      }
+
+      if (entry.tags && entry.tags.length) {
+        var tags = el("div", "af-tags");
+        entry.tags.forEach(function (t) {
+          tags.appendChild(el("span", "af-tag", String(t)));
+        });
+        box.appendChild(tags);
+      }
+
+      var foot = el("div", "af-foot");
+      [["← Back to directory", "/directory/"],
+       ["Submit your tool — free", "/advertise/"],
+       ["Advertise", "/advertise/"]].forEach(function (pair) {
+        var a = el("a", null, pair[0]);
+        a.href = pair[1];
+        foot.appendChild(a);
+      });
+      box.appendChild(foot);
+
+      root.style.display = "none";
+      root.parentNode.insertBefore(box, root.nextSibling);
+      document.title = (entry.name || slug) + " — AI Framework directory";
+    }
+
+    function lookup() {
+      Promise.all([
+        fetch("/data/directory-index.json").then(function (r) { return r.json(); }),
+        fetch("/data/go-map.json").then(function (r) { return r.json(); }).catch(function () { return {}; }),
+      ]).then(function (results) {
+        var index = results[0] || {};
+        var goMap = results[1] || {};
+        var entries = index.entries || index.tools || [];
+        var entry = null;
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i] && String(entries[i].slug).toLowerCase() === slug) {
+            entry = entries[i];
+            break;
+          }
+        }
+        if (!entry) return; /* truly unknown slug: leave "Tool not found" */
+        render(entry, goMap[slug] || goMap[entry.slug] || "");
+      }).catch(function () { /* leave page as-is on any failure */ });
+    }
+
+    var timer = window.setInterval(function () {
+      if (done || Date.now() - started > 4000) {
+        window.clearInterval(timer);
+        return;
+      }
+      var root = document.getElementById("root");
+      var text = root ? root.textContent || "" : "";
+      if (/tool not found/i.test(text)) {
+        done = true;
+        window.clearInterval(timer);
+        lookup();
+      } else if (text.replace(/\s+/g, "").length > 40) {
+        /* SPA rendered a real tool page; nothing to do. Keep polling
+           briefly in case it flips to not-found, handled by timeout. */
+      }
+    }, 250);
+  } catch (e) { /* never break the page */ }
+})();
