@@ -32,6 +32,9 @@
   @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column}
   .card.hot{border-color:var(--gold)}
+  .card.featured{border-color:rgba(139,92,246,.7);background:linear-gradient(160deg,rgba(124,58,237,.18),rgba(201,162,94,.05));box-shadow:0 0 28px rgba(124,58,237,.25)}
+  .card.featured .tag{color:#C4B5FD}
+  .card.featured .cta{background:linear-gradient(90deg,#7C3AED,#8B5CF6 55%,#C9A25E);color:#F4F1EA;border-color:rgba(139,92,246,.7)}
   .card .tag{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
   .card h3{font-size:21px;margin:8px 0 4px}
   .price{font-size:30px;font-weight:800;color:var(--ivory)}
@@ -85,7 +88,7 @@
       <a class="cta ghost" href="mailto:hello@ai-framework.io?subject=Tool%20submission%20%E2%80%94%20%5Btool%20name%5D&amp;body=Tool%20name%3A%0AWebsite%3A%0ACategory%3A%0ADescription%3A%0APricing%20(free%20%2F%20freemium%20%2F%20paid)%3A%0A">Submit your tool — free</a>
     </section>
 
-    <section class="card" aria-label="Featured placement">
+    <section class="card featured" aria-label="Featured placement">
       <p class="tag">Featured</p>
       <h3>Stand out</h3>
       <p class="price">$49 <small>/ 30 days</small></p>
