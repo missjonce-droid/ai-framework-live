@@ -54,11 +54,16 @@
     .brand{font-family:var(--font-display);letter-spacing:.05em;text-transform:uppercase}
     .brand-mark{width:32px;height:32px;vertical-align:-8px;margin-right:9px}
     h1,h2{font-family:var(--font-display);font-weight:700;letter-spacing:.006em}
-    /* Simple header (Dec 15, 2026): logo, Directory, Builder, Sign in; rest in menu */
-    .nav-links .nav-extra{display:none}
-    .nav-links.open .nav-extra{display:block}
-    .nav-toggle{display:inline-flex !important}
-    @media (min-width:769px){.nav-links.open{position:absolute;top:100%;right:16px;flex-direction:column;align-items:flex-start;background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:14px 18px;gap:12px;z-index:50}}
+    /* Categorized menu (Dec 15, 2026): minimal header, grouped menu */
+    .nav-toggle{display:inline-flex !important;align-items:center;justify-content:center}
+    .nav-menu{display:none}
+    .nav-links.open .nav-menu{display:block;position:absolute;top:100%;right:16px;min-width:248px;background:var(--bg-2,#141311);border:1px solid var(--border,rgba(255,255,255,.09));border-radius:12px;padding:16px 20px;z-index:60;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+    .nav-cat{margin:0 0 14px}
+    .nav-cat:last-child{margin-bottom:0}
+    .nav-cat-title{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9A25E;font-weight:700;margin:0 0 6px}
+    .nav-cat a{display:block;color:#F4F1EA;padding:5px 0;font-size:15px}
+    .nav-cat a:hover{color:#F0CE7E}
+    @media (max-width:768px){.nav-links.open .nav-menu{position:static;min-width:0;border:0;border-radius:0;padding:8px 0 0;box-shadow:none;background:transparent}}
   </style>
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KFZ7N4LF');</script>
   <script type="application/ld+json">
@@ -96,11 +101,31 @@
       <div class="nav-links" id="navLinks">
         <a href="https://ai-framework.io/directory/">Directory</a>
         <a href="https://ai-framework.io/build-my-framework/">Builder</a>
-        <a class="nav-extra" href="#pricing">Pricing</a>
-        <a class="nav-extra" href="/advertise/">Advertise</a>
-        <a class="nav-extra" href="https://ai-framework.io/playbooks/">Playbooks</a>
-        <a class="nav-extra" href="https://ai-framework.io/promptlab">Prompt Lab</a>
-        <a class="nav-extra" href="https://ai-framework.io/money-lab/">Money Lab</a>
+        <div class="nav-menu">
+          <div class="nav-cat">
+            <span class="nav-cat-title">Find tools</span>
+            <a href="/advertise/">Submit your tool — free</a>
+            <a href="/advertise/">Advertise</a>
+          </div>
+          <div class="nav-cat">
+            <span class="nav-cat-title">Build</span>
+            <a href="https://ai-framework.io/promptlab">Prompt Lab</a>
+            <a href="https://ai-framework.io/playbooks/">Playbooks</a>
+          </div>
+          <div class="nav-cat">
+            <span class="nav-cat-title">Make money</span>
+            <a href="https://ai-framework.io/money-lab/">Money Lab</a>
+            <a href="https://ai-framework.io/bidding/">Bidding Tools</a>
+            <a href="https://ai-framework.io/industries/recruiting/">Recruiting Tools</a>
+            <a href="https://ai-framework.io/industries/security/">Security Tools</a>
+          </div>
+          <div class="nav-cat">
+            <span class="nav-cat-title">Business</span>
+            <a href="#pricing">Pricing</a>
+            <a href="https://ai-framework.io/accuracy/">Accuracy Report</a>
+            <a href="https://ai-framework.io/compare/zapier-make-n8n/">Compare</a>
+          </div>
+        </div>
       </div>
       <div class="nav-cta">
         <span data-af-auth></span>
