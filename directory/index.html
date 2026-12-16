@@ -58,6 +58,11 @@
         <p><strong>Built an AI tool?</strong> <a href="/advertise/">Submit your tool — free</a> · <a href="/advertise/">Advertise</a> to be seen first.</p>
       </div>
 
+      <section id="af-featured-strip" hidden aria-label="Featured tools" style="margin:0 0 28px;">
+        <h3 style="color:#C9A25E;margin:0 0 14px;font-size:20px;">★ Featured tools</h3>
+        <div id="af-featured-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;"></div>
+      </section>
+
       <div class="dir-controls reveal">
         <div class="dir-search-row">
           <input type="search" id="dirQ" placeholder="Try &quot;follow up with leads&quot;, &quot;video editing&quot;, &quot;research papers&quot;…" aria-label="Search AI tools" autocomplete="off">
@@ -981,5 +986,49 @@
   <script src="../static/js/af-auth.js" defer></script>
   <script src="/static/js/directory-search.js" defer></script>
   <script src="../static/js/directory.js" defer></script>
+
+  <script>
+  /* Featured tools strip (Dec 15, 2026): renders unexpired featured
+     listings from live directory data; stays hidden on any failure. */
+  (function () {
+    "use strict";
+    try {
+      var strip = document.getElementById("af-featured-strip");
+      var list = document.getElementById("af-featured-list");
+      if (!strip || !list) return;
+      var today = new Date().toISOString().slice(0, 10);
+      fetch("/data/directory-index.json").then(function (r) { return r.json(); }).then(function (index) {
+        var entries = (index && (index.entries || index.tools)) || [];
+        var featured = entries.filter(function (e) {
+          return e && e.featured && (!e.featured_until || e.featured_until >= today);
+        });
+        if (!featured.length) return;
+        featured.forEach(function (e) {
+          var card = document.createElement("a");
+          card.href = "/tool/" + e.slug;
+          card.style.cssText = "display:block;border:1px solid #C9A25E;border-radius:10px;padding:16px;text-decoration:none;color:inherit;background:rgba(201,162,94,0.06);";
+          var badge = document.createElement("span");
+          badge.textContent = "\u2605 Featured";
+          badge.style.cssText = "display:inline-block;background:#C9A25E;color:#0B0B0B;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:999px;margin:0 0 10px;";
+          card.appendChild(badge);
+          var name = document.createElement("div");
+          name.textContent = e.name || e.slug;
+          name.style.cssText = "font-size:18px;font-weight:bold;margin:0 0 4px;";
+          card.appendChild(name);
+          var cat = document.createElement("div");
+          cat.textContent = e.category || "";
+          cat.style.cssText = "color:#C9A25E;font-size:13px;margin:0 0 8px;";
+          card.appendChild(cat);
+          var desc = document.createElement("p");
+          desc.textContent = e.description || "";
+          desc.style.cssText = "font-size:14px;line-height:1.45;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;";
+          card.appendChild(desc);
+          list.appendChild(card);
+        });
+        strip.hidden = false;
+      }).catch(function () { /* strip stays hidden */ });
+    } catch (e) { /* never break the page */ }
+  })();
+  </script>
 </body>
 </html>
