@@ -671,9 +671,8 @@
       var res = renderResults(state);
       var box = document.getElementById("builderResults");
       box.innerHTML = res.html
-        + '<div class="result-block"><div class="save-bar"><div class="s-info"><strong>It\'s yours — saved automatically</strong><span id="autoSaveStatus">Saved in this browser. Sign in to keep it in your workspace and publish it.</span></div>'
+        + '<div class="result-block"><div class="save-bar"><div class="s-info"><strong>It\'s yours — saved automatically</strong><span id="autoSaveStatus">Saved in this browser. Sign in to keep it in your workspace.</span></div>'
         + '<div class="save-actions">'
-        + '<a class="btn btn-primary btn-sm" id="viewMyPage" href="/my-page/">View in My Page →</a>'
         + '<button class="btn btn-secondary btn-sm" id="exportMd">Export .md</button>'
         + '<button class="btn btn-secondary btn-sm" id="copyAll">Copy all</button>'
         + '<button class="btn btn-secondary btn-sm" id="editInputs">Edit inputs</button>'
@@ -768,7 +767,7 @@
         setStore(list.slice(0, 20));
         paintSaved();
         var status = document.getElementById("autoSaveStatus");
-        var signedOutMsg = "Saved in this browser. Sign in to keep it in your workspace and publish it.";
+        var signedOutMsg = "Saved in this browser. Sign in to keep it in your workspace.";
         if (!window.AFAuth || !window.AFAuth.me) return;
         var cloudSaveStarted = false;
         window.AFAuth.me().then(function (auth) {
@@ -790,8 +789,6 @@
             .then(function (res) {
               if (res.ok) {
                 if (status) status.textContent = "Saved to your workspace ✓";
-                var mp = document.getElementById("viewMyPage");
-                if (mp) mp.style.display = "";
               } else if (status) {
                 status.textContent = "Saved in this browser. The workspace save didn't go through — tap Generate again to retry.";
               }
