@@ -127,6 +127,8 @@ section { padding: 96px 0; }
 .nav-links a:hover { color: var(--text); }
 
 .nav-cta { display: flex; align-items: center; gap: 12px; }
+.nav-mypage { color: var(--muted); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.nav-mypage:hover { color: var(--text); }
 
 .nav-toggle {
   display: none;
@@ -436,6 +438,10 @@ footer { border-top: 1px solid var(--border-soft); padding: 64px 0 32px; backgro
 @media (max-width: 768px) {
   section { padding: 64px 0; }
   .nav-links, .nav-cta .btn { display: none; }
+  /* Sign in/out live in the auth slot inside .nav-cta; the rule above
+     hid them on phones, leaving no sign-in at all. Keep them visible. */
+  .nav-cta .af-auth-slot .btn { display: inline-flex; }
+  .nav-cta .af-login-form input { width: 130px; }
   .nav-toggle { display: grid; place-items: center; }
   .nav-links.open {
     display: flex; flex-direction: column; align-items: stretch;

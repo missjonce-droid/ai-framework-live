@@ -609,7 +609,7 @@
       box.innerHTML = res.html
         + '<div class="result-block"><div class="save-bar"><div class="s-info"><strong>It\'s yours — saved automatically</strong><span id="autoSaveStatus">Saved in this browser. Sign in to keep it in your workspace and publish it.</span></div>'
         + '<div class="save-actions">'
-        + '<a class="btn btn-primary btn-sm" id="viewMyPage" href="/my-page/" style="display:none">View in My Page →</a>'
+        + '<a class="btn btn-primary btn-sm" id="viewMyPage" href="/my-page/">View in My Page →</a>'
         + '<button class="btn btn-secondary btn-sm" id="exportMd">Export .md</button>'
         + '<button class="btn btn-secondary btn-sm" id="copyAll">Copy all</button>'
         + '<button class="btn btn-secondary btn-sm" id="editInputs">Edit inputs</button>'
