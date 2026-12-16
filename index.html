@@ -116,11 +116,11 @@
         <p class="mock-lede">Tell us what you want to accomplish. We&#8217;ll help you choose the right AI tools and build a practical system to get it done.</p>
         <div class="mock-ctas">
           <a class="btn btn-primary" href="/build-my-framework/">Build my AI framework &#8594;</a>
-          <a class="btn btn-secondary" href="/directory/">Browse 11,150 tools &#8594;</a>
+          <a class="btn btn-secondary" href="/directory/">Browse <span class="af-tool-count">11,150</span> tools &#8594;</a>
         </div>
         <div class="mock-strip">
           <a class="mock-card" href="/build-my-framework/"><span class="mock-ic">&#9673;</span><span><b>Builder</b>Goal to working system in 3 steps</span></a>
-          <a class="mock-card" href="/directory/"><span class="mock-ic">&#9634;</span><span><b>Directory</b>11,150 tools, verified &amp; tracked</span></a>
+          <a class="mock-card" href="/directory/"><span class="mock-ic">&#9634;</span><span><b>Directory</b><span class="af-tool-count">11,150</span> tools, verified &amp; tracked</span></a>
           <a class="mock-card" href="/playbooks/"><span class="mock-ic">&#9655;</span><span><b>Playbooks</b>100 ways people put AI to work</span></a>
         </div>
         <div class="mock-strip" style="margin-top:22px;padding-top:0;border-top:0">
@@ -139,48 +139,40 @@
   <div class="trust">
     <div class="container">
       <div class="trust-row reveal">
-        <div class="trust-item"><div class="n">11,150</div><div class="l">AI tools &amp; resources indexed</div></div>
+        <div class="trust-item"><div class="n af-tool-count">11,150</div><div class="l">AI tools &amp; resources indexed</div></div>
         <div class="trust-item"><div class="n">100</div><div class="l">AI Business Playbooks</div></div>
         <div class="trust-item"><div class="n">Free</div><div class="l">Prompt Lab, open to everyone</div></div>
       </div>
     </div>
   </div>
 
-  <!-- ================= TOP 10 ================= -->
+  <!-- ================= FEATURED TOOLS (live) ================= -->
   <section id="tools">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">Start with well-known tools</span>
-        <h2>Featured from the directory</h2>
-        <p>A few of the 11,150 tools indexed in our directory. Every listing links to the official site — we never invent pricing or capabilities.</p>
+        <span class="eyebrow">From the directory</span>
+        <h2>&#9733; Featured tools</h2>
+        <p>Paid and goodwill placements from our directory of <span class="af-tool-count">11,150</span> AI tools, read by people choosing tools and by AI assistants answering &ldquo;what should I use?&rdquo;</p>
       </div>
-      <div class="grid-3">
-        <div class="card tool-card reveal">
-          <div class="t-top">
-            <span class="t-avatar" aria-hidden="true">C</span>
-            <div><h3>ChatGPT</h3><span class="t-cat">Ideas &amp; writing</span></div>
-          </div>
-          <p>A conversational starting point for brainstorming, writing, and everyday questions.</p>
-          <div class="t-meta">Free tier available · Confirm current pricing with the provider</div>
-          <a class="t-link" href="https://ai-framework.io/directory/">View in directory →</a>
-        </div>
-        <div class="card tool-card reveal">
-          <div class="t-top">
-            <span class="t-avatar" aria-hidden="true">Cl</span>
-            <div><h3>Claude</h3><span class="t-cat">Writing &amp; analysis</span></div>
-          </div>
-          <p>A place to work through a draft, explore an idea, or make sense of a long document.</p>
-          <div class="t-meta">Free tier available · Confirm current pricing with the provider</div>
-          <a class="t-link" href="https://ai-framework.io/directory/">View in directory →</a>
-        </div>
-        <div class="card tool-card reveal">
-          <div class="t-top">
-            <span class="t-avatar" aria-hidden="true">P</span>
-            <div><h3>Perplexity</h3><span class="t-cat">Research &amp; discovery</span></div>
-          </div>
-          <p>A starting point for researching a question and following sources to learn more.</p>
-          <div class="t-meta">Free tier available · Confirm current pricing with the provider</div>
-          <a class="t-link" href="https://ai-framework.io/directory/">View in directory →</a>
+      <div id="af-home-featured" hidden style="padding:22px;border:1px solid rgba(139,92,246,0.45);border-radius:14px;background:radial-gradient(600px 220px at 15% 0%,rgba(124,58,237,0.28),transparent 60%),linear-gradient(135deg,rgba(124,58,237,0.12),rgba(201,162,94,0.05));box-shadow:0 0 32px rgba(124,58,237,0.18);">
+        <div id="af-home-featured-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;"></div>
+      </div>
+      <p id="af-home-featured-fallback" style="text-align:center;color:var(--muted)">Browse the <a href="/directory/" style="color:var(--accent)">full directory</a> to see featured tools.</p>
+      <p style="text-align:center;margin-top:20px"><a href="/advertise/" style="color:#C4B5FD;font-weight:600;text-decoration:none">Get featured &#8594;</a></p>
+      <div id="af-home-recent" hidden style="margin-top:34px">
+        <h3 style="margin:0 0 12px">Recently added</h3>
+        <div id="af-home-recent-list" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+      </div>
+      <div style="margin-top:34px;text-align:center">
+        <p style="color:var(--muted);margin:0 0 12px">Or tap a system and it builds itself:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+          <a class="btn btn-secondary btn-sm" href="/build-my-framework/">Nova &#183; content</a>
+          <a class="btn btn-secondary btn-sm" href="/build-my-framework/">Recon &#183; leads</a>
+          <a class="btn btn-secondary btn-sm" href="/build-my-framework/">Flip &#183; resale</a>
+          <a class="btn btn-secondary btn-sm" href="/build-my-framework/">Saver &#183; bills</a>
+          <a class="btn btn-secondary btn-sm" href="/build-my-framework/">Clip &#183; coupons</a>
+          <a class="btn btn-secondary btn-sm" href="/build-my-framework/">Gauge &#183; materials</a>
+          <a class="btn btn-secondary btn-sm" href="/build-my-framework/">BidWatch &#183; contracts</a>
         </div>
       </div>
     </div>
@@ -547,7 +539,7 @@
       <div style="border:1px solid rgba(201,162,94,.45);border-radius:12px;padding:26px 24px;margin:8px 0 40px;text-align:center">
         <p style="color:#C9A25E;letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:700;margin:0 0 8px">The Yellow Pages for AI</p>
         <p style="font-size:19px;margin:0 0 6px"><strong>Built an AI tool? Get listed free.</strong></p>
-        <p style="margin:0 0 18px;opacity:.85">11,150 tools, read by people choosing tools and by AI assistants answering &ldquo;what should I use?&rdquo; Paid placement puts yours first.</p>
+        <p style="margin:0 0 18px;opacity:.85"><span class="af-tool-count">11,150</span> tools, read by people choosing tools and by AI assistants answering &ldquo;what should I use?&rdquo; Paid placement puts yours first.</p>
         <a class="btn btn-primary" href="/advertise/">Submit your tool — free</a>
         <a class="btn btn-secondary" href="/advertise/">Advertise</a>
       </div>
@@ -605,5 +597,69 @@
   <script src="static/js/af-auth.js" defer></script>
   <script src="static/js/af-billing.js" defer></script>
   <script src="static/js/builder.js" defer></script>
+  <script>
+  /* Homepage live directory strip (Dec 15, 2026): Featured placements,
+     recently added, and tool count from live directory data.
+     Static fallback text stays sensible if the fetch fails. */
+  (function () {
+    "use strict";
+    try {
+      var today = new Date().toISOString().slice(0, 10);
+      fetch("/data/directory-index.json").then(function (r) { return r.json(); }).then(function (index) {
+        var entries = (index && (index.entries || index.tools)) || [];
+        if (!entries.length) return;
+        var count = (index && index.count) || entries.length;
+        document.querySelectorAll(".af-tool-count").forEach(function (el) {
+          el.textContent = Number(count).toLocaleString("en-US");
+        });
+        var featured = entries.filter(function (e) {
+          return e && e.featured && (!e.featured_until || e.featured_until >= today);
+        });
+        var wrap = document.getElementById("af-home-featured");
+        var list = document.getElementById("af-home-featured-list");
+        if (featured.length && wrap && list) {
+          featured.forEach(function (e) {
+            var card = document.createElement("a");
+            card.href = "/tool/" + e.slug;
+            card.style.cssText = "display:block;border:1px solid rgba(139,92,246,0.65);border-radius:10px;padding:16px;text-decoration:none;color:inherit;background:linear-gradient(150deg,rgba(124,58,237,0.20),rgba(201,162,94,0.07));box-shadow:0 4px 18px rgba(124,58,237,0.22);";
+            var badge = document.createElement("span");
+            badge.textContent = "\u2605 Featured";
+            badge.style.cssText = "display:inline-block;background:linear-gradient(90deg,#7C3AED,#8B5CF6 55%,#C9A25E);color:#F4F1EA;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:999px;margin:0 0 10px;";
+            card.appendChild(badge);
+            var name = document.createElement("div");
+            name.textContent = e.name || e.slug;
+            name.style.cssText = "font-size:18px;font-weight:bold;margin:0 0 4px;";
+            card.appendChild(name);
+            var cat = document.createElement("div");
+            cat.textContent = e.category || "";
+            cat.style.cssText = "color:#C4B5FD;font-size:13px;margin:0 0 8px;";
+            card.appendChild(cat);
+            var desc = document.createElement("p");
+            desc.textContent = e.description || "";
+            desc.style.cssText = "font-size:14px;line-height:1.45;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;";
+            card.appendChild(desc);
+            list.appendChild(card);
+          });
+          wrap.hidden = false;
+          var fb = document.getElementById("af-home-featured-fallback");
+          if (fb) fb.hidden = true;
+        }
+        var recentWrap = document.getElementById("af-home-recent");
+        var recentList = document.getElementById("af-home-recent-list");
+        if (recentWrap && recentList) {
+          entries.slice(-6).reverse().forEach(function (e) {
+            if (!e || !e.slug) return;
+            var chip = document.createElement("a");
+            chip.href = "/tool/" + e.slug;
+            chip.textContent = (e.name || e.slug) + (e.category ? " \u00b7 " + e.category : "");
+            chip.style.cssText = "border:1px solid rgba(201,162,94,.35);border-radius:999px;padding:7px 14px;text-decoration:none;color:inherit;font-size:14px;";
+            recentList.appendChild(chip);
+          });
+          if (recentList.children.length) recentWrap.hidden = false;
+        }
+      }).catch(function () { /* static fallback remains */ });
+    } catch (e) { /* never break the page */ }
+  })();
+  </script>
 </body>
 </html>
