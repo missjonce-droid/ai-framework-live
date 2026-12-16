@@ -16,6 +16,18 @@
   <link rel="stylesheet" href="../static/css/main.css">
   <link rel="stylesheet" href="../static/css/builder.css">
   <style>
+    .template-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:700px){.template-grid{grid-template-columns:1fr 1fr}.tp-group{grid-column:1/-1}}
+    .tp-group{margin:14px 0 0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:#C9A25E}
+    .tp-group:first-child{margin-top:0}
+    .template-card{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:88px;padding:14px 16px;border:1px solid rgba(201,162,94,.4);border-radius:16px;background:rgba(255,255,255,.02);color:inherit;cursor:pointer;font:inherit}
+    .template-card:active{border-color:#C9A25E}
+    .tp-face{width:58px;height:58px;flex:0 0 58px}
+    .tp-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+    .tp-name{font-weight:800;font-size:19px}
+    .tp-ai{font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#C9A25E;border:1px solid rgba(201,162,94,.5);border-radius:999px;padding:2px 8px;vertical-align:2px}
+    .tp-desc{opacity:.82;font-size:15px;line-height:1.35}
+    .tp-steel{margin-top:5px;font-weight:700;color:#F0CE7E}
     details.result-details{border:1px solid rgba(201,162,94,.35);border-radius:14px;padding:14px 16px;margin:12px 0;background:rgba(255,255,255,.02)}
     details.result-details>summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none}
     details.result-details>summary::-webkit-details-marker{display:none}
@@ -61,7 +73,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">AI Framework Builder</span>
         <h2>Pick one. It builds itself.</h2>
-        <p>Tap a system. See your tools, costs, and first steps — saved automatically.</p>
+        <p>Meet the systems. Tap <strong>Steel</strong> on one — it builds itself and saves to your page.</p>
       </div>
 
       <div class="bfield" style="margin-bottom: 8px;">
