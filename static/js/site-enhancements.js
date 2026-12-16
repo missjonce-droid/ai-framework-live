@@ -695,7 +695,7 @@
     gate.textContent =
       "#root{visibility:hidden!important}" +
       "#af-tool-loading{max-width:760px;margin:0 auto;padding:72px 18px;color:#F4F1EA;" +
-      "font-family:Inter,sans-serif;font-size:12px;font-weight:600;" +
+      "font-family:Satoshi,sans-serif;font-size:12px;font-weight:600;" +
       "letter-spacing:.28em;text-transform:uppercase;text-align:left}" +
       "body{background:#0A0A0A}";
     (document.head || document.documentElement).appendChild(gate);
@@ -739,7 +739,7 @@
 
       var style = el("style");
       style.textContent =
-        "#af-tool-fallback{max-width:760px;margin:0 auto;padding:20px 18px 48px;color:#F4F1EA;font-family:Inter,sans-serif}" +
+        "#af-tool-fallback{max-width:760px;margin:0 auto;padding:20px 18px 48px;color:#F4F1EA;font-family:Satoshi,sans-serif}" +
         "#af-tool-fallback .af-top{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:28px}" +
         "#af-tool-fallback .af-top a{color:#C9A25E;text-decoration:none;font-size:15px}" +
         "#af-tool-fallback h1{font-size:34px;line-height:1.15;margin:0 0 10px}" +
