@@ -26,7 +26,7 @@
     /* Categorized menu (Dec 15, 2026): minimal header, grouped menu */
     .nav-toggle{display:inline-flex !important;align-items:center;justify-content:center}
     .nav-menu{display:none}
-    .nav-links.open .nav-menu{display:block;position:absolute;top:100%;right:16px;min-width:248px;background:var(--bg-2,#141311);border:1px solid var(--border,rgba(255,255,255,.09));border-radius:12px;padding:16px 20px;z-index:60;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+    .nav-links.open .nav-menu{display:block;position:absolute;top:100%;right:16px;min-width:248px;background:#0A0A0A;border:1px solid rgba(244,241,234,.28);border-radius:2px;padding:16px 20px;z-index:60;box-shadow:none}
     .nav-cat{margin:0 0 14px}
     .nav-cat:last-child{margin-bottom:0}
     .nav-cat-title{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9A25E;font-weight:700;margin:0 0 6px}
@@ -38,7 +38,7 @@
 :root{--font-display:"Space Grotesk","Inter",sans-serif;--font-body:"Inter",-apple-system,"Segoe UI",sans-serif;--display:"Space Grotesk","Inter",sans-serif;--body:"Inter",-apple-system,"Segoe UI",sans-serif;--mono:"Spline Sans Mono",ui-monospace,monospace}
 body{font-family:"Inter",-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
-.af-header{position:relative;z-index:60;background:rgba(11,11,11,.96);border-bottom:1px solid rgba(201,162,94,.28);font-family:"Inter",sans-serif}
+.af-header{position:relative;z-index:60;background:#0A0A0A;border-bottom:1px solid rgba(244,241,234,.16);font-family:"Inter",sans-serif}
 .af-header-in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
 .af-brand{display:flex;align-items:center;gap:10px;color:#F4F1EA;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;white-space:nowrap}
 .af-brand img{width:30px;height:30px;display:block}
@@ -46,13 +46,13 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
 .af-nav>a{color:#F4F1EA;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
 .af-nav>a:hover{color:#F0CE7E}
 .af-nav .btn{min-height:40px}
-.af-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid rgba(201,162,94,.55);border-radius:10px;color:#F4F1EA;font-size:20px;cursor:pointer;flex:none}
-.af-menu{position:absolute;top:100%;right:max(16px,calc((100vw - 1160px)/2));width:min(560px,calc(100vw - 32px));background:#141311;border:1px solid rgba(201,162,94,.35);border-radius:14px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.af-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid rgba(201,162,94,.55);border-radius:2px;color:#F4F1EA;font-size:20px;cursor:pointer;flex:none}
+.af-menu{position:absolute;top:100%;right:max(16px,calc((100vw - 1160px)/2));width:min(560px,calc(100vw - 32px));background:#0A0A0A;border:1px solid rgba(244,241,234,.28);border-radius:2px;padding:20px 22px;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
 .af-menu[hidden]{display:none}
 .af-cat-title{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9A25E;font-weight:700;margin:0 0 6px;font-family:"Spline Sans Mono",monospace}
 .af-menu a{display:block;color:#F4F1EA;text-decoration:none;padding:5px 0;font-size:15px}
 .af-menu a:hover{color:#F0CE7E}
-.af-footer{border-top:1px solid rgba(201,162,94,.28);background:#0B0B0B;color:#A8A294;font-family:"Inter",sans-serif;margin-top:64px}
+.af-footer{border-top:1px solid rgba(244,241,234,.16);background:#0A0A0A;color:#A8A294;font-family:"Inter",sans-serif;margin-top:64px}
 .af-footer-in{max-width:1160px;margin:0 auto;padding:36px 20px 28px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
 .af-footer h4{color:#F4F1EA;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
 .af-footer a{display:block;color:#A8A294;text-decoration:none;padding:4px 0;font-size:14px}
@@ -96,8 +96,8 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
         <p><strong>Built an AI tool?</strong> <a href="/advertise/">Submit your tool — free</a> · <a href="/advertise/">Advertise</a> to be seen first.</p>
       </div>
 
-      <section id="af-featured-strip" hidden aria-label="Featured tools" style="margin:0 0 28px;padding:22px;border:1px solid rgba(46,107,194,0.45);border-radius:14px;background:radial-gradient(600px 220px at 15% 0%,rgba(46,107,194,0.28),transparent 60%),linear-gradient(135deg,rgba(46,107,194,0.12),rgba(201,162,94,0.05));box-shadow:0 0 32px rgba(46,107,194,0.18);">
-        <h3 style="color:#7FA8DC;margin:0 0 14px;font-size:20px;">★ Featured tools</h3>
+      <section id="af-featured-strip" hidden aria-label="Featured tools" style="margin:0 0 28px;padding:26px 0 0;border:0;border-top:2px solid #F4F1EA;border-radius:0;background:none;box-shadow:none;">
+        <h3 style="color:#C9A25E;margin:0 0 18px;font-size:12px;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;">★ Featured tools</h3>
         <div id="af-featured-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;"></div>
       </section>
 
@@ -1013,10 +1013,10 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
         featured.forEach(function (e) {
           var card = document.createElement("a");
           card.href = "/tool/" + e.slug;
-          card.style.cssText = "display:block;border:1px solid rgba(46,107,194,0.65);border-radius:10px;padding:16px;text-decoration:none;color:inherit;background:linear-gradient(150deg,rgba(46,107,194,0.20),rgba(201,162,94,0.07));box-shadow:0 4px 18px rgba(46,107,194,0.22);";
+          card.style.cssText = "display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A;box-shadow:none;";
           var badge = document.createElement("span");
           badge.textContent = "\u2605 Featured";
-          badge.style.cssText = "display:inline-block;background:linear-gradient(90deg,#1D4E89,#2E6BC2 55%,#C9A25E);color:#F4F1EA;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:999px;margin:0 0 10px;";
+          badge.style.cssText = "display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;border-radius:0;margin:0 0 14px;";
           card.appendChild(badge);
           var name = document.createElement("div");
           name.textContent = e.name || e.slug;
@@ -1024,7 +1024,7 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
           card.appendChild(name);
           var cat = document.createElement("div");
           cat.textContent = e.category || "";
-          cat.style.cssText = "color:#7FA8DC;font-size:13px;margin:0 0 8px;";
+          cat.style.cssText = "color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px;";
           card.appendChild(cat);
           var desc = document.createElement("p");
           desc.textContent = e.description || "";

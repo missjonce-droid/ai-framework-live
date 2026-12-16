@@ -18,25 +18,25 @@
   <style>
     /* Brand standard (matches /playbooks/): warm black, copper, slick chrome — no purple */
     :root{
-      --bg:#0B0B0B; --bg-2:#100F0E; --surface:#141311; --surface-2:#1E1B16;
+      --bg:#0A0A0A; --bg-2:#0A0A0A; --surface:#141311; --surface-2:#1E1B16;
       --border:rgba(201,162,94,.18); --border-soft:rgba(201,162,94,.10);
       --text:#F4F1EA; --muted:#A8A294; --faint:#8A8474;
       --accent:#C9A25E; --accent-hover:#F0CE7E; --accent-ink:#180F06;
-      --accent-glow:rgba(201,126,74,.14);
+      --accent-glow:transparent;
       --font-display:"Space Grotesk",-apple-system,sans-serif;
       --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     }
     .eyebrow{font-family:"Spline Sans Mono",monospace;letter-spacing:.22em;color:var(--accent)}
     .trust .n{font-family:"Spline Sans Mono",monospace}
-    .btn-primary{box-shadow:0 8px 28px -8px rgba(201,126,74,.5)}
-    .bpanel-card{box-shadow:0 30px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(201,126,74,.07)}
+    .btn-primary{box-shadow:none}
+    .bpanel-card{box-shadow:none;border-radius:2px}
     .card:hover{border-color:rgba(201,126,74,.38)}
-    .price-card.featured{border-color:rgba(201,126,74,.55);box-shadow:0 0 0 1px rgba(201,126,74,.25),0 24px 60px -24px rgba(201,126,74,.32)}
+    .price-card.featured{border-color:#C9A25E;box-shadow:none}
     .step-pill.active{border-color:rgba(201,126,74,.5)}
     .template-card:hover{border-color:rgba(201,126,74,.5)}
     .s-cost.freemium{background:rgba(201,126,74,.12);border-color:rgba(201,126,74,.35)}
     /* What is a framework? */
-    .fw-def{max-width:740px;margin:28px auto 0;text-align:left;border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--surface);border-radius:10px;padding:18px 22px}
+    .fw-def{max-width:740px;margin:28px auto 0;text-align:left;border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--surface);border-radius:2px;padding:18px 22px}
     .fw-def-label{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:7px}
     .fw-def p{color:var(--muted);font-size:16px;line-height:1.6;margin:0}
     .fw-def strong{color:var(--text)}
@@ -57,7 +57,7 @@
     /* Categorized menu (Dec 15, 2026): minimal header, grouped menu */
     .nav-toggle{display:inline-flex !important;align-items:center;justify-content:center}
     .nav-menu{display:none}
-    .nav-links.open .nav-menu{display:block;position:absolute;top:100%;right:16px;min-width:248px;background:var(--bg-2,#141311);border:1px solid var(--border,rgba(255,255,255,.09));border-radius:12px;padding:16px 20px;z-index:60;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+    .nav-links.open .nav-menu{display:block;position:absolute;top:100%;right:16px;min-width:248px;background:#0A0A0A;border:1px solid rgba(244,241,234,.28);border-radius:2px;padding:16px 20px;z-index:60;box-shadow:none}
     .nav-cat{margin:0 0 14px}
     .nav-cat:last-child{margin-bottom:0}
     .nav-cat-title{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9A25E;font-weight:700;margin:0 0 6px}
@@ -70,18 +70,18 @@
   {"@context":"https://schema.org","@type":"WebSite","name":"AI Framework","url":"https://ai-framework.io/","description":"Your AI Operating System — discover the right AI tools, create personalized workflows, and turn artificial intelligence into practical results.","publisher":{"@type":"Organization","name":"AI Framework LLC"}}
   </script>
 <style>
-    .hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 72% 0%,rgba(201,162,94,.20),transparent 62%),radial-gradient(700px 420px at 88% 18%,rgba(29,78,137,.18),transparent 65%),linear-gradient(180deg,#0B0B0B 0%,#0D0C0A 100%)}
+    .hero{position:relative;overflow:hidden;background:#0A0A0A;border-bottom:1px solid rgba(244,241,234,.16)}
     .hero::before{display:none}
-    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,11,.88) 0%,rgba(11,11,11,.55) 42%,rgba(11,11,11,.08) 78%,rgba(11,11,11,.28) 100%);pointer-events:none}
-    .hero-silhouette{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:min(1680px,175vw);max-width:none;height:auto;display:block;pointer-events:none;filter:drop-shadow(0 -6px 34px rgba(46,107,194,.14))}
+    .hero::after{display:none}
+    .hero-silhouette{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:min(1680px,175vw);max-width:none;height:auto;display:block;pointer-events:none;}
     @media (max-width:700px){.hero-silhouette{width:230vw;opacity:.9}}
     .hero .container{position:relative;z-index:1}
-    .mock-hero{padding:90px 0 44px;max-width:660px}
-    .mock-eyebrow{display:block;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#C9A25E;margin-bottom:22px}
-    .mock-h1{font-family:var(--font-display);font-size:clamp(54px,8vw,104px);line-height:.98;letter-spacing:-1px;margin:0}
-    .mock-gold{background:linear-gradient(180deg,#F0CE7E,#C9A25E);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .mock-lede{font-size:17px;line-height:1.6;color:#D8D2C4;max-width:520px;margin:24px 0 0}
-    .mock-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .mock-hero{padding:112px 0 72px;max-width:760px}
+    .mock-eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#C9A25E;margin-bottom:28px}
+    .mock-h1{font-family:var(--font-display);font-size:clamp(64px,9.5vw,128px);line-height:.92;letter-spacing:-.045em;margin:0}
+    .mock-gold{color:#C9A25E}
+    .mock-lede{font-size:18px;line-height:1.55;color:#D8D2C4;max-width:520px;margin:32px 0 0}
+    .mock-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
     .mock-strip{display:flex;gap:44px;margin-top:64px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
     .mock-card{display:flex;gap:14px;text-decoration:none;color:#A8A294;font-size:13.5px;line-height:1.5}
     .mock-card b{display:block;color:#F4F1EA;font-size:15px;margin-bottom:3px}
@@ -92,7 +92,7 @@
 :root{--font-display:"Space Grotesk","Inter",sans-serif;--font-body:"Inter",-apple-system,"Segoe UI",sans-serif;--display:"Space Grotesk","Inter",sans-serif;--body:"Inter",-apple-system,"Segoe UI",sans-serif;--mono:"Spline Sans Mono",ui-monospace,monospace}
 body{font-family:"Inter",-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
-.af-header{position:relative;z-index:60;background:rgba(11,11,11,.96);border-bottom:1px solid rgba(201,162,94,.28);font-family:"Inter",sans-serif}
+.af-header{position:relative;z-index:60;background:#0A0A0A;border-bottom:1px solid rgba(244,241,234,.16);font-family:"Inter",sans-serif}
 .af-header-in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
 .af-brand{display:flex;align-items:center;gap:10px;color:#F4F1EA;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;white-space:nowrap}
 .af-brand img{width:30px;height:30px;display:block}
@@ -100,13 +100,13 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
 .af-nav>a{color:#F4F1EA;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
 .af-nav>a:hover{color:#F0CE7E}
 .af-nav .btn{min-height:40px}
-.af-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid rgba(201,162,94,.55);border-radius:10px;color:#F4F1EA;font-size:20px;cursor:pointer;flex:none}
-.af-menu{position:absolute;top:100%;right:max(16px,calc((100vw - 1160px)/2));width:min(560px,calc(100vw - 32px));background:#141311;border:1px solid rgba(201,162,94,.35);border-radius:14px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.af-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid rgba(201,162,94,.55);border-radius:2px;color:#F4F1EA;font-size:20px;cursor:pointer;flex:none}
+.af-menu{position:absolute;top:100%;right:max(16px,calc((100vw - 1160px)/2));width:min(560px,calc(100vw - 32px));background:#0A0A0A;border:1px solid rgba(244,241,234,.28);border-radius:2px;padding:20px 22px;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
 .af-menu[hidden]{display:none}
 .af-cat-title{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9A25E;font-weight:700;margin:0 0 6px;font-family:"Spline Sans Mono",monospace}
 .af-menu a{display:block;color:#F4F1EA;text-decoration:none;padding:5px 0;font-size:15px}
 .af-menu a:hover{color:#F0CE7E}
-.af-footer{border-top:1px solid rgba(201,162,94,.28);background:#0B0B0B;color:#A8A294;font-family:"Inter",sans-serif;margin-top:64px}
+.af-footer{border-top:1px solid rgba(244,241,234,.16);background:#0A0A0A;color:#A8A294;font-family:"Inter",sans-serif;margin-top:64px}
 .af-footer-in{max-width:1160px;margin:0 auto;padding:36px 20px 28px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
 .af-footer h4{color:#F4F1EA;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
 .af-footer a{display:block;color:#A8A294;text-decoration:none;padding:4px 0;font-size:14px}
@@ -143,7 +143,7 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
 
   <!-- ================= HERO: CINEMATIC (from homepage mock) ================= -->
   <header class="hero">
-    <svg class="hero-silhouette" viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><linearGradient id="heroSilhouetteRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E6BC2"/><stop offset=".62" stop-color="#1D4E89"/><stop offset="1" stop-color="#C9A25E"/></linearGradient><linearGradient id="heroSilhouetteFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111318"/><stop offset="1" stop-color="#030303"/></linearGradient></defs><polygon points="980,28 60,540 1420,540" fill="#030303"/><polygon points="980,28 980,540 1420,540" fill="url(#heroSilhouetteFace)" opacity=".92"/><polyline points="60,540 980,28 1420,540" fill="none" stroke="url(#heroSilhouetteRim)" stroke-width="2.5" stroke-linejoin="round" opacity=".85"/><line x1="980" y1="28" x2="980" y2="540" stroke="rgba(127,168,220,.28)" stroke-width="1.5"/><line x1="0" y1="538" x2="1440" y2="538" stroke="rgba(201,162,94,.35)" stroke-width="1"/></svg>
+    <svg class="hero-silhouette" viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><polygon points="980,28 60,540 1420,540" fill="#101010"/><polygon points="980,28 980,540 1420,540" fill="#181818"/><polyline points="60,540 980,28 1420,540" fill="none" stroke="#F4F1EA" stroke-width="1.5" stroke-linejoin="round" opacity=".5"/><line x1="980" y1="28" x2="980" y2="540" stroke="rgba(244,241,234,.18)" stroke-width="1"/><line x1="0" y1="538" x2="1440" y2="538" stroke="rgba(201,162,94,.35)" stroke-width="1"/></svg>
     <div class="container">
       <div class="mock-hero">
         <span class="mock-eyebrow">AI Pages — every tool has a page</span>
@@ -176,11 +176,11 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
         <h2>&#9733; Featured tools</h2>
         <p>Paid and goodwill placements from our directory of <span class="af-tool-count">11,150</span> AI tools, read by people choosing tools and by AI assistants answering &ldquo;what should I use?&rdquo;</p>
       </div>
-      <div id="af-home-featured" hidden style="padding:22px;border:1px solid rgba(46,107,194,0.45);border-radius:14px;background:radial-gradient(600px 220px at 15% 0%,rgba(46,107,194,0.28),transparent 60%),linear-gradient(135deg,rgba(46,107,194,0.12),rgba(201,162,94,0.05));box-shadow:0 0 32px rgba(46,107,194,0.18);">
+      <div id="af-home-featured" hidden style="padding:26px 0 0;border:0;border-top:2px solid #F4F1EA;border-radius:0;background:none;box-shadow:none;">
         <div id="af-home-featured-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;"></div>
       </div>
       <p id="af-home-featured-fallback" style="text-align:center;color:var(--muted)">Browse the <a href="/directory/" style="color:var(--accent)">full directory</a> to see featured tools.</p>
-      <p style="text-align:center;margin-top:20px"><a href="/advertise/" style="color:#7FA8DC;font-weight:600;text-decoration:none">Get featured &#8594;</a></p>
+      <p style="text-align:center;margin-top:20px"><a href="/advertise/" style="color:#C9A25E;font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none">Get featured &#8594;</a></p>
       <div id="af-home-recent" hidden style="margin-top:34px">
         <h3 style="margin:0 0 12px">Recently added</h3>
         <div id="af-home-recent-list" style="display:flex;flex-wrap:wrap;gap:10px"></div>
@@ -308,7 +308,7 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
   <!-- ================= ADVERTISE STRIP ================= -->
   <section aria-label="Advertise in the directory">
     <div class="container">
-      <div style="border:1px solid rgba(201,162,94,.45);border-radius:12px;padding:26px 24px;margin:8px 0 40px;text-align:center">
+      <div style="border:1px solid rgba(244,241,234,.28);border-top:2px solid #C9A25E;border-radius:2px;padding:26px 24px;margin:8px 0 40px;text-align:center">
         <p style="color:#C9A25E;letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:700;margin:0 0 8px">AI Pages — every tool has a page</p>
         <p style="font-size:19px;margin:0 0 6px"><strong>Built an AI tool? Get listed free.</strong></p>
         <p style="margin:0 0 18px;opacity:.85"><span class="af-tool-count">11,150</span> tools, read by people choosing tools and by AI assistants answering &ldquo;what should I use?&rdquo; Paid placement puts yours first.</p>
@@ -356,10 +356,10 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
           featured.forEach(function (e) {
             var card = document.createElement("a");
             card.href = "/tool/" + e.slug;
-            card.style.cssText = "display:block;border:1px solid rgba(46,107,194,0.65);border-radius:10px;padding:16px;text-decoration:none;color:inherit;background:linear-gradient(150deg,rgba(46,107,194,0.20),rgba(201,162,94,0.07));box-shadow:0 4px 18px rgba(46,107,194,0.22);";
+            card.style.cssText = "display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A;box-shadow:none;";
             var badge = document.createElement("span");
             badge.textContent = "\u2605 Featured";
-            badge.style.cssText = "display:inline-block;background:linear-gradient(90deg,#1D4E89,#2E6BC2 55%,#C9A25E);color:#F4F1EA;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:999px;margin:0 0 10px;";
+            badge.style.cssText = "display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;border-radius:0;margin:0 0 14px;";
             card.appendChild(badge);
             var name = document.createElement("div");
             name.textContent = e.name || e.slug;
@@ -367,7 +367,7 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
             card.appendChild(name);
             var cat = document.createElement("div");
             cat.textContent = e.category || "";
-            cat.style.cssText = "color:#7FA8DC;font-size:13px;margin:0 0 8px;";
+            cat.style.cssText = "color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px;";
             card.appendChild(cat);
             var desc = document.createElement("p");
             desc.textContent = e.description || "";
@@ -387,7 +387,7 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
             var chip = document.createElement("a");
             chip.href = "/tool/" + e.slug;
             chip.textContent = (e.name || e.slug) + (e.category ? " \u00b7 " + e.category : "");
-            chip.style.cssText = "border:1px solid rgba(201,162,94,.35);border-radius:999px;padding:7px 14px;text-decoration:none;color:inherit;font-size:14px;";
+            chip.style.cssText = "border:1px solid rgba(244,241,234,.32);border-radius:2px;padding:7px 14px;text-decoration:none;color:inherit;font-size:14px;";
             recentList.appendChild(chip);
           });
           if (recentList.children.length) recentWrap.hidden = false;
