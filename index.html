@@ -54,6 +54,11 @@
     .brand{font-family:var(--font-display);letter-spacing:.05em;text-transform:uppercase}
     .brand-mark{width:32px;height:32px;vertical-align:-8px;margin-right:9px}
     h1,h2{font-family:var(--font-display);font-weight:700;letter-spacing:.006em}
+    /* Simple header (Dec 15, 2026): logo, Directory, Builder, My Page, Sign in; rest in menu */
+    .nav-links .nav-extra{display:none}
+    .nav-links.open .nav-extra{display:block}
+    .nav-toggle{display:inline-flex !important}
+    @media (min-width:769px){.nav-links.open{position:absolute;top:100%;right:16px;flex-direction:column;align-items:flex-start;background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:14px 18px;gap:12px;z-index:50}}
   </style>
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KFZ7N4LF');</script>
   <script type="application/ld+json">
@@ -89,19 +94,18 @@
         AI Framework
       </a>
       <div class="nav-links" id="navLinks">
-        <a href="https://ai-framework.io/directory/">AI Tools</a>
+        <a href="https://ai-framework.io/directory/">Directory</a>
         <a href="https://ai-framework.io/build-my-framework/">Builder</a>
-        <a href="/ai-pages/">AI Pages</a>
-        <a href="https://ai-framework.io/playbooks/">Playbooks</a>
-        <a href="https://ai-framework.io/promptlab">Prompt Lab</a>
-        <a href="https://ai-framework.io/money-lab/">Money Lab</a>
-        <a href="#pricing">Pricing</a>
-        <a href="/advertise/">Advertise</a>
+        <a class="nav-extra" href="/ai-pages/">AI Pages</a>
+        <a class="nav-extra" href="#pricing">Pricing</a>
+        <a class="nav-extra" href="/advertise/">Advertise</a>
+        <a class="nav-extra" href="https://ai-framework.io/playbooks/">Playbooks</a>
+        <a class="nav-extra" href="https://ai-framework.io/promptlab">Prompt Lab</a>
+        <a class="nav-extra" href="https://ai-framework.io/money-lab/">Money Lab</a>
       </div>
       <div class="nav-cta">
         <a class="nav-mypage" href="/my-page/">My Page</a>
         <span data-af-auth></span>
-        <a class="btn btn-primary btn-sm" href="https://ai-framework.io/build-my-framework/">Build My AI Framework</a>
         <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -111,25 +115,12 @@
   <header class="hero">
     <div class="container">
       <div class="mock-hero">
-        <span class="mock-eyebrow">Your AI Operating System</span>
+        <span class="mock-eyebrow">The Yellow Pages for AI</span>
         <h1 class="mock-h1">Stop browsing<br><a class="mock-gold" style="text-decoration:none" href="https://ai-framework.io/directory/">AI tools.</a></h1>
         <p class="mock-lede">Tell us what you want to accomplish. We&#8217;ll help you choose the right AI tools and build a practical system to get it done.</p>
         <div class="mock-ctas">
           <a class="btn btn-primary" href="/build-my-framework/">Build my AI framework &#8594;</a>
           <a class="btn btn-secondary" href="/directory/">Browse <span class="af-tool-count">11,150</span> tools &#8594;</a>
-        </div>
-        <div class="mock-strip">
-          <a class="mock-card" href="/build-my-framework/"><span class="mock-ic">&#9673;</span><span><b>Builder</b>Goal to working system in 3 steps</span></a>
-          <a class="mock-card" href="/directory/"><span class="mock-ic">&#9634;</span><span><b>Directory</b><span class="af-tool-count">11,150</span> tools, verified &amp; tracked</span></a>
-          <a class="mock-card" href="/playbooks/"><span class="mock-ic">&#9655;</span><span><b>Playbooks</b>100 ways people put AI to work</span></a>
-        </div>
-        <div class="mock-strip" style="margin-top:22px;padding-top:0;border-top:0">
-          <a class="mock-card" href="/money-lab/"><span class="mock-ic">&#9670;</span><span><b>Money Lab</b>50 money ideas to explore, plus a starter matcher demo</span></a>
-          <a class="mock-card" href="/promptlab"><span class="mock-ic">&#9998;</span><span><b>Prompt Lab</b>Free prompt workspace, open to everyone</span></a>
-          <a class="mock-card" href="/industries/security/"><span class="mock-ic">&#9651;</span><span><b>Security Tools</b>Security tools, grouped in one industry hub</span></a>
-          <a class="mock-card" href="/industries/recruiting/"><span class="mock-ic">&#9675;</span><span><b>Recruiting Tools</b>Recruiting tools, grouped in one industry hub</span></a>
-          <a class="mock-card" href="/bidding/"><span class="mock-ic">&#9671;</span><span><b>Bidding Tools</b>A bidding toolkit to work through, not live bid postings</span></a>
-          <a class="mock-card" href="/accuracy/"><span class="mock-ic">&#9653;</span><span><b>Accuracy Report</b>An aggregate, anonymized look at AI answer accuracy</span></a>
         </div>
       </div>
     </div>
@@ -178,132 +169,6 @@
     </div>
   </section>
 
-  <!-- ================= EXAMPLE WORKFLOWS ================= -->
-  
-  <section id="how">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow">How it works</span>
-        <h2>From goal to working system in three steps</h2>
-        <p>No guesswork, no 40-tab research spiral. Just a practical stack matched to what you're actually trying to do.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card reveal">
-          <div class="icon" aria-hidden="true">◉</div>
-          <h3>1. Tell us your goal</h3>
-          <p>Describe what you want to accomplish, your budget, and your experience level. One minute, plain language.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon" aria-hidden="true">◈</div>
-          <h3>2. Get your framework</h3>
-          <p>We match you with the right tools, show you what they'll cost, and lay out setup steps with reusable prompts.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon" aria-hidden="true">▶</div>
-          <h3>3. Put it to work</h3>
-          <p>Follow the workflow, save your stack, and refine it as you grow. Your framework evolves with your work.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= USE CASES ================= -->
-  
-  <section id="use-cases" style="background: var(--bg-2);">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Who it's for</span>
-        <h2>One platform, four ways to work</h2>
-        <p>Different work needs different stacks. Here are examples of what people build with AI Framework.</p>
-      </div>
-      <div class="grid-4">
-        <div class="card reveal">
-          <div class="icon" aria-hidden="true">🏢</div>
-          <h3>Business owners</h3>
-          <ul>
-            <li>Lead capture &amp; follow-up systems</li>
-            <li>Customer message drafting</li>
-            <li>Prospect organization</li>
-          </ul>
-        </div>
-        <div class="card reveal">
-          <div class="icon" aria-hidden="true">✦</div>
-          <h3>Creators</h3>
-          <ul>
-            <li>Content idea → draft pipelines</li>
-            <li>Repurposing across platforms</li>
-            <li>Visual asset workflows</li>
-          </ul>
-        </div>
-        <div class="card reveal">
-          <div class="icon" aria-hidden="true">⌨</div>
-          <h3>Developers</h3>
-          <ul>
-            <li>Coding assistant stacks</li>
-            <li>Docs &amp; research workflows</li>
-            <li>Automation between tools</li>
-          </ul>
-        </div>
-        <div class="card reveal">
-          <div class="icon" aria-hidden="true">◩</div>
-          <h3>Agencies</h3>
-          <ul>
-            <li>Reusable client templates</li>
-            <li>Multi-client project systems</li>
-            <li>Reporting workflows</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FEATURED TOOLS ================= -->
-  
-  <section id="workflows" style="background: var(--bg-2);">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">What the builder produces</span>
-        <h2>Example workflows</h2>
-        <p>Illustrative examples of the step-by-step systems the AI Framework Builder generates — tools, setup steps, and reusable prompts included.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card wf-card reveal">
-          <span class="wf-note">Example</span>
-          <h3>Lead follow-up system</h3>
-          <p>For a business owner who wants to capture leads, draft follow-ups, and organize prospects — without dropping anyone.</p>
-          <ul class="wf-steps">
-            <li>Capture every lead in one place</li>
-            <li>Draft personalized follow-ups in minutes</li>
-            <li>Automate routine touches, stay human on the rest</li>
-          </ul>
-          <div class="wf-tools">Stack example: Notion · Claude · Zapier</div>
-        </div>
-        <div class="card wf-card reveal">
-          <span class="wf-note">Example</span>
-          <h3>Content engine</h3>
-          <p>For a creator turning one idea into a week of posts, drafts, and visuals across platforms.</p>
-          <ul class="wf-steps">
-            <li>Brainstorm and outline with a writing assistant</li>
-            <li>Draft once, adapt per platform</li>
-            <li>Generate matching visuals in the same pass</li>
-          </ul>
-          <div class="wf-tools">Stack example: ChatGPT · Canva · Notion</div>
-        </div>
-        <div class="card wf-card reveal">
-          <span class="wf-note">Example</span>
-          <h3>Research workflow</h3>
-          <p>For anyone who needs to go from a hard question to a sourced, trustworthy brief.</p>
-          <ul class="wf-steps">
-            <li>Gather sources with cited answers</li>
-            <li>Synthesize findings into a structured draft</li>
-            <li>Verify key claims against originals</li>
-          </ul>
-          <div class="wf-tools">Stack example: Perplexity · Claude · Notion</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= MORE THAN A DIRECTORY ================= -->
   
   <section id="more-than-a-directory">
@@ -314,8 +179,6 @@
       <div class="reveal">
         <p>AI Framework helps you find the right AI tools, turn them into a practical system for a real goal, and keep that system saved in your workspace.</p>
         <p>With an AI Page, you can publish a working system and show what your AI does. Meet the systems in the Builder — Nova for content, Recon for leads, Flip for resale, Saver for bills, Clip for coupons, Gauge for material prices, BidWatch for contracts. Tap Steel and one builds itself for you. Other people can <strong>Steel</strong> your published system — copy it into their own workspace, keep the credit line, and make it theirs.</p>
-        <p>Free gets you started. Paid plans are for people who want to save more frameworks, keep their favorites synced, and run AI systems for a team or clients.</p>
-        <p>The Premium Vault adds playbooks 51–100 for a one-time $39. AI Framework also audits what AI assistants say about a business, fixes the source pages those answers come from, and re-checks the answers over time.</p>
       </div>
     </div>
   </section>
@@ -387,149 +250,9 @@
     </div>
   </section>
 
-  <!-- ================= FINAL CTA ================= -->
-  
   <section id="top10">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow">Start here</span>
-        <h2>10 ways people are putting AI to work</h2>
-        <p>Free playbooks with the full steps. Pick one and let AI do the heavy lifting.</p>
-      </div>
-      <div class="t10-list">
-        <a class="t10-row" href="https://ai-framework.io/playbooks/#pb-8"><span class="t10-num">01</span><span class="t10-name">The AI Children&#8217;s Book Print-on-Demand Loop</span><span class="t10-arrow">&#8594;</span></a>
-        <a class="t10-row" href="https://ai-framework.io/playbooks/#pb-11"><span class="t10-num">02</span><span class="t10-name">The AI Faceless Cooking Channel</span><span class="t10-arrow">&#8594;</span></a>
-        <a class="t10-row" href="https://ai-framework.io/playbooks/#pb-5"><span class="t10-num">03</span><span class="t10-name">The AI True Crime Podcast Machine</span><span class="t10-arrow">&#8594;</span></a>
-        <a class="t10-row" href="https://ai-framework.io/playbooks/#pb-2"><span class="t10-num">04</span><span class="t10-name">The AI Newsletter Cloner</span><span class="t10-arrow">&#8594;</span></a>
-        <a class="t10-row" href="https://ai-framework.io/playbooks/#pb-16"><span class="t10-num">05</span><span class="t10-name">The Notion Template Factory</span><span class="t10-arrow">&#8594;</span></a>
-        <a class="t10-row" href="https://ai-framework.io/playbooks/#pb-24"><span class="t10-num">06</span><span class="t10-name">The Custom Coloring Book Engine</span><span class="t10-arrow">&#8594;</span></a>
-        <a class="t10-row" href="https://ai-framework.io/playbooks/#pb-29"><span class="t10-num">07</span><span class="t10-name">The AI Resume Makeover Kits</span><span class="t10-arrow">&#8594;</span></a>
-        <a class="t10-row" href="https://ai-framework.io/playbooks/#pb-32"><span class="t10-num">08</span><span class="t10-name">The Local GMB Review Booster</span><span class="t10-arrow">&#8594;</span></a>
-        <a class="t10-row" href="https://ai-framework.io/playbooks/#pb-35"><span class="t10-num">09</span><span class="t10-name">The Real Estate AI Listing Overhaul</span><span class="t10-arrow">&#8594;</span></a>
-        <a class="t10-row" href="https://ai-framework.io/playbooks/#pb-43"><span class="t10-num">10</span><span class="t10-name">The Simple Video Captions Agency</span><span class="t10-arrow">&#8594;</span></a>
-      </div>
-      <p class="t10-more"><a href="https://ai-framework.io/playbooks/">See all 100 playbooks &#8594;</a></p>
-    </div>
-  </section>
-
-  <!-- ================= HOW IT WORKS ================= -->
-  <section>
-    <div class="container">
-      <div class="final-cta reveal">
-        <span class="eyebrow">Your AI Operating System</span>
-        <h2>Start with your goal. We'll handle the stack.</h2>
-        <p>Tell us what you want to accomplish. We'll help you choose the right AI tools and build a practical system to get it done.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#builderForm">Build My AI Framework</a>
-          <a class="btn btn-secondary" href="https://ai-framework.io/directory/">Explore AI Tools</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= BUILDER (below hero, so the hero stays cinematic) ================= -->
-  <section>
-    <div class="container">
-        <div class="fw-def reveal">
-          <span class="fw-def-label">What&#8217;s a framework?</span>
-          <p><strong>Your goal, turned into a working AI system</strong> — the right tools, in the right order, with the exact steps to run them. Not another app to figure out. A system that does the job.</p>
-        </div>
-      <div id="builderForm">
-        <div class="steps-bar" aria-hidden="true">
-          <div class="step-pill" data-step="1">1 · Your goal</div>
-          <div class="step-pill" data-step="2">2 · Budget &amp; experience</div>
-          <div class="step-pill" data-step="3">3 · Requirements</div>
-        </div>
-
-        <!-- STEP 1 -->
-        <div class="bpanel" id="bpanel1">
-          <div class="bpanel-card">
-            <h2>What are you trying to accomplish?</h2>
-            <p class="p-sub">Start with the outcome. The tools come second.</p>
-            <div class="bfield">
-              <label for="bGoal">Your goal</label>
-              <p class="hint">One or two sentences. Be specific — "get more clients" beats "grow business".</p>
-              <textarea class="binput" id="bGoal" placeholder="e.g. I run a small marketing agency and want to follow up with every lead without dropping anyone"></textarea>
-            </div>
-            <div class="bfield">
-              <span class="bfield-label" id="roleLabel">Which best describes you?</span>
-              <div class="chip-grid" id="roleChips" role="group" aria-labelledby="roleLabel">
-                <button type="button" class="pick-chip" data-role="business">Business owner</button>
-                <button type="button" class="pick-chip" data-role="creator">Creator</button>
-                <button type="button" class="pick-chip" data-role="developer">Developer</button>
-                <button type="button" class="pick-chip" data-role="agency">Agency / freelancer</button>
-                <button type="button" class="pick-chip" data-role="personal">Personal productivity</button>
-              </div>
-            </div>
-            <div class="bfield" style="margin-top: 28px;">
-              <span class="bfield-label">Or start from a template</span>
-              <p class="hint">One click fills in a proven starting point — edit everything, keep what works.</p>
-              <div class="template-grid" id="templateGrid"></div>
-            </div>
-            <p class="b-err" id="bErr"></p>
-            <div class="bnav">
-              <span></span>
-              <button type="button" class="btn btn-primary" id="toStep2">Continue →</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- STEP 2 -->
-        <div class="bpanel" id="bpanel2">
-          <div class="bpanel-card">
-            <h2>Budget &amp; experience</h2>
-            <p class="p-sub">So we recommend tools you'll actually adopt.</p>
-            <div class="bfield">
-              <span class="bfield-label" id="budgetLabel">Monthly budget for AI tools</span>
-              <div class="chip-grid" id="budgetChips" role="group" aria-labelledby="budgetLabel">
-                <button type="button" class="pick-chip" data-val="free">Free only<span class="sub">$0 — free tiers only</span></button>
-                <button type="button" class="pick-chip" data-val="starter">Starter<span class="sub">Up to $50/mo</span></button>
-                <button type="button" class="pick-chip" data-val="growth">Growth<span class="sub">$50–200/mo</span></button>
-                <button type="button" class="pick-chip" data-val="scale">Scale<span class="sub">$200+/mo — best tools</span></button>
-              </div>
-            </div>
-            <div class="bfield">
-              <span class="bfield-label" id="expLabel">Your experience with AI tools</span>
-              <div class="chip-grid" id="expChips" role="group" aria-labelledby="expLabel">
-                <button type="button" class="pick-chip" data-val="beginner">Just getting started</button>
-                <button type="button" class="pick-chip" data-val="intermediate">Comfortable</button>
-                <button type="button" class="pick-chip" data-val="advanced">Power user</button>
-              </div>
-            </div>
-            <div class="bnav">
-              <button type="button" class="btn btn-secondary" id="backTo1">← Back</button>
-              <button type="button" class="btn btn-primary" id="toStep3">Continue →</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- STEP 3 -->
-        <div class="bpanel" id="bpanel3">
-          <div class="bpanel-card">
-            <h2>What should your stack handle?</h2>
-            <p class="p-sub">Pick any that apply. Skip what doesn't.</p>
-            <div class="bfield">
-              <div class="check-grid" id="reqGrid">
-                <div class="check-card" data-req="automation" role="checkbox" aria-checked="false" tabindex="0"><span class="box">✓</span><span><span class="t">Automate repetitive work</span><br><span class="d">Hands-off workflows between apps</span></span></div>
-                <div class="check-card" data-req="team" role="checkbox" aria-checked="false" tabindex="0"><span class="box">✓</span><span><span class="t">Collaborate with a team</span><br><span class="d">Shared docs, chat, projects</span></span></div>
-                <div class="check-card" data-req="content" role="checkbox" aria-checked="false" tabindex="0"><span class="box">✓</span><span><span class="t">Create content</span><br><span class="d">Writing, social, video, visuals</span></span></div>
-                <div class="check-card" data-req="research" role="checkbox" aria-checked="false" tabindex="0"><span class="box">✓</span><span><span class="t">Research &amp; learn faster</span><br><span class="d">Sourced answers, summaries</span></span></div>
-                <div class="check-card" data-req="code" role="checkbox" aria-checked="false" tabindex="0"><span class="box">✓</span><span><span class="t">Build / code</span><br><span class="d">Ship software faster</span></span></div>
-                <div class="check-card" data-req="design" role="checkbox" aria-checked="false" tabindex="0"><span class="box">✓</span><span><span class="t">Design visuals</span><br><span class="d">Graphics, brand, prototypes</span></span></div>
-                <div class="check-card" data-req="data" role="checkbox" aria-checked="false" tabindex="0"><span class="box">✓</span><span><span class="t">Organize data &amp; customers</span><br><span class="d">CRMs, trackers, pipelines</span></span></div>
-                <div class="check-card" data-req="voice" role="checkbox" aria-checked="false" tabindex="0"><span class="box">✓</span><span><span class="t">Audio &amp; voice</span><br><span class="d">Podcasts, voiceovers, video</span></span></div>
-              </div>
-            </div>
-            <div class="bnav">
-              <button type="button" class="btn btn-secondary" id="backTo2">← Back</button>
-              <button type="button" class="btn btn-primary" id="generate">Generate my framework →</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="builderResults" aria-live="polite" style="margin-top: 48px;"></div>
-      <p class="hero-note hero-note-center">Free to use · No signup needed · Your frameworks save to your browser</p>
+    <div class="container" style="text-align:center">
+      <p style="color:var(--muted)">Free playbooks with the full steps: <a href="https://ai-framework.io/playbooks/" style="color:var(--accent);font-weight:600">10 ways people are putting AI to work &#8594;</a> &#183; <a href="https://ai-framework.io/playbooks/" style="color:var(--accent);font-weight:600">See all 100 playbooks &#8594;</a></p>
     </div>
   </section>
 
@@ -596,7 +319,6 @@
   <script src="static/js/main.js" defer></script>
   <script src="static/js/af-auth.js" defer></script>
   <script src="static/js/af-billing.js" defer></script>
-  <script src="static/js/builder.js" defer></script>
   <script>
   /* Homepage live directory strip (Dec 15, 2026): Featured placements,
      recently added, and tool count from live directory data.
