@@ -127,6 +127,8 @@ section { padding: 96px 0; }
 .nav-links a:hover { color: var(--text); }
 
 .nav-cta { display: flex; align-items: center; gap: 12px; }
+.nav-mypage { color: var(--muted); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.nav-mypage:hover { color: var(--text); }
 
 .nav-toggle {
   display: none;
