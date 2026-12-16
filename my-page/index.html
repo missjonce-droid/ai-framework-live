@@ -43,9 +43,29 @@
   .fw textarea{min-height:52px;margin-top:10px}
   .fw .save-note{margin-top:8px;padding:8px 13px;font-size:10.5px}
   .view-link{color:var(--brass);font-weight:600;text-decoration:none}
+
+  .site-top{border-bottom:1px solid var(--line);background:rgba(11,11,11,.92)}
+  .site-top-in{max-width:1020px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+  .site-brand{color:var(--ivory);text-decoration:none;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:8px}
+  .site-brand .dot{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#F0CE7E,#8A6A24);display:inline-block;flex:none}
+  .site-top nav{margin-left:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+  .site-top nav a{color:var(--dim);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+  .site-top nav a:hover{color:var(--copper2)}
+  .site-top .btn{margin-top:0;padding:8px 14px;font-size:13px;letter-spacing:0;text-transform:none;font-family:inherit;border-radius:999px;background:none;color:var(--ivory);border:1px solid rgba(201,162,94,.6);cursor:pointer;font-weight:600}
+  .site-top .af-auth-email{color:var(--dim);font-size:13px}
+  @media(max-width:560px){.site-top-in{padding:10px 14px;gap:8px}.site-brand{font-size:15px}.site-top nav{gap:10px}.site-top nav a{font-size:13px}}
 </style>
 </head>
 <body>
+<div class="site-top"><div class="site-top-in">
+  <a class="site-brand" href="/"><span class="dot" aria-hidden="true"></span>AI Framework</a>
+  <nav aria-label="Site">
+    <a href="/build-my-framework/">Builder</a>
+    <a href="/ai-pages/">AI Pages</a>
+    <a href="/my-page/">My Page</a>
+    <span data-af-auth></span>
+  </nav>
+</div></div>
 <header><div class="wrap">
   <p class="kicker">AI Pages</p>
   <h1>Your AI, on display.</h1>
@@ -176,5 +196,6 @@
   }
 })();
 </script>
+<script src="/static/js/af-auth.js" defer></script>
 </body>
 </html>
