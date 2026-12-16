@@ -96,8 +96,8 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
         <p><strong>Built an AI tool?</strong> <a href="/advertise/">Submit your tool — free</a> · <a href="/advertise/">Advertise</a> to be seen first.</p>
       </div>
 
-      <section id="af-featured-strip" hidden aria-label="Featured tools" style="margin:0 0 28px;padding:22px;border:1px solid rgba(34,211,238,0.45);border-radius:14px;background:radial-gradient(600px 220px at 15% 0%,rgba(14,165,233,0.28),transparent 60%),linear-gradient(135deg,rgba(14,165,233,0.12),rgba(201,162,94,0.05));box-shadow:0 0 32px rgba(14,165,233,0.18);">
-        <h3 style="color:#7DD3FC;margin:0 0 14px;font-size:20px;">★ Featured tools</h3>
+      <section id="af-featured-strip" hidden aria-label="Featured tools" style="margin:0 0 28px;padding:22px;border:1px solid rgba(46,107,194,0.45);border-radius:14px;background:radial-gradient(600px 220px at 15% 0%,rgba(46,107,194,0.28),transparent 60%),linear-gradient(135deg,rgba(46,107,194,0.12),rgba(201,162,94,0.05));box-shadow:0 0 32px rgba(46,107,194,0.18);">
+        <h3 style="color:#7FA8DC;margin:0 0 14px;font-size:20px;">★ Featured tools</h3>
         <div id="af-featured-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;"></div>
       </section>
 
@@ -1013,10 +1013,10 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
         featured.forEach(function (e) {
           var card = document.createElement("a");
           card.href = "/tool/" + e.slug;
-          card.style.cssText = "display:block;border:1px solid rgba(34,211,238,0.65);border-radius:10px;padding:16px;text-decoration:none;color:inherit;background:linear-gradient(150deg,rgba(14,165,233,0.20),rgba(201,162,94,0.07));box-shadow:0 4px 18px rgba(14,165,233,0.22);";
+          card.style.cssText = "display:block;border:1px solid rgba(46,107,194,0.65);border-radius:10px;padding:16px;text-decoration:none;color:inherit;background:linear-gradient(150deg,rgba(46,107,194,0.20),rgba(201,162,94,0.07));box-shadow:0 4px 18px rgba(46,107,194,0.22);";
           var badge = document.createElement("span");
           badge.textContent = "\u2605 Featured";
-          badge.style.cssText = "display:inline-block;background:linear-gradient(90deg,#0284C7,#22D3EE 55%,#C9A25E);color:#F4F1EA;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:999px;margin:0 0 10px;";
+          badge.style.cssText = "display:inline-block;background:linear-gradient(90deg,#1D4E89,#2E6BC2 55%,#C9A25E);color:#F4F1EA;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:999px;margin:0 0 10px;";
           card.appendChild(badge);
           var name = document.createElement("div");
           name.textContent = e.name || e.slug;
@@ -1024,7 +1024,7 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
           card.appendChild(name);
           var cat = document.createElement("div");
           cat.textContent = e.category || "";
-          cat.style.cssText = "color:#7DD3FC;font-size:13px;margin:0 0 8px;";
+          cat.style.cssText = "color:#7FA8DC;font-size:13px;margin:0 0 8px;";
           card.appendChild(cat);
           var desc = document.createElement("p");
           desc.textContent = e.description || "";
