@@ -15,6 +15,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../static/css/main.css">
   <link rel="stylesheet" href="../static/css/builder.css">
+  <style>
+    details.result-details{border:1px solid rgba(201,162,94,.35);border-radius:14px;padding:14px 16px;margin:12px 0;background:rgba(255,255,255,.02)}
+    details.result-details>summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none}
+    details.result-details>summary::-webkit-details-marker{display:none}
+    details.result-details>summary::after{content:" +";opacity:.7}
+    details.result-details[open]>summary::after{content:" –"}
+    .tool-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .tool-row:last-child{border-bottom:none}
+    .tool-row .t-name{font-weight:700;font-size:17px}
+    .tool-row .t-cat{opacity:.7;font-size:14px}
+    .tool-row .t-band{white-space:nowrap;font-size:13px;border:1px solid rgba(201,162,94,.5);border-radius:999px;padding:3px 10px}
+  </style>
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KFZ7N4LF');</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebPage","name":"Build My AI Framework — AI Framework","url":"https://ai-framework.io/build-my-framework/","description":"A free guided tool for creating a practical AI stack based on your goal, budget, and experience level.","isPartOf":{"@type":"WebSite","name":"AI Framework","url":"https://ai-framework.io/"}}
@@ -47,9 +59,15 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">AI Framework Builder</span>
-        <h2>Build your AI stack in three steps</h2>
-        <p>Answer three quick questions. Get a personalized stack with costs, setup steps, reusable prompts, and a 3-week plan.</p>
+        <h2>Pick one. It builds itself.</h2>
+        <p>Tap a system. See your tools, costs, and first steps — saved automatically.</p>
       </div>
+
+      <div class="bfield" style="margin-bottom: 8px;">
+        <div class="template-grid" id="templateGrid"></div>
+      </div>
+
+      <p style="text-align:center; margin: 28px 0 20px; opacity:.75;">— or describe your own goal —</p>
 
       <div id="builderForm">
         <div class="steps-bar" aria-hidden="true">
@@ -77,11 +95,6 @@
                 <button type="button" class="pick-chip" data-role="agency">Agency / freelancer</button>
                 <button type="button" class="pick-chip" data-role="personal">Personal productivity</button>
               </div>
-            </div>
-            <div class="bfield" style="margin-top: 28px;">
-              <span class="bfield-label">Or start from a template</span>
-              <p class="hint">One click fills in a ready-made starting point — edit everything, keep what works.</p>
-              <div class="template-grid" id="templateGrid"></div>
             </div>
             <p class="b-err" id="bErr"></p>
             <div class="bnav">
@@ -146,7 +159,7 @@
       </div>
 
       <!-- RESULTS -->
-      <div id="builderResults" aria-live="polite" style="margin-top: 64px;"></div>
+      <div id="builderResults" aria-live="polite" style="margin-top: 24px;"></div>
     </div>
   </main>
 

@@ -147,11 +147,32 @@
 
   function estimateCost(picks) {
     var paidCount = picks.filter(function (p) { return p.tool.band !== "free"; }).length;
+    var paidOnly = picks.filter(function (p) { return p.tool.band === "paid"; })
+      .map(function (p) { return p.tool.name; });
+    var freeStart = picks.filter(function (p) { return p.tool.band !== "paid"; }).length;
     return {
-      start: 0,
+      start: paidOnly.length ? null : 0,
       roughCeiling: paidCount * 20,
-      paidCount: paidCount
+      paidCount: paidCount,
+      paidOnly: paidOnly,
+      freeStart: freeStart
     };
+  }
+
+  function costLine(cost, picks) {
+    var start;
+    if (!cost.paidOnly.length) {
+      start = "Start: <strong>$0/mo</strong> — free tiers first.";
+    } else if (cost.freeStart) {
+      start = "Start: <strong>paid from day one</strong> for " + esc(cost.paidOnly.join(", "))
+        + " (no free tier). The other " + cost.freeStart + " start free.";
+    } else {
+      start = "Start: <strong>paid from day one</strong> — none of these has a free tier.";
+    }
+    var ceiling = cost.roughCeiling
+      ? " Rough ceiling if you add paid plans: <strong>~$" + cost.roughCeiling + "/mo</strong>."
+      : "";
+    return start + ceiling;
   }
 
   function detectIntent(text) {
@@ -241,7 +262,7 @@
     return [
       "Create your free " + n[0] + " account today — not tomorrow.",
       "Run one real task from your goal through " + n[1] + ".",
-      "Copy the 3 prompts below into a doc you'll actually open.",
+      "Copy the 3 prompts above into a doc you'll actually open.",
       "Do the full workflow twice this week; note friction points.",
       "Revisit in 3 weeks: keep what saved time, cut the rest."
     ];
@@ -262,70 +283,79 @@
     var flow = buildWorkflow(picks, intent);
     var next = buildNextActions(picks);
     var roleLabel = ROLES[state.role] ? ROLES[state.role].label : "";
-    var budgetLabel = BUDGETS[state.budget] ? BUDGETS[state.budget].label + " (" + BUDGETS[state.budget].sub + ")" : "";
+    var bandShort = { free: "Free", freemium: "Free tier", paid: "Paid" };
 
-    var h = "";
+    // First screen: title, 4 compact tool rows, one honest cost line.
+    var h = '<div class="result-block"><h2 style="margin-bottom:4px;">Your system'
+      + (roleLabel ? " — for a " + esc(roleLabel.toLowerCase()) : "") + "</h2>";
+    picks.forEach(function (p) {
+      var t = p.tool;
+      h += '<div class="tool-row"><div><span class="t-name">' + esc(t.name)
+        + '</span> <span class="t-cat">· ' + esc(t.cat) + '</span></div>'
+        + '<span class="t-band">' + esc(bandShort[t.band] || t.band) + "</span></div>";
+    });
+    h += '<p style="margin-top:14px;font-size:16px;">' + costLine(cost, picks) + "</p>"
+      + '<p class="cost-disclaimer">Rough estimate — confirm current pricing with each provider before buying.</p></div>';
 
-    // Summary line
-    h += '<div class="result-block"><p class="r-sub" style="font-size:16px;color:var(--text);">Framework for <strong>' + esc(roleLabel) + '</strong> · Budget: <strong>' + esc(budgetLabel) + '</strong> · Experience: <strong>' + esc(EXPERIENCE[state.experience] || "") + '</strong></p></div>';
-
-    // 1. Stack
-    h += '<div class="result-block"><h2>Your AI stack</h2><p class="r-sub">Four tools matched to your goal, your budget, and your experience level. Start free; pay only when a tool earns it.</p><div class="stack-grid">';
+    // Depth behind taps.
+    var d = "";
+    d += '<details class="result-details"><summary>Setup steps</summary>';
     picks.forEach(function (p) {
       var t = p.tool;
       var why = p.matched.length
-        ? "Matched to your goal on: <strong>" + esc(p.matched.join(", ")) + "</strong>."
-        : "A strong general fit for " + esc(roleLabel.toLowerCase()) + " work.";
-      h += '<div class="card stack-card"><div class="s-top"><span class="s-avatar">' + esc(t.name.charAt(0)) + '</span><div><h3>' + esc(t.name) + '</h3><span class="s-cat">' + esc(t.cat) + '</span></div></div>'
-        + '<span class="s-cost ' + t.band + '">' + esc(BAND_LABEL[t.band]) + '</span>'
-        + '<p class="s-why">' + why + " " + esc(t.blurb) + "</p>"
+        ? "Matched to your goal on: <strong>" + esc(p.matched.join(", ")) + "</strong>. "
+        : "";
+      d += '<div class="card stack-card" style="margin-top:14px;"><h3>' + esc(t.name)
+        + ' <span class="s-cat">' + esc(t.cat) + " · " + esc(BAND_LABEL[t.band]) + "</span></h3>"
+        + '<p class="s-why">' + why + esc(t.blurb) + "</p>"
         + '<ol class="s-setup">' + t.setup.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>"
-        + '<div class="s-alts"><strong>Free alternative:</strong> ' + esc(t.altFree) + '<br><strong>Paid alternative:</strong> ' + esc(t.altPaid) + "</div></div>";
+        + '<div class="s-alts"><strong>Free alternative:</strong> ' + esc(t.altFree)
+        + "<br><strong>Paid alternative:</strong> " + esc(t.altPaid) + "</div></div>";
     });
-    h += "</div></div>";
+    d += "</details>";
 
-    // 2. Cost
-    h += '<div class="result-block"><h2>Estimated monthly cost</h2><p class="r-sub">Start at zero. Add paid plans only when free tiers limit you.</p><div class="cost-banner">'
-      + '<div class="cost-cell"><div class="c-label">Starting cost</div><div class="c-value">$0/mo</div><div class="c-note">Begin on free tiers</div></div>'
-      + '<div class="cost-cell"><div class="c-label">Rough ceiling</div><div class="c-value">~$' + cost.roughCeiling + '/mo</div><div class="c-note">If you add paid plans later</div></div>'
-      + '<div class="cost-cell"><div class="c-label">Paid tools in stack</div><div class="c-value">' + cost.paidCount + " of " + picks.length + '</div><div class="c-note">The rest are free to start</div></div>'
-      + '</div><p class="cost-disclaimer">Rough estimate only — pricing changes. Confirm current pricing and limits with each provider before buying.</p></div>';
-
-    // 3. Plan
-    h += '<div class="result-block"><h2>Your 3-week implementation plan</h2><p class="r-sub">Small steps, in order. Most people fail by trying everything on day one.</p><div class="plan-timeline">';
+    d += '<details class="result-details"><summary>3-week plan</summary><div class="plan-timeline" style="margin-top:14px;">';
     plan.forEach(function (w) {
-      h += '<div class="plan-week"><div class="w-label">' + esc(w.week) + "<br><span style='color:var(--text);font-size:14px;'>" + esc(w.title) + "</span></div><ul>"
+      d += '<div class="plan-week"><div class="w-label">' + esc(w.week)
+        + "<br><span style='color:var(--text);font-size:14px;'>" + esc(w.title) + "</span></div><ul>"
         + w.items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul></div>";
     });
-    h += "</div></div>";
+    d += "</div></details>";
 
-    // 4. Prompts
-    h += '<div class="result-block"><h2>Reusable prompts</h2><p class="r-sub">Copy these into any AI assistant. They\'re written for your goal.</p>';
+    d += '<details class="result-details"><summary>Copy-paste prompts</summary>'
+      + '<p class="r-sub" style="margin-top:10px;">Copy these into any AI assistant. They\'re written for your goal.</p>';
     prompts.forEach(function (p, i) {
-      h += '<div class="card prompt-card"><div class="p-title">' + (i + 1) + ". " + esc(p.title) + '</div><div class="p-use">' + esc(p.use) + '</div><div class="prompt-body">' + esc(p.body) + '</div><button class="copy-btn" data-copy="' + i + '">Copy prompt</button></div>';
+      d += '<div class="card prompt-card"><div class="p-title">' + (i + 1) + ". " + esc(p.title)
+        + '</div><div class="p-use">' + esc(p.use) + '</div><div class="prompt-body">' + esc(p.body)
+        + '</div><button class="copy-btn" data-copy="' + i + '">Copy prompt</button></div>';
     });
-    h += "</div>";
+    d += "</details>";
 
-    // 5. Workflow
-    h += '<div class="result-block"><h2>How your tools work together</h2><p class="r-sub">One pass through your system, start to finish.</p><div class="flow">';
+    d += '<details class="result-details"><summary>How they work together</summary><div class="flow" style="margin-top:14px;">';
     flow.forEach(function (s, i) {
-      h += '<div class="flow-step"><div class="flow-num">' + (i + 1) + '</div><div class="flow-body"><h4>' + esc(s.t) + '<span class="f-tool">' + esc(s.tool) + '</span></h4><p>' + esc(s.d) + "</p></div></div>";
+      d += '<div class="flow-step"><div class="flow-num">' + (i + 1)
+        + '</div><div class="flow-body"><h4>' + esc(s.t) + '<span class="f-tool">' + esc(s.tool)
+        + "</span></h4><p>" + esc(s.d) + "</p></div></div>";
     });
-    h += "</div></div>";
+    d += "</div></details>";
 
-    // 6. Next actions — runnable workflow with persisted progress
     var wkey = workflowKey(state);
     var wdone = (getWF()[wkey] || {}).done || [];
     var wdoneCount = wdone.filter(Boolean).length;
-    h += '<div class="result-block"><h2>Next actions</h2><p class="r-sub">Do these in order. Check them off as you go — progress is saved in this browser.</p>';
-    h += '<div class="wf-head"><div class="wf-progress"><div class="wf-bar"><i id="wfBar" style="width:' + Math.round(100 * wdoneCount / next.length) + '%"></i></div><span class="wf-count" id="wfCount">' + wdoneCount + " of " + next.length + ' done</span></div><button class="btn btn-secondary btn-sm" id="wfReset" type="button">Reset</button></div>';
-    h += '<ul class="next-list" id="nextList">';
+    d += '<details class="result-details"><summary>Next actions</summary>'
+      + '<p class="r-sub" style="margin-top:10px;">Do these in order. Check them off as you go — progress is saved in this browser.</p>';
+    d += '<div class="wf-head"><div class="wf-progress"><div class="wf-bar"><i id="wfBar" style="width:'
+      + Math.round(100 * wdoneCount / next.length) + '%"></i></div><span class="wf-count" id="wfCount">'
+      + wdoneCount + " of " + next.length
+      + ' done</span></div><button class="btn btn-secondary btn-sm" id="wfReset" type="button">Reset</button></div>';
+    d += '<ul class="next-list" id="nextList">';
     next.forEach(function (n, i) {
-      h += '<li data-wi="' + i + '"' + (wdone[i] ? ' class="done"' : "") + '><span class="n-box">✓</span><span>' + esc(n) + "</span></li>";
+      d += '<li data-wi="' + i + '"' + (wdone[i] ? ' class="done"' : "")
+        + '><span class="n-box">✓</span><span>' + esc(n) + "</span></li>";
     });
-    h += "</ul></div>";
+    d += "</ul></details>";
 
-    return { html: h, picks: picks };
+    return { html: h, details: d, picks: picks };
   }
 
   /* ---------------- Persistence (this browser) ---------------- */
@@ -412,7 +442,10 @@
     });
     L.push("## Estimated monthly cost");
     L.push("");
-    L.push("- Starting cost: **$0/mo** — begin on free tiers");
+    L.push(cost.paidOnly.length
+      ? "- Starting cost: **paid from day one** for " + cost.paidOnly.join(", ") + " (no free tier)"
+        + (cost.freeStart ? "; the other " + cost.freeStart + " start free" : "")
+      : "- Starting cost: **$0/mo** — begin on free tiers");
     L.push("- Rough ceiling: **~$" + cost.roughCeiling + "/mo** if you add paid plans later");
     L.push("");
     L.push("_Rough estimate only — confirm current pricing with each provider before buying._");
@@ -484,9 +517,11 @@
         var tpl = TEMPLATES.filter(function (t) { return t.id === btn.getAttribute("data-template"); })[0];
         if (!tpl) return;
         state = applyTemplate(state, tpl);
+        if (!state.budget) state.budget = "starter";
+        if (!state.experience) state.experience = "beginner";
         fillForm(state);
         err("");
-        showStep(2);
+        document.getElementById("generate").click();
       });
     }
 
@@ -572,15 +607,15 @@
       var res = renderResults(state);
       var box = document.getElementById("builderResults");
       box.innerHTML = res.html
-        + '<div class="result-block"><div class="save-bar"><div class="s-info"><strong>Keep this framework</strong><span>Saved in this browser — no account needed yet.</span></div>'
-        + '<div class="save-actions"><button class="btn btn-primary btn-sm" id="saveFw">Save</button>'
-        + '<button class="btn btn-secondary btn-sm" id="saveCloud" style="display:none">Save to workspace</button>'
+        + '<div class="result-block"><div class="save-bar"><div class="s-info"><strong>It\'s yours — saved automatically</strong><span id="autoSaveStatus">Saved in this browser. Sign in to keep it in your workspace and publish it.</span></div>'
+        + '<div class="save-actions">'
         + '<a class="btn btn-primary btn-sm" id="viewMyPage" href="/my-page/" style="display:none">View in My Page →</a>'
         + '<button class="btn btn-secondary btn-sm" id="exportMd">Export .md</button>'
         + '<button class="btn btn-secondary btn-sm" id="copyAll">Copy all</button>'
         + '<button class="btn btn-secondary btn-sm" id="editInputs">Edit inputs</button>'
-        + '<button class="btn btn-secondary btn-sm" id="startOver">Start over</button></div></div>'
-        + '<div class="saved-list" id="savedList"></div></div>';
+        + '<button class="btn btn-secondary btn-sm" id="startOver">Start over</button></div></div></div>'
+        + res.details
+        + '<div class="result-block"><div class="saved-list" id="savedList"></div></div>';
       box.classList.add("show");
 
       // Copy buttons
@@ -657,51 +692,51 @@
           });
         });
       }
-      document.getElementById("saveFw").addEventListener("click", function () {
-        var list = getStore();
-        list.unshift(makeRecord(state));
+      // Saving is automatic: local right away, workspace too when signed in.
+      (function () {
+        var snap = JSON.parse(JSON.stringify(state));
+        var rec = makeRecord(snap);
+        var list = getStore().filter(function (s) {
+          var g = (s.inputs && s.inputs.goal) || s.goal;
+          return g !== snap.goal && s.goal !== rec.goal;
+        });
+        list.unshift(rec);
         setStore(list.slice(0, 20));
         paintSaved();
-        this.textContent = "Saved ✓";
-        var self = this;
-        setTimeout(function () { self.textContent = "Save"; }, 1600);
-      });
-      // Cloud save (Phase 5): only visible when signed in; the API enforces plan limits.
-      (function () {
-        var sc = document.getElementById("saveCloud");
-        if (!sc || !window.AFAuth) return;
+        var status = document.getElementById("autoSaveStatus");
+        var signedOutMsg = "Saved in this browser. Sign in to keep it in your workspace and publish it.";
+        if (!window.AFAuth || !window.AFAuth.me) return;
+        var cloudSaveStarted = false;
         window.AFAuth.me().then(function (auth) {
-          if (!auth || !auth.user) return;
-          sc.style.display = "";
-          sc.addEventListener("click", function () {
-            var btn = this;
-            btn.disabled = true;
-            btn.textContent = "Saving…";
-            var rec = makeRecord(state);
-            fetch("/api/v1/frameworks", {
-              method: "POST",
-              credentials: "same-origin",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                title: rec.title || ("Framework — " + String(state.goal || "").slice(0, 60)),
-                input: { goal: state.goal, role: state.role, budget: state.budget, experience: state.experience, reqs: state.reqs },
-                output: rec,
-              }),
+          if (!auth || !auth.user) { if (status) status.textContent = signedOutMsg; return; }
+          if (cloudSaveStarted) return;
+          cloudSaveStarted = true;
+          if (status) status.textContent = "Saving to your workspace…";
+          fetch("/api/v1/frameworks", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title: rec.title || ("Framework — " + String(snap.goal || "").slice(0, 60)),
+              input: { goal: snap.goal, role: snap.role, budget: snap.budget, experience: snap.experience, reqs: snap.reqs },
+              output: rec,
+            }),
+          })
+            .then(function (r) { return r.json().then(function (jj) { return { ok: r.ok, j: jj }; }); })
+            .then(function (res) {
+              if (res.ok) {
+                if (status) status.textContent = "Saved to your workspace ✓";
+                var mp = document.getElementById("viewMyPage");
+                if (mp) mp.style.display = "";
+              } else if (status) {
+                status.textContent = "Saved in this browser. The workspace save didn't go through — tap Generate again to retry.";
+              }
             })
-              .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-              .then(function (res) {
-                btn.textContent = res.ok ? "Saved to workspace ✓" : "Error: " + (res.j.error || "try again");
-                if (res.ok) {
-                  var mp = document.getElementById("viewMyPage");
-                  if (mp) mp.style.display = "";
-                }
-                setTimeout(function () { btn.disabled = false; btn.textContent = "Save to workspace"; }, 2200);
-              })
-              .catch(function () {
-                btn.disabled = false;
-                btn.textContent = "Save to workspace";
-              });
-          });
+            .catch(function () {
+              if (status) status.textContent = "Saved in this browser. The workspace save didn't go through — tap Generate again to retry.";
+            });
+        }).catch(function () {
+          if (status) status.textContent = signedOutMsg;
         });
       })();
       function downloadMarkdown() {
