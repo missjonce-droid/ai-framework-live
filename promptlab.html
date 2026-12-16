@@ -18,17 +18,17 @@ var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+
 j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-KFZ7N4LF');</script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+
+
 
 <style>
   :root{
     --bg:#0B0B0B; --surface:#141311; --line:#1E1B16;
     --text:#F4F1EA; --muted:#A8A294; --mint:#C9A25E; --amber:#D9A441;
-    --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
-    --body:"Inter",ui-sans-serif,system-ui,sans-serif;
-    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+    --display:"Space Grotesk","Inter",sans-serif;
+    --body:"Inter",-apple-system,"Segoe UI",sans-serif;
+    --mono:"Spline Sans Mono",ui-monospace,monospace;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
@@ -120,15 +120,58 @@ j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefo
 
   .nav .prompt-nav{max-width:1200px;min-height:72px;height:auto;gap:24px;padding-top:12px;padding-bottom:12px}.prompt-nav-links{display:flex;align-items:center;gap:22px}.prompt-nav-links a,.prompt-menu a{font-size:12px;color:var(--muted);text-decoration:none}.prompt-nav-links a:hover,.prompt-nav-links [aria-current],.prompt-menu a:hover,.prompt-menu [aria-current]{color:var(--mint)}.prompt-menu{display:none;position:relative}.prompt-menu summary{cursor:pointer;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;list-style:none}.prompt-menu>div{position:absolute;right:0;top:48px;width:230px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;box-shadow:0 15px 40px #0008}.prompt-menu a{display:block;padding:10px}.page-navigation{display:flex;align-items:center;justify-content:space-between;padding-top:20px;font-size:12px}.page-navigation>a{color:var(--muted);text-decoration:none}#history-controls:not([hidden]){display:flex;gap:10px}.page-navigation button{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);padding:7px 12px;border-radius:7px;cursor:pointer}.page-navigation button:disabled{opacity:.4;cursor:default}@media(max-width:900px){.prompt-nav-links{display:none}.prompt-menu{display:block}.nav .prompt-nav{min-height:64px}} 
 </style>
-</head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet"><style id="af-p0-system">
+:root{--font-display:"Space Grotesk","Inter",sans-serif;--font-body:"Inter",-apple-system,"Segoe UI",sans-serif;--display:"Space Grotesk","Inter",sans-serif;--body:"Inter",-apple-system,"Segoe UI",sans-serif;--mono:"Spline Sans Mono",ui-monospace,monospace}
+body{font-family:"Inter",-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
+.af-header{position:relative;z-index:60;background:rgba(11,11,11,.96);border-bottom:1px solid rgba(201,162,94,.28);font-family:"Inter",sans-serif}
+.af-header-in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.af-brand{display:flex;align-items:center;gap:10px;color:#F4F1EA;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;white-space:nowrap}
+.af-brand img{width:30px;height:30px;display:block}
+.af-nav{margin-left:auto;display:flex;align-items:center;gap:18px}
+.af-nav>a{color:#F4F1EA;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.af-nav>a:hover{color:#F0CE7E}
+.af-nav .btn{min-height:40px}
+.af-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid rgba(201,162,94,.55);border-radius:10px;color:#F4F1EA;font-size:20px;cursor:pointer;flex:none}
+.af-menu{position:absolute;top:100%;right:max(16px,calc((100vw - 1160px)/2));width:min(560px,calc(100vw - 32px));background:#141311;border:1px solid rgba(201,162,94,.35);border-radius:14px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.af-menu[hidden]{display:none}
+.af-cat-title{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9A25E;font-weight:700;margin:0 0 6px;font-family:"Spline Sans Mono",monospace}
+.af-menu a{display:block;color:#F4F1EA;text-decoration:none;padding:5px 0;font-size:15px}
+.af-menu a:hover{color:#F0CE7E}
+.af-footer{border-top:1px solid rgba(201,162,94,.28);background:#0B0B0B;color:#A8A294;font-family:"Inter",sans-serif;margin-top:64px}
+.af-footer-in{max-width:1160px;margin:0 auto;padding:36px 20px 28px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.af-footer h4{color:#F4F1EA;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+.af-footer a{display:block;color:#A8A294;text-decoration:none;padding:4px 0;font-size:14px}
+.af-footer a:hover{color:#F0CE7E}
+.af-footer-brand{display:flex;align-items:center;gap:10px;color:#F4F1EA;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:17px;margin-bottom:8px}
+.af-footer-brand img{width:28px;height:28px}
+.af-footer p{font-size:14px;line-height:1.55;margin:0}
+.af-footer-legal{max-width:1160px;margin:0 auto;padding:16px 20px 24px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.af-footer-legal a{display:inline;padding:0}
+@media(max-width:768px){.af-header-in{padding:8px 14px;gap:10px}.af-brand{font-size:16px}.af-nav{gap:12px}.af-nav>a{font-size:14px}.af-nav .af-auth-email{display:none}.af-menu{grid-template-columns:1fr 1fr;padding:16px}.af-footer-in{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.af-nav>a{display:none}.af-menu{grid-template-columns:1fr}}
+</style></head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFZ7N4LF" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<nav class="nav" aria-label="Main navigation"><div class="wrap prompt-nav">
-  <a class="brand" href="/" aria-label="AI Framework home">AI<span>/</span>Framework</a>
-  <div class="prompt-nav-links"><a href="/">Home</a><a href="/#directory">Explore tools</a><a href="/start-here/">Start here</a><a href="/promptlab" aria-current="page">Prompt Lab</a><a href="/playbooks/">Playbooks</a><a href="/build-my-framework/">Build my framework ↗</a></div>
-  <details class="prompt-menu"><summary>Menu ☰</summary><div><a href="/">Home</a><a href="/#directory">Explore tools</a><a href="/start-here/">Start here</a><a href="/promptlab" aria-current="page">Prompt Lab</a><a href="/playbooks/">Playbooks</a><a href="/build-my-framework/">Build my framework ↗</a></div></details>
-</div></nav>
+<header class="af-header">
+  <div class="af-header-in">
+    <a class="af-brand" href="/" aria-label="AI Framework home"><img src="/static/images/logo-disc.svg" alt="" width="30" height="30">AI Framework</a>
+    <nav class="af-nav" aria-label="Main navigation">
+      <a href="/directory/">Directory</a>
+      <a href="/build-my-framework/">Builder</a>
+      <span data-af-auth></span>
+      <button class="af-toggle" id="afNavToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="afMenu">&#9776;</button>
+    </nav>
+  </div>
+  <div class="af-menu" id="afMenu" hidden>
+    <div><span class="af-cat-title">Find tools</span><a href="/directory/">Directory — 11,150 tools</a><a href="/advertise/">Submit your tool — free</a><a href="/advertise/">Advertise</a></div>
+    <div><span class="af-cat-title">Build</span><a href="/build-my-framework/">Builder</a><a href="/promptlab">Prompt Lab</a><a href="/playbooks/">Playbooks</a></div>
+    <div><span class="af-cat-title">Make money</span><a href="/money-lab/">Money Lab</a><a href="/bidding/">Bidding Tools</a><a href="/industries/recruiting/">Recruiting Tools</a><a href="/industries/security/">Security Tools</a></div>
+    <div><span class="af-cat-title">Business</span><a href="/#pricing">Pricing</a><a href="/accuracy/">Accuracy Report</a><a href="/compare/zapier-make-n8n/">Compare</a></div>
+  </div>
+</header>
+<script>(function(){var t=document.getElementById("afNavToggle"),m=document.getElementById("afMenu");if(!t||!m)return;t.addEventListener("click",function(){var open=m.hidden;m.hidden=!open;t.setAttribute("aria-expanded",open?"true":"false");t.setAttribute("aria-label",open?"Close menu":"Open menu")});m.addEventListener("click",function(e){if(e.target.tagName==="A"){m.hidden=true;t.setAttribute("aria-expanded","false")}})})();</script>
 <div class="wrap page-navigation" aria-label="Page navigation"><a href="/">← Home</a><div id="history-controls" hidden><button type="button" id="page-back">← Back</button><button type="button" id="page-forward">Forward →</button></div></div>
 
 <header class="hero"><div class="wrap">
@@ -184,24 +227,20 @@ j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefo
   <div class="empty" id="dempty" hidden>Nothing matches that — try a shorter word, or browse a category above.</div>
 </div></section>
 
-<div class="wrap">
-  <div class="upsell">
-    <h2>Want the prompts already written?</h2>
-    <p><b>Prompt Alchemy</b> is the paid companion to this page — a full library of finished, field-tested prompts for business, creative work, and code, in the same style this tool builds. Learn the craft here free; skip straight to the results there.</p>
-    <a class="buy" id="buy" href="/prompt-alchemy">Get Prompt Alchemy</a>
-  </div>
-</div>
 
-<footer><div class="wrap">
-  <p>Prompt Lab is part of AI Framework — a curated directory of 1,500+ AI tools. <a href="/">Browse the directory →</a></p>
-</div></footer>
+
+<footer class="af-footer">
+  <div class="af-footer-in">
+    <div><div class="af-footer-brand"><img src="/static/images/logo-disc.svg" alt="" width="28" height="28">AI Framework</div><p>AI Pages — every tool has a page. 11,150 AI tools, read by people choosing tools and by AI assistants.</p></div>
+    <div><h4>Find tools</h4><a href="/directory/">Directory</a><a href="/advertise/">Submit your tool — free</a><a href="/advertise/">Advertise</a></div>
+    <div><h4>Build</h4><a href="/build-my-framework/">Builder</a><a href="/promptlab">Prompt Lab</a><a href="/playbooks/">Playbooks</a><a href="/money-lab/">Money Lab</a></div>
+    <div><h4>Business</h4><a href="/#pricing">Pricing</a><a href="/accuracy/">Accuracy Report</a><a href="/compare/zapier-make-n8n/">Compare</a><a href="/disclosure">Disclosure</a></div>
+  </div>
+  <div class="af-footer-legal"><span>&copy; <span id="year">2026</span> AI Framework LLC</span><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:hello@ai-framework.io">hello@ai-framework.io</a><span>Some links may earn us a commission.</span></div>
+</footer>
 
 <script>
-/* ==================== EDIT ZONE ====================
-   BUY_URL — where the Prompt Alchemy button points (Etsy listing,
-   Stripe link, or /vault). Everything else runs itself.            */
-var BUY_URL = '/prompt-alchemy';
-/* =================================================== */
+
 
 /* ---------------- THESAURUS DATA ---------------- */
 var SWAPS = [
@@ -459,11 +498,12 @@ document.querySelectorAll(".cat").forEach(function(b){
 });
 renderTerms();
 
-$("buy").href=BUY_URL;
+
 $("buy").addEventListener("click",function(){
   window.dataLayer=window.dataLayer||[];
   window.dataLayer.push({event:"promptlab_upsell_click"});
 });
 </script>
+<script src="/static/js/af-auth.js" defer></script>
 </body>
 </html>

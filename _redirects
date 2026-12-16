@@ -13,6 +13,16 @@
 
 # Aliases for the two standalone tools, which ship under shorter filenames.
 # /promptlab is served automatically from promptlab.html (no self-rewrite).
+
+# P0 consolidation (Dec 15, 2026): retire stale directory + dead routes
+/browse              /directory/                   301
+/browse/             /directory/                   301
+/submit              /advertise/                   301
+/contact             /advertise/                   301
+/vault               /playbooks/#vault             301
+/vault/              /playbooks/#vault             301
+/prompt-alchemy      /promptlab                    301
+/prompt-alchemy/     /promptlab                    301
 /prompt-lab            /promptlab                            302
 /prompt-lab/           /promptlab                            302
 /prompt-lab.html       /promptlab                            302

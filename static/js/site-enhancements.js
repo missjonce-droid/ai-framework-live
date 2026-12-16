@@ -105,7 +105,7 @@
     if (path === "/") {
       setMetadata(
         "AI Framework — Find the Right AI Tools & Build a Working Stack",
-        "Find the right AI tools, compare the tradeoffs, and build a practical AI stack for your exact goal. Explore 1,500+ indexed tools and step-by-step frameworks.",
+        "Find the right AI tools, compare the tradeoffs, and build a practical AI stack for your exact goal. Explore 11,150 indexed tools and step-by-step frameworks.",
         SITE + "/",
         "website",
       );
@@ -152,7 +152,7 @@
 
     var routeMetadata = {
       "/browse": [
-        "Browse 1,500+ AI Tools by Category | AI Framework",
+        "Browse 11,150 AI Tools by Category | AI Framework",
         "Browse the complete AI Framework directory by category, use case, price, verification status, and platform.",
       ],
       "/discover": [
@@ -699,12 +699,12 @@
 
       var style = el("style");
       style.textContent =
-        "#af-tool-fallback{max-width:760px;margin:0 auto;padding:20px 18px 48px;color:#F4F1EA;font-family:Arial,sans-serif}" +
+        "#af-tool-fallback{max-width:760px;margin:0 auto;padding:20px 18px 48px;color:#F4F1EA;font-family:Inter,sans-serif}" +
         "#af-tool-fallback .af-top{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:28px}" +
         "#af-tool-fallback .af-top a{color:#C9A25E;text-decoration:none;font-size:15px}" +
         "#af-tool-fallback h1{font-size:34px;line-height:1.15;margin:0 0 10px}" +
         "#af-tool-fallback .af-meta{color:#C9A25E;font-size:15px;margin:0 0 16px}" +
-        "#af-tool-fallback .af-featured{display:inline-block;background:linear-gradient(90deg,#0284C7,#22D3EE 55%,#C9A25E);color:#F4F1EA;font-weight:bold;font-size:13px;padding:5px 12px;border-radius:999px;margin:0 0 14px;box-shadow:0 2px 14px rgba(14,165,233,0.45)}" +
+        "#af-tool-fallback .af-featured{display:inline-block;background:linear-gradient(90deg,#1D4E89,#2E6BC2 55%,#C9A25E);color:#F4F1EA;font-weight:bold;font-size:13px;padding:5px 12px;border-radius:999px;margin:0 0 14px;box-shadow:0 2px 14px rgba(46,107,194,0.45)}" +
         "#af-tool-fallback .af-desc{font-size:17px;line-height:1.55;margin:0 0 22px}" +
         "#af-tool-fallback .af-visit{display:inline-block;background:#C9A25E;color:#0B0B0B;font-weight:bold;padding:13px 22px;border-radius:8px;text-decoration:none;font-size:16px;margin:0 0 26px}" +
         "#af-tool-fallback .af-tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}" +
@@ -717,7 +717,7 @@
       box.id = "af-tool-fallback";
 
       var top = el("div", "af-top");
-      [["← AI Framework home", "/"], ["Directory", "/directory/"], ["My Page", "/my-page/"]].forEach(function (pair) {
+      [["← AI Framework home", "/"], ["Directory", "/directory/"]].forEach(function (pair) {
         var a = el("a", null, pair[0]);
         a.href = pair[1];
         top.appendChild(a);

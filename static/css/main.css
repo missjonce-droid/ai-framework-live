@@ -16,8 +16,8 @@
   --faint: #8A8474;
   --accent: #C9A25E;
   --accent-hover: #F0CE7E;
-  --accent-ink: #12132e;
-  --accent-glow: rgba(124, 124, 244, 0.16);
+  --accent-ink: #1A1206;
+  --accent-glow: rgba(201, 162, 94, 0.16);
   --green: #3ddc97;
   --amber: #D9A441;
   --radius: 16px;
@@ -154,7 +154,7 @@ section { padding: 96px 0; }
 .btn-primary {
   background: var(--accent);
   color: #fff;
-  box-shadow: 0 8px 28px -8px rgba(124, 124, 244, 0.55);
+  box-shadow: 0 8px 28px -8px rgba(201, 162, 94, 0.55);
 }
 .btn-primary:hover { background: var(--accent-hover); color: #fff; transform: translateY(-1px); }
 
@@ -211,7 +211,7 @@ section { padding: 96px 0; }
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 28px;
-  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(124,124,244,0.06);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(201,162,94,0.06);
 }
 
 .builder-card .bc-tag {
@@ -320,7 +320,7 @@ section { padding: 96px 0; }
   padding: 28px;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.card:hover { transform: translateY(-4px); border-color: rgba(124,124,244,0.35); box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6); }
+.card:hover { transform: translateY(-4px); border-color: rgba(201,162,94,0.35); box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6); }
 .card .icon {
   width: 44px; height: 44px; border-radius: 12px;
   background: var(--accent-glow); color: var(--accent);
@@ -363,7 +363,7 @@ section { padding: 96px 0; }
 /* ---------- Pricing ---------- */
 .pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: stretch; }
 .price-card { display: flex; flex-direction: column; position: relative; }
-.price-card.featured { border-color: rgba(124,124,244,0.5); box-shadow: 0 0 0 1px rgba(124,124,244,0.25), 0 24px 60px -24px rgba(124,124,244,0.35); }
+.price-card.featured { border-color: rgba(201,162,94,0.5); box-shadow: 0 0 0 1px rgba(201,162,94,0.25), 0 24px 60px -24px rgba(201,162,94,0.35); }
 .price-card .p-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
 .price-card .p-price { font-family: var(--font-display); font-size: 34px; font-weight: 700; margin: 10px 0 2px; }
 .price-card .p-price span { font-size: 14px; color: var(--faint); font-weight: 500; }

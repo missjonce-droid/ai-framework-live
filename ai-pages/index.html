@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Discover AI Pages — AI Framework</title>
 <meta name="description" content="See what people's AI is doing: published frameworks you can steel, stacks you can copy, results you can learn from.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@600;700;800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+
+
 <style>
   :root{--bg:#0B0B0B;--panel:#141311;--line:#2B2718;--ivory:#F4F1EA;--dim:#A8A294;--faint:#8A8474;
   --copper:#C9A25E;--copper2:#F0CE7E;--brass:#C9CCD4;--chrome:#C9CCD4}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ivory);font-family:Archivo,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+  body{background:var(--bg);color:var(--ivory);font-family:"Inter",-apple-system,"Segoe UI",sans-serif;line-height:1.55}
   .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
   header{padding:54px 0 30px;border-bottom:1px solid var(--line);
     background-image:radial-gradient(ellipse 90% 420px at 50% -80px,rgba(201,162,94,.13),transparent 70%)}
   .kicker{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--copper)}
-  h1{font-family:"Big Shoulders Display",sans-serif;font-size:44px;font-weight:800;line-height:1.03;margin:8px 0 10px}
+  h1{font-family:"Space Grotesk",sans-serif;font-size:44px;font-weight:800;line-height:1.03;margin:8px 0 10px}
   .sub{color:var(--dim);font-size:16.5px;max-width:62ch}
   main{padding:32px 0 60px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -25,7 +25,7 @@
   .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;
     box-shadow:inset 0 1px 0 rgba(233,235,240,.05);display:flex;flex-direction:column}
   .owner{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--copper);text-decoration:none}
-  .card h3{font-family:"Big Shoulders Display",sans-serif;font-size:23px;font-weight:700;margin:6px 0}
+  .card h3{font-family:"Space Grotesk",sans-serif;font-size:23px;font-weight:700;margin:6px 0}
   .card h3 a{color:var(--ivory);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;overflow-wrap:anywhere}
   .card h3 a:hover{color:var(--copper2)}
   .goal{color:var(--dim);font-size:14.5px;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;overflow-wrap:anywhere}
@@ -35,7 +35,7 @@
   .forks{font-family:"Spline Sans Mono",monospace;font-size:11px;color:var(--faint)}
   .visit{margin-left:auto;color:var(--brass);text-decoration:none;font-weight:600;font-size:14px}
   .state{border:1px dashed var(--line);border-radius:8px;padding:28px;text-align:center;color:var(--dim)}
-  .state h2{font-family:"Big Shoulders Display",sans-serif;color:var(--ivory);font-size:26px;margin-bottom:6px}
+  .state h2{font-family:"Space Grotesk",sans-serif;color:var(--ivory);font-size:26px;margin-bottom:6px}
   .state a{color:var(--copper2);font-weight:600}
 
   .site-top{border-bottom:1px solid var(--line);background:rgba(11,11,11,.92)}
@@ -49,24 +49,61 @@
   .site-top .af-auth-email{color:var(--dim);font-size:13px}
   @media(max-width:560px){.site-top-in{padding:10px 14px;gap:8px}.site-brand{font-size:15px}.site-top nav{gap:10px}.site-top nav a{font-size:13px}}
 </style>
-</head>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet"><style id="af-p0-system">
+:root{--font-display:"Space Grotesk","Inter",sans-serif;--font-body:"Inter",-apple-system,"Segoe UI",sans-serif;--display:"Space Grotesk","Inter",sans-serif;--body:"Inter",-apple-system,"Segoe UI",sans-serif;--mono:"Spline Sans Mono",ui-monospace,monospace}
+body{font-family:"Inter",-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
+.af-header{position:relative;z-index:60;background:rgba(11,11,11,.96);border-bottom:1px solid rgba(201,162,94,.28);font-family:"Inter",sans-serif}
+.af-header-in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.af-brand{display:flex;align-items:center;gap:10px;color:#F4F1EA;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;white-space:nowrap}
+.af-brand img{width:30px;height:30px;display:block}
+.af-nav{margin-left:auto;display:flex;align-items:center;gap:18px}
+.af-nav>a{color:#F4F1EA;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.af-nav>a:hover{color:#F0CE7E}
+.af-nav .btn{min-height:40px}
+.af-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid rgba(201,162,94,.55);border-radius:10px;color:#F4F1EA;font-size:20px;cursor:pointer;flex:none}
+.af-menu{position:absolute;top:100%;right:max(16px,calc((100vw - 1160px)/2));width:min(560px,calc(100vw - 32px));background:#141311;border:1px solid rgba(201,162,94,.35);border-radius:14px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.af-menu[hidden]{display:none}
+.af-cat-title{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9A25E;font-weight:700;margin:0 0 6px;font-family:"Spline Sans Mono",monospace}
+.af-menu a{display:block;color:#F4F1EA;text-decoration:none;padding:5px 0;font-size:15px}
+.af-menu a:hover{color:#F0CE7E}
+.af-footer{border-top:1px solid rgba(201,162,94,.28);background:#0B0B0B;color:#A8A294;font-family:"Inter",sans-serif;margin-top:64px}
+.af-footer-in{max-width:1160px;margin:0 auto;padding:36px 20px 28px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.af-footer h4{color:#F4F1EA;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+.af-footer a{display:block;color:#A8A294;text-decoration:none;padding:4px 0;font-size:14px}
+.af-footer a:hover{color:#F0CE7E}
+.af-footer-brand{display:flex;align-items:center;gap:10px;color:#F4F1EA;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:17px;margin-bottom:8px}
+.af-footer-brand img{width:28px;height:28px}
+.af-footer p{font-size:14px;line-height:1.55;margin:0}
+.af-footer-legal{max-width:1160px;margin:0 auto;padding:16px 20px 24px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.af-footer-legal a{display:inline;padding:0}
+@media(max-width:768px){.af-header-in{padding:8px 14px;gap:10px}.af-brand{font-size:16px}.af-nav{gap:12px}.af-nav>a{font-size:14px}.af-nav .af-auth-email{display:none}.af-menu{grid-template-columns:1fr 1fr;padding:16px}.af-footer-in{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.af-nav>a{display:none}.af-menu{grid-template-columns:1fr}}
+</style></head>
 <body>
-<div class="site-top"><div class="site-top-in">
-  <a class="site-brand" href="/"><span class="dot" aria-hidden="true"></span>AI Framework</a>
-  <nav aria-label="Site">
-    <a href="/directory/">AI Tools</a>
-    <a href="/build-my-framework/">Builder</a>
-    <a href="/ai-pages/">AI Pages</a>
-    <a href="/advertise/">Advertise</a>
-    <a href="/my-page/">My Page</a>
-    <span data-af-auth></span>
-  </nav>
-</div></div>
+<header class="af-header">
+  <div class="af-header-in">
+    <a class="af-brand" href="/" aria-label="AI Framework home"><img src="/static/images/logo-disc.svg" alt="" width="30" height="30">AI Framework</a>
+    <nav class="af-nav" aria-label="Main navigation">
+      <a href="/directory/">Directory</a>
+      <a href="/build-my-framework/">Builder</a>
+      <span data-af-auth></span>
+      <button class="af-toggle" id="afNavToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="afMenu">&#9776;</button>
+    </nav>
+  </div>
+  <div class="af-menu" id="afMenu" hidden>
+    <div><span class="af-cat-title">Find tools</span><a href="/directory/">Directory — 11,150 tools</a><a href="/advertise/">Submit your tool — free</a><a href="/advertise/">Advertise</a></div>
+    <div><span class="af-cat-title">Build</span><a href="/build-my-framework/">Builder</a><a href="/promptlab">Prompt Lab</a><a href="/playbooks/">Playbooks</a></div>
+    <div><span class="af-cat-title">Make money</span><a href="/money-lab/">Money Lab</a><a href="/bidding/">Bidding Tools</a><a href="/industries/recruiting/">Recruiting Tools</a><a href="/industries/security/">Security Tools</a></div>
+    <div><span class="af-cat-title">Business</span><a href="/#pricing">Pricing</a><a href="/accuracy/">Accuracy Report</a><a href="/compare/zapier-make-n8n/">Compare</a></div>
+  </div>
+</header>
+<script>(function(){var t=document.getElementById("afNavToggle"),m=document.getElementById("afMenu");if(!t||!m)return;t.addEventListener("click",function(){var open=m.hidden;m.hidden=!open;t.setAttribute("aria-expanded",open?"true":"false");t.setAttribute("aria-label",open?"Close menu":"Open menu")});m.addEventListener("click",function(e){if(e.target.tagName==="A"){m.hidden=true;t.setAttribute("aria-expanded","false")}})})();</script>
 <header><div class="wrap">
-  <p class="kicker">AI Pages · Discover</p>
+  <p class="kicker">Discover</p>
   <h1>See what people&rsquo;s AI is doing.</h1>
-  <p class="sub">Published frameworks from real AI Pages — open one, steel it into your own workspace, make it yours.</p>
-  <p style="margin-top:14px"><a href="/my-page/" style="color:var(--copper2);font-weight:600;text-decoration:none">My Page →</a></p>
+  <p class="sub">Published systems from members — open one, steel it, make it yours.</p>
 </div></header>
 <main><div class="wrap">
   <div id="host"><div class="state"><h2>Loading&hellip;</h2><p>Finding the newest published frameworks.</p></div></div>
@@ -81,7 +118,7 @@
   }).then(function(res){
     if (!res.ok) {
       if (res.j && res.j.code === 'not_ready') {
-        state('AI Pages are almost here', 'Publishing opens soon. <a href="/my-page/">Claim your page</a> so you are first out of the gate.');
+        state('Coming soon', 'Publishing opens soon.');
       } else { state('Something went wrong', 'Discover could not load. Try again in a moment.'); }
       return;
     }
@@ -104,6 +141,14 @@
 })();
 </script>
 <script src="/static/js/af-auth.js" defer></script>
-<footer style="text-align:center;padding:28px 16px;font-size:14px;opacity:.85"><a href="/directory/">Directory</a> · <a href="/build-my-framework/">Builder</a> · <a href="/advertise/">Advertise</a> · <a href="/advertise/">Submit your tool — free</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@ai-framework.io">hello@ai-framework.io</a></footer>
+<footer class="af-footer">
+  <div class="af-footer-in">
+    <div><div class="af-footer-brand"><img src="/static/images/logo-disc.svg" alt="" width="28" height="28">AI Framework</div><p>AI Pages — every tool has a page. 11,150 AI tools, read by people choosing tools and by AI assistants.</p></div>
+    <div><h4>Find tools</h4><a href="/directory/">Directory</a><a href="/advertise/">Submit your tool — free</a><a href="/advertise/">Advertise</a></div>
+    <div><h4>Build</h4><a href="/build-my-framework/">Builder</a><a href="/promptlab">Prompt Lab</a><a href="/playbooks/">Playbooks</a><a href="/money-lab/">Money Lab</a></div>
+    <div><h4>Business</h4><a href="/#pricing">Pricing</a><a href="/accuracy/">Accuracy Report</a><a href="/compare/zapier-make-n8n/">Compare</a><a href="/disclosure">Disclosure</a></div>
+  </div>
+  <div class="af-footer-legal"><span>&copy; <span id="year">2026</span> AI Framework LLC</span><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:hello@ai-framework.io">hello@ai-framework.io</a><span>Some links may earn us a commission.</span></div>
+</footer>
 </body>
 </html>
