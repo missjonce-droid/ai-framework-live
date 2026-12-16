@@ -664,17 +664,23 @@
 })();
 
 
-/* Tool-page fallback (Dec 15, 2026): tools added after the SPA bundle
-   snapshot render "Tool not found". If that happens and the slug exists
-   in /data/directory-index.json, render the listing from live data. */
+/* Tool-page fallback (Dec 15-16, 2026): tools added after the SPA bundle
+   snapshot render "Tool not found" while live data loads. Gate the SPA
+   root behind a neutral loading state from script start, fetch the live
+   directory immediately, and render featured listings authoritatively
+   from /data/directory-index.json (the bundle snapshot has stale or
+   missing copy for them, e.g. Orima/NotFair). Only reveal the SPA's own
+   "Tool not found" after live data confirms the slug is absent. */
 (function () {
   "use strict";
   try {
     var match = window.location.pathname.match(/^\/tool\/([^\/]+)\/?$/);
     if (!match) return;
     var slug = decodeURIComponent(match[1]).toLowerCase();
-    var done = false;
-    var started = Date.now();
+    var settled = false;
+    var entry = null;
+    var entryKnown = false;
+    var visitUrl = "";
 
     function el(tag, cls, text) {
       var node = document.createElement(tag);
@@ -683,19 +689,53 @@
       return node;
     }
 
+    /* --- Loading gate: hide SPA root before it can flash not-found --- */
+    var gate = el("style");
+    gate.id = "af-tool-gate";
+    gate.textContent =
+      "#root{visibility:hidden!important}" +
+      "#af-tool-loading{max-width:760px;margin:0 auto;padding:72px 18px;color:#F4F1EA;" +
+      "font-family:Inter,sans-serif;font-size:12px;font-weight:600;" +
+      "letter-spacing:.28em;text-transform:uppercase;text-align:left}" +
+      "body{background:#0A0A0A}";
+    (document.head || document.documentElement).appendChild(gate);
+
+    var loading = el("div", null, "Loading\u2026");
+    loading.id = "af-tool-loading";
+    loading.setAttribute("role", "status");
+    function mountLoading() {
+      if (!loading.parentNode && document.body) document.body.appendChild(loading);
+    }
+    if (document.body) mountLoading();
+    else document.addEventListener("DOMContentLoaded", mountLoading);
+
+    function clearGate() {
+      if (gate.parentNode) gate.parentNode.removeChild(gate);
+      if (loading.parentNode) loading.parentNode.removeChild(loading);
+    }
+
     function pricingLabel(p) {
       var labels = {
         free: "Free",
-        freemium: "Freemium — free to start",
+        freemium: "Freemium \u2014 free to start",
         paid: "Paid",
         trial: "Free trial",
       };
       return labels[String(p || "").toLowerCase()] || "";
     }
 
-    function render(entry, visitUrl) {
+    function isFeatured(e) {
+      if (!e || !e.featured) return false;
+      var today = new Date().toISOString().slice(0, 10);
+      return !e.featured_until || e.featured_until >= today;
+    }
+
+    function render(e) {
+      if (settled) return;
       var root = document.getElementById("root");
       if (!root || document.getElementById("af-tool-fallback")) return;
+      settled = true;
+      clearInterval(timer);
 
       var style = el("style");
       style.textContent =
@@ -717,47 +757,44 @@
       box.id = "af-tool-fallback";
 
       var top = el("div", "af-top");
-      [["← AI Framework home", "/"], ["Directory", "/directory/"]].forEach(function (pair) {
+      [["\u2190 AI Framework home", "/"], ["Directory", "/directory/"]].forEach(function (pair) {
         var a = el("a", null, pair[0]);
         a.href = pair[1];
         top.appendChild(a);
       });
       box.appendChild(top);
+      box.appendChild(el("h1", null, e.name || slug));
 
-      box.appendChild(el("h1", null, entry.name || slug));
-
-      var today = new Date().toISOString().slice(0, 10);
-      if (entry.featured && (!entry.featured_until || entry.featured_until >= today)) {
+      if (isFeatured(e)) {
         box.appendChild(el("span", "af-featured", "\u2605 Featured"));
         box.appendChild(el("br"));
       }
 
-      var cats = entry.categories && entry.categories.length
-        ? entry.categories.join(" · ")
-        : entry.category || "";
-      var meta = [cats, pricingLabel(entry.pricing)].filter(Boolean).join("  ·  ");
+      var cats = e.categories && e.categories.length
+        ? e.categories.join(" \u00b7 ")
+        : e.category || "";
+      var meta = [cats, pricingLabel(e.pricing)].filter(Boolean).join("  \u00b7  ");
       if (meta) box.appendChild(el("p", "af-meta", meta));
-
-      if (entry.description) box.appendChild(el("p", "af-desc", entry.description));
+      if (e.description) box.appendChild(el("p", "af-desc", e.description));
 
       if (visitUrl) {
-        var visit = el("a", "af-visit", "Visit " + (entry.name || slug) + " →");
+        var visit = el("a", "af-visit", "Visit " + (e.name || slug) + " \u2192");
         visit.href = visitUrl;
         visit.rel = "noopener";
         box.appendChild(visit);
       }
 
-      if (entry.tags && entry.tags.length) {
+      if (e.tags && e.tags.length) {
         var tags = el("div", "af-tags");
-        entry.tags.forEach(function (t) {
+        e.tags.forEach(function (t) {
           tags.appendChild(el("span", "af-tag", String(t)));
         });
         box.appendChild(tags);
       }
 
       var foot = el("div", "af-foot");
-      [["← Back to directory", "/directory/"],
-       ["Submit your tool — free", "/advertise/"],
+      [["\u2190 Back to directory", "/directory/"],
+       ["Submit your tool \u2014 free", "/advertise/"],
        ["Advertise", "/advertise/"]].forEach(function (pair) {
         var a = el("a", null, pair[0]);
         a.href = pair[1];
@@ -767,44 +804,74 @@
 
       root.style.display = "none";
       root.parentNode.insertBefore(box, root.nextSibling);
-      document.title = (entry.name || slug) + " — AI Framework directory";
+      clearGate();
+      document.title = (e.name || slug) + " \u2014 AI Framework directory";
     }
 
-    function lookup() {
-      Promise.all([
-        fetch("/data/directory-index.json").then(function (r) { return r.json(); }),
-        fetch("/data/go-map.json").then(function (r) { return r.json(); }).catch(function () { return {}; }),
-      ]).then(function (results) {
-        var index = results[0] || {};
-        var goMap = results[1] || {};
-        var entries = index.entries || index.tools || [];
-        var entry = null;
-        for (var i = 0; i < entries.length; i++) {
-          if (entries[i] && String(entries[i].slug).toLowerCase() === slug) {
-            entry = entries[i];
-            break;
-          }
-        }
-        if (!entry) return; /* truly unknown slug: leave "Tool not found" */
-        render(entry, goMap[slug] || goMap[entry.slug] || "");
-      }).catch(function () { /* leave page as-is on any failure */ });
+    function revealSpa() {
+      if (settled) return;
+      settled = true;
+      clearInterval(timer);
+      clearGate();
     }
 
-    var timer = window.setInterval(function () {
-      if (done || Date.now() - started > 4000) {
-        window.clearInterval(timer);
-        return;
-      }
+    function rootState() {
       var root = document.getElementById("root");
       var text = root ? root.textContent || "" : "";
-      if (/tool not found/i.test(text)) {
-        done = true;
-        window.clearInterval(timer);
-        lookup();
-      } else if (text.replace(/\s+/g, "").length > 40) {
-        /* SPA rendered a real tool page; nothing to do. Keep polling
-           briefly in case it flips to not-found, handled by timeout. */
+      if (/tool not found/i.test(text)) return "notfound";
+      if (text.replace(/\s+/g, "").length > 40) return "rendered";
+      return "empty";
+    }
+
+    function decide() {
+      if (settled || !entryKnown) return;
+      if (entry && isFeatured(entry)) { render(entry); return; }
+      var state = rootState();
+      if (state === "rendered") { revealSpa(); return; }
+      if (state === "notfound") {
+        if (entry) render(entry);
+        else revealSpa(); /* slug truly absent: show SPA not-found */
       }
-    }, 250);
-  } catch (e) { /* never break the page */ }
+      /* empty: keep loading gate, timer keeps checking */
+    }
+
+    /* Fetch live data immediately, in parallel with SPA boot. */
+    Promise.all([
+      fetch("/data/directory-index.json").then(function (r) { return r.json(); }),
+      fetch("/data/go-map.json").then(function (r) { return r.json(); }).catch(function () { return {}; }),
+    ]).then(function (results) {
+      var index = results[0] || {};
+      var goMap = results[1] || {};
+      var entries = index.entries || index.tools || [];
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i] && String(entries[i].slug).toLowerCase() === slug) {
+          entry = entries[i];
+          break;
+        }
+      }
+      visitUrl = goMap[slug] || (entry && goMap[entry.slug]) || "";
+      entryKnown = true;
+      decide();
+    }).catch(function () {
+      /* Data unavailable: never trap the visitor behind the gate. */
+      entryKnown = true;
+      revealSpa();
+    });
+
+    var timer = window.setInterval(decide, 100);
+    /* Hard cap: reveal whatever the SPA has after 4s. */
+    window.setTimeout(function () {
+      if (settled) return;
+      if (entry && (isFeatured(entry) || rootState() === "notfound")) render(entry);
+      else revealSpa();
+    }, 4000);
+  } catch (e) {
+    /* Never break the page or leave the gate up on error. */
+    try {
+      var g = document.getElementById("af-tool-gate");
+      if (g) g.parentNode.removeChild(g);
+      var l = document.getElementById("af-tool-loading");
+      if (l) l.parentNode.removeChild(l);
+    } catch (ignore) {}
+  }
 })();
