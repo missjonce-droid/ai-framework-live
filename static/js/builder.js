@@ -68,39 +68,95 @@
   /* One-click starting points. Each fills goal + role + requirements;
      the user still chooses budget + experience and can edit everything. */
   var TEMPLATES = [
-    { id: "lead-followup", icon: "◉", title: "Lead follow-up system",
+    { id: "content-engine", name: "Nova", mark: "star", group: "hustle",
+      title: "Content creation engine",
+      desc: "Turns one idea a week into posts, drafts, and matching visuals.",
+      goal: "I'm a creator and want to publish consistently. I want to turn one idea per week into social posts, a newsletter draft, and matching visuals without spending all weekend on it.",
+      role: "creator", reqs: ["content", "design"] },
+    { id: "recon", name: "Recon", mark: "radar", group: "hustle",
+      title: "Lead Recon",
+      desc: "Finds local businesses with no website, bad reviews, or hiring signals — a lead list from public info.",
+      goal: "I sell services to local businesses. I want to find businesses near me that have no website, weak reviews, or signs they are hiring or growing, using only public information, and turn them into an organized lead list with public contact details so I can offer to fix their problem.",
+      role: "business", reqs: ["research", "data"] },
+    { id: "flip", name: "Flip", mark: "swap", group: "hustle",
+      title: "Flip Finder",
+      desc: "Spots underpriced listings and compares them with resale value before you buy.",
+      goal: "I buy and resell items for extra income. I want to spot underpriced listings, compare them against recent resale prices, track what I paid and what things sold for, and get alerted when a good deal shows up.",
+      role: "personal", reqs: ["research", "data"] },
+    { id: "saver", name: "Saver", mark: "shield", group: "hustle",
+      title: "Bill Cutter",
+      desc: "Audits your subscriptions and bills, then writes the scripts to negotiate them down.",
+      goal: "I want to cut my monthly bills. I want to list every subscription and recurring charge, spot the ones I barely use, compare cheaper alternatives, and get word-for-word scripts to negotiate lower prices or cancel.",
+      role: "personal", reqs: ["research", "automation"] },
+    { id: "clip", name: "Clip", mark: "tag", group: "hustle",
+      title: "Coupon Stack",
+      desc: "Finds promo codes, price drops, and stackable deals before you buy.",
+      goal: "I want to stop overpaying when I shop. I want to find working promo codes and coupons, stack deals where stores allow it, watch items I plan to buy, and get alerted when their price drops.",
+      role: "personal", reqs: ["research"] },
+    { id: "gauge", name: "Gauge", mark: "gauge", group: "hustle",
+      title: "Commodity Watch",
+      desc: "Watches copper, lumber, and steel prices so you buy at the dip, not the peak.",
+      goal: "I buy materials like copper, lumber, and steel for my business. I want to watch prices before I buy, get alerted when prices dip, and quote jobs using current material costs instead of guessing.",
+      role: "business", reqs: ["research", "data"] },
+    { id: "win-bids", name: "BidWatch", mark: "bell", group: "hustle",
+      title: "Win bids & contracts",
+      desc: "Finds open bids, explains what each asks for, and tracks every deadline.",
+      goal: "I run a service business and want to win more contracts. I want to find open bids for my services, quickly understand what each bid requires and when it's due, draft strong proposals, and track every deadline so nothing slips through.",
+      role: "business", reqs: ["research", "content", "automation"] },
+    { id: "lead-followup", name: "Chase", mark: "bolt", group: "more",
+      title: "Lead follow-up system",
       desc: "Capture every lead and follow up within minutes — nothing slips through.",
       goal: "I run a small business and get leads from my website and referrals. I want to follow up with every new lead within 5 minutes, send personal messages, and never drop anyone.",
       role: "business", reqs: ["automation", "data"] },
-    { id: "content-engine", icon: "✦", title: "Content creation engine",
-      desc: "Turn one idea a week into posts, drafts, and matching visuals.",
-      goal: "I'm a creator and want to publish consistently. I want to turn one idea per week into social posts, a newsletter draft, and matching visuals without spending all weekend on it.",
-      role: "creator", reqs: ["content", "design"] },
-    { id: "research-brief", icon: "◎", title: "Business research briefs",
+    { id: "research-brief", name: "Brief", mark: "doc", group: "more",
+      title: "Business research briefs",
       desc: "From a hard question to a sourced, trustworthy brief.",
       goal: "I need to research competitors and market trends regularly and turn my findings into briefs I can trust and share with my team.",
       role: "business", reqs: ["research", "team"] },
-    { id: "support-assistant", icon: "◈", title: "Customer support assistant",
+    { id: "support-assistant", name: "Helper", mark: "chat", group: "more",
+      title: "Customer support assistant",
       desc: "Answer common questions faster, keep humans on the hard ones.",
       goal: "Customers ask the same questions over and over. I want faster, consistent answers to common questions while keeping a human touch for complex issues.",
       role: "business", reqs: ["automation", "team"] },
-    { id: "dev-stack", icon: "⌨", title: "Software development stack",
+    { id: "dev-stack", name: "Forge", mark: "code", group: "more",
+      title: "Software development stack",
       desc: "Ship code faster with an AI pair programmer.",
       goal: "I'm a developer and want to ship features faster with fewer bugs — help with boilerplate, debugging, and understanding unfamiliar code.",
       role: "developer", reqs: ["code", "automation"] },
-    { id: "win-bids", icon: "✎", title: "Win bids & contracts",
-      desc: "Find open bids, understand what each one asks for, and submit strong proposals on time.",
-      goal: "I run a service business and want to win more contracts. I want to find open bids for my services, quickly understand what each bid requires and when it's due, draft strong proposals, and track every deadline so nothing slips through.",
-      role: "business", reqs: ["research", "content", "automation"] },
-    { id: "security", icon: "🛡", title: "Protect the business",
+    { id: "security", name: "Sentinel", mark: "eye", group: "more",
+      title: "Protect the business",
       desc: "Track threats, investigate risks, and stay compliant — without a security team.",
       goal: "I run a business and want to protect it. I want to track security threats and industry news, investigate risks before they hurt us, monitor my systems, and stay compliant with the rules my clients ask about.",
       role: "business", reqs: ["research", "automation"] },
-    { id: "recruiting", icon: "👥", title: "Hire great people",
+    { id: "recruiting", name: "Scout", mark: "people", group: "more",
+      title: "Hire great people",
       desc: "Find strong candidates, screen them faster, and onboard hires without the paper chase.",
       goal: "I need to hire people for my business. I want to find strong candidates, screen and interview them faster, keep every applicant organized, and onboard new hires smoothly.",
       role: "business", reqs: ["research", "content", "automation"] }
   ];
+
+  /* Character face: gold geometric mark + initial, inline SVG, no images. */
+  function faceSVG(t) {
+    var marks = {
+      star: '<path d="M32 14l4.6 12.4L50 28l-10.4 8.4L43 50 32 42.4 21 50l3.4-13.6L14 28l13.4-1.6z"/>',
+      radar: '<circle cx="32" cy="32" r="16"/><circle cx="32" cy="32" r="8"/><path d="M32 32L46 18"/><circle cx="42" cy="26" r="2.6" fill="#C9A25E"/>',
+      swap: '<path d="M18 26h24l-6-6M46 38H22l6 6"/>',
+      shield: '<path d="M32 13l15 5v12c0 10-6.5 16.5-15 21C23.5 46.5 17 40 17 30V18z"/><path d="M25 32l5 5 9-10"/>',
+      tag: '<path d="M16 16h18l14 14-18 18-14-14z"/><circle cx="25" cy="25" r="3"/>',
+      gauge: '<path d="M14 44a20 20 0 1 1 36 0"/><path d="M32 44L42 28"/><circle cx="32" cy="44" r="3"/>',
+      bell: '<path d="M32 14a14 14 0 0 1 14 14c0 10 3 13 5 15H13c2-2 5-5 5-15a14 14 0 0 1 14-14z"/><path d="M27 50a5 5 0 0 0 10 0"/>',
+      bolt: '<path d="M36 12L20 36h11l-3 16 18-26H34z"/>',
+      doc: '<path d="M20 12h16l8 8v32H20z"/><path d="M36 12v8h8M26 30h12M26 38h12"/>',
+      chat: '<path d="M14 16h36v24H28l-9 8v-8h-5z"/><path d="M22 28h20"/>',
+      code: '<path d="M24 22L14 32l10 10M40 22l10 10-10 10"/>',
+      eye: '<path d="M10 32s8-13 22-13 22 13 22 13-8 13-22 13S10 32 10 32z"/><circle cx="32" cy="32" r="6"/>',
+      people: '<circle cx="24" cy="24" r="7"/><path d="M12 50c1-8 6-12 12-12s11 4 12 12"/><circle cx="43" cy="27" r="5"/><path d="M40 39c6 0 10 4 11 11"/>'
+    };
+    return '<svg class="tp-face" viewBox="0 0 64 64" role="img" aria-label="' + t.name + ', AI system">'
+      + '<circle cx="32" cy="32" r="30" fill="#0B0B0B" stroke="#C9A25E" stroke-width="2"/>'
+      + '<g fill="none" stroke="#C9A25E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
+      + (marks[t.mark] || marks.star) + "</g></svg>";
+  }
 
   function applyTemplate(state, tpl) {
     var next = JSON.parse(JSON.stringify(state));
@@ -505,11 +561,19 @@
     // Template cards: one click fills goal + role + requirements
     var tplGrid = document.getElementById("templateGrid");
     if (tplGrid) {
+      var lastGroup = "";
       tplGrid.innerHTML = TEMPLATES.map(function (t) {
-        return '<button type="button" class="template-card" data-template="' + t.id + '">'
-          + '<span class="tp-icon" aria-hidden="true">' + t.icon + "</span>"
-          + '<span class="tp-title">' + t.title + "</span>"
-          + '<span class="tp-desc">' + t.desc + "</span></button>";
+        var head = "";
+        if (t.group !== lastGroup) {
+          lastGroup = t.group;
+          head = '<p class="tp-group">' + (t.group === "hustle" ? "Money systems" : "More systems") + "</p>";
+        }
+        return head + '<button type="button" class="template-card" data-template="' + t.id + '">'
+          + faceSVG(t)
+          + '<span class="tp-main"><span class="tp-name">' + t.name
+          + ' <span class="tp-ai">AI system</span></span>'
+          + '<span class="tp-desc">' + t.desc + "</span>"
+          + '<span class="tp-steel">Steel this system →</span></span></button>';
       }).join("");
       tplGrid.addEventListener("click", function (e) {
         var btn = e.target.closest(".template-card");
