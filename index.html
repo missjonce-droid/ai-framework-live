@@ -81,7 +81,7 @@
     .hero .container{position:relative;z-index:1}
     .mock-hero{padding:112px 0 96px;max-width:760px}
     .mock-eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#C9A25E;margin-bottom:28px}
-    .mock-h1{font-family:var(--font-display);font-weight:400;font-size:clamp(76px,11vw,150px);line-height:.94;letter-spacing:-.02em;margin:0}
+    .mock-h1{font-family:var(--font-display);font-weight:400;font-size:clamp(48px,14vw,150px);line-height:.94;letter-spacing:-.02em;margin:0}
     .mock-gold{color:#C9A25E}
     .mock-lede{font-size:18px;line-height:1.55;color:#D8D2C4;max-width:520px;margin:32px 0 0}
     .mock-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
@@ -89,7 +89,7 @@
     .mock-card{display:flex;gap:14px;text-decoration:none;color:#A8A294;font-size:13.5px;line-height:1.5}
     .mock-card b{display:block;color:#F4F1EA;font-size:15px;margin-bottom:3px}
     .mock-ic{width:44px;height:44px;flex:none;border:1px solid #C9A25E;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C9A25E;font-size:18px}
-    @media (max-width:700px){.mock-strip{gap:22px}.mock-hero{padding:60px 0 30px}}
+    @media (max-width:700px){.mock-strip{gap:22px}header.hero{padding:0}.mock-hero{padding:36px 0 48px;max-width:100%}.mock-eyebrow{font-size:11px;letter-spacing:.18em;line-height:1.6;margin-bottom:18px}.mock-h1{max-width:100%;overflow-wrap:break-word}.mock-lede{font-size:16.5px;margin-top:22px}.mock-ctas{margin-top:28px}}
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://api.fontshare.com"><link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet"><style id="af-p0-system">
 :root{--font-display:"Instrument Serif",Georgia,"Times New Roman",serif;--font-body:"Satoshi",-apple-system,"Segoe UI",sans-serif;--display:"Instrument Serif",Georgia,"Times New Roman",serif;--body:"Satoshi",-apple-system,"Segoe UI",sans-serif;--mono:"Spline Sans Mono",ui-monospace,monospace}
@@ -119,8 +119,8 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Instrument Serif",Georgia,"Times New R
 .af-footer p{font-size:14px;line-height:1.55;margin:0}
 .af-footer-legal{max-width:1160px;margin:0 auto;padding:16px 20px 24px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px}
 .af-footer-legal a{display:inline;padding:0}
-@media(max-width:768px){.af-header-in{padding:8px 14px;gap:10px}.af-brand{font-size:16px}.af-nav{gap:12px}.af-nav>a{font-size:14px}.af-nav .af-auth-email{display:none}.af-menu{grid-template-columns:1fr 1fr;padding:16px}.af-footer-in{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.af-nav>a{display:none}.af-menu{grid-template-columns:1fr}}
+@media(max-width:768px){.af-header-in{padding:8px 12px;gap:8px;flex-wrap:nowrap;min-width:0}.af-brand{font-size:17px;gap:7px;min-width:0;flex:0 1 auto;overflow:hidden}.af-brand img{width:26px;height:26px;flex:none}.af-nav{gap:8px;flex:none;min-width:0}.af-nav>a{display:none}.af-nav .btn,.af-nav [data-af-auth] .btn{padding:8px 14px;min-height:38px;font-size:14px;white-space:nowrap}.af-toggle{width:40px;height:40px;flex:none}.af-nav .af-auth-email{display:none}.af-menu{grid-template-columns:1fr 1fr;padding:16px;right:12px;width:min(560px,calc(100vw - 24px))}.af-footer-in{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.af-header-in{padding:8px 10px;gap:6px}.af-brand{font-size:16px;gap:6px}.af-brand img{width:24px;height:24px}.af-nav{gap:6px}.af-nav .btn,.af-nav [data-af-auth] .btn{padding:7px 11px;min-height:36px;font-size:13.5px}.af-toggle{width:38px;height:38px}.af-menu{grid-template-columns:1fr}}
 </style></head>
 <body>
 
