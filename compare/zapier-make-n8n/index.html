@@ -58,11 +58,13 @@
   h2 { color:#F0CE7E; font-size:24px; margin-top:40px; }
   p, li { font-size:17px; line-height:1.65; color:#D8D2C4; }
   .note { background:#141311; border-left:3px solid #C9A25E; padding:16px 20px; margin:32px 0; font-family: Arial, sans-serif; font-size:15px; line-height:1.6; color:#D8D2C4; }
-  .tablewrap { overflow-x:auto; margin:28px 0; }
-  table { border-collapse:collapse; width:100%; font-family: Arial, sans-serif; font-size:14px; }
+  .tablewrap { overflow-x:auto; margin:28px 0; -webkit-overflow-scrolling:touch; border:1px solid #2B2718; }
+  .swipe-hint { display:none; font-family:Arial,sans-serif; font-size:13px; color:#C9A25E; margin:28px 0 6px; }
+  @media (max-width:700px){ .swipe-hint{display:block} .wrap{padding:36px 16px 56px} h1{font-size:34px} }
+  table { border-collapse:collapse; width:100%; min-width:640px; font-family: Arial, sans-serif; font-size:14px; }
   th, td { border:1px solid #2B2718; padding:10px 12px; text-align:left; vertical-align:top; color:#D8D2C4; line-height:1.45; }
   th { color:#F0CE7E; background:#141311; }
-  td:first-child { color:#F4F1EA; font-weight:bold; white-space:nowrap; }
+  td:first-child { color:#F4F1EA; font-weight:bold; width:110px; min-width:96px; }
   .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:28px 0; }
   .card { background:#141311; border:1px solid #2B2718; padding:20px; }
   .card h3 { color:#F0CE7E; font-size:19px; margin:0 0 8px; }
@@ -76,13 +78,14 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="home"><a href="https://ai-framework.io/">← AI Framework home</a></p>
+  <p class="home"><a href="https://ai-framework.io/">← AI Framework home</a> · <a href="/my-page/">My Page</a> · <a href="/build-my-framework/">Builder</a></p>
   <p class="kicker">AI Framework · Comparison · December 2026</p>
   <h1>Engines run the work. <span>Blueprints decide what work to run.</span></h1>
   <p class="lede">Zapier, Make, and n8n run automations. AI Framework helps you pick the right AI tools, build the system, save it, publish it — and check what AI says about your business.</p>
 
   <div class="note"><strong>Short answer:</strong> know exactly what to connect? Use an engine. Deciding what to build, reusing it, or verifying what AI tells your customers? That's AI Framework. Most people use both.</div>
 
+  <p class="swipe-hint">Swipe sideways to see all four →</p>
   <div class="tablewrap">
   <table>
     <tr><th></th><th>AI Framework</th><th>Zapier</th><th>Make</th><th>n8n</th></tr>
