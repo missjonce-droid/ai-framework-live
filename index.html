@@ -73,10 +73,13 @@
     .hero{position:relative;overflow:hidden;background:#0A0A0A;border-bottom:1px solid rgba(244,241,234,.16)}
     .hero::before{display:none}
     .hero::after{display:none}
-    .hero-silhouette{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:min(1680px,175vw);max-width:none;height:auto;display:block;pointer-events:none;}
-    @media (max-width:700px){.hero-silhouette{width:230vw;opacity:.9}}
+    .hero-scifi{position:absolute;inset:0;pointer-events:none}
+    .hero-scifi svg{width:100%;height:100%;display:block}
+    .hero-coords{position:absolute;left:0;right:0;bottom:18px;z-index:1;display:flex;justify-content:space-between;gap:16px;padding:0 max(20px,calc((100vw - 1160px)/2));font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,241,234,.48)}
+    .hero-coords .gold{color:#C9A25E}
+    @media (max-width:700px){.hero-coords .hide-sm{display:none}}
     .hero .container{position:relative;z-index:1}
-    .mock-hero{padding:112px 0 72px;max-width:760px}
+    .mock-hero{padding:112px 0 96px;max-width:760px}
     .mock-eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#C9A25E;margin-bottom:28px}
     .mock-h1{font-family:var(--font-display);font-size:clamp(64px,9.5vw,128px);line-height:.92;letter-spacing:-.045em;margin:0}
     .mock-gold{color:#C9A25E}
@@ -143,7 +146,8 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Space Grotesk","Inter",sans-serif}
 
   <!-- ================= HERO: CINEMATIC (from homepage mock) ================= -->
   <header class="hero">
-    <svg class="hero-silhouette" viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><polygon points="980,28 60,540 1420,540" fill="#101010"/><polygon points="980,28 980,540 1420,540" fill="#181818"/><polyline points="60,540 980,28 1420,540" fill="none" stroke="#F4F1EA" stroke-width="1.5" stroke-linejoin="round" opacity=".5"/><line x1="980" y1="28" x2="980" y2="540" stroke="rgba(244,241,234,.18)" stroke-width="1"/><line x1="0" y1="538" x2="1440" y2="538" stroke="rgba(201,162,94,.35)" stroke-width="1"/></svg>
+    <div class="hero-scifi" aria-hidden="true"><svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><pattern id="heroGrid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#F4F1EA" stroke-width="1" opacity=".07"/></pattern></defs><rect width="1440" height="640" fill="url(#heroGrid)"/><g fill="#F4F1EA"><circle cx="180" cy="96" r="1.6" opacity=".55"/><circle cx="420" cy="168" r="1.2" opacity=".4"/><circle cx="720" cy="84" r="1.4" opacity=".5"/><circle cx="900" cy="220" r="1.2" opacity=".35"/><circle cx="1280" cy="110" r="1.6" opacity=".55"/><circle cx="1340" cy="430" r="1.2" opacity=".4"/><circle cx="260" cy="470" r="1.2" opacity=".35"/></g><g stroke="#F4F1EA" stroke-width="1" opacity=".4"><path d="M648 132h16M656 124v16"/><path d="M1224 492h16M1232 484v16"/></g><g fill="none" stroke="#F4F1EA"><circle cx="1128" cy="302" r="168" stroke-width="1.5" opacity=".38"/><path d="M918 246h-72M906 302H810M918 358h-72M1338 246h72M1350 302h96M1338 358h72" stroke="#C9A25E" stroke-width="2" opacity=".75"/></g><circle cx="1128" cy="302" r="17" fill="#C9A25E"/><line x1="0" y1="576" x2="1440" y2="576" stroke="#C9A25E" stroke-width="1" opacity=".45"/><g stroke="#F4F1EA" stroke-width="1" opacity=".5"><path d="M72 568v16M216 568v16M360 568v16M504 568v16M648 568v16M792 568v16M936 568v16M1080 568v16M1224 568v16M1368 568v16"/></g></svg></div>
+    <div class="hero-coords" aria-hidden="true"><span><span class="gold">+</span> 11,150 tools indexed</span><span class="hide-sm">AI Pages / Grid 01</span><span class="hide-sm">Signal / Live</span></div>
     <div class="container">
       <div class="mock-hero">
         <span class="mock-eyebrow">AI Pages — every tool has a page</span>
