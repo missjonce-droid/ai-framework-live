@@ -794,8 +794,7 @@
 
       var foot = el("div", "af-foot");
       [["\u2190 Back to directory", "/directory/"],
-       ["Submit your tool \u2014 free", "/advertise/"],
-       ["Advertise", "/advertise/"]].forEach(function (pair) {
+       ["Submit / Advertise", "/advertise/"]].forEach(function (pair) {
         var a = el("a", null, pair[0]);
         a.href = pair[1];
         foot.appendChild(a);
