@@ -70,26 +70,27 @@
   {"@context":"https://schema.org","@type":"WebSite","name":"AI Framework","url":"https://ai-framework.io/","description":"Your AI Operating System — discover the right AI tools, create personalized workflows, and turn artificial intelligence into practical results.","publisher":{"@type":"Organization","name":"AI Framework LLC"}}
   </script>
 <style>
-    .hero{position:relative;overflow:hidden;background:#0A0A0A;border-bottom:1px solid rgba(244,241,234,.16)}
+    header.hero{padding:0;position:relative;overflow:hidden;background:#0A0A0A;border-bottom:1px solid rgba(244,241,234,.16)}
     .hero::before{display:none}
     .hero::after{display:none}
     .hero-scifi{position:absolute;inset:0;pointer-events:none}
     .hero-scifi svg{width:100%;height:100%;display:block}
-    .hero-coords{position:absolute;left:0;right:0;bottom:18px;z-index:1;display:flex;justify-content:space-between;gap:16px;padding:0 max(20px,calc((100vw - 1160px)/2));font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,241,234,.48)}
+    .hero-coords{position:absolute;left:0;right:0;bottom:12px;z-index:1;display:flex;justify-content:space-between;gap:16px;padding:0 max(20px,calc((100vw - 1160px)/2));font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,241,234,.48)}
     .hero-coords .gold{color:#C9A25E}
     @media (max-width:700px){.hero-coords .hide-sm{display:none}}
     .hero .container{position:relative;z-index:1}
-    .mock-hero{padding:112px 0 96px;max-width:760px}
+    .mock-hero{padding:80px 0 60px;max-width:760px}
     .mock-eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#C9A25E;margin-bottom:28px}
-    .mock-h1{font-family:var(--font-display);font-size:clamp(44px,13vw,128px);line-height:.92;letter-spacing:-.045em;margin:0}
+    .mock-h1{font-family:var(--font-display);font-size:clamp(42px,11.5vw,112px);line-height:.98;letter-spacing:-.01em;word-spacing:.08em;margin:0}
     .mock-gold{color:#C9A25E}
     .mock-lede{font-size:18px;line-height:1.55;color:#D8D2C4;max-width:520px;margin:32px 0 0}
-    .mock-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+    .mock-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+    .mock-ctas .btn{padding:11px 22px;line-height:1.2;min-height:46px}
     .mock-strip{display:flex;gap:44px;margin-top:64px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
     .mock-card{display:flex;gap:14px;text-decoration:none;color:#A8A294;font-size:13.5px;line-height:1.5}
     .mock-card b{display:block;color:#F4F1EA;font-size:15px;margin-bottom:3px}
     .mock-ic{width:44px;height:44px;flex:none;border:1px solid #C9A25E;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C9A25E;font-size:18px}
-    @media (max-width:700px){.mock-strip{gap:22px}header.hero{padding:0}.mock-hero{padding:36px 0 48px;max-width:100%}.mock-eyebrow{font-size:11px;letter-spacing:.18em;line-height:1.6;margin-bottom:18px}.mock-h1{max-width:100%;overflow-wrap:break-word}.mock-lede{font-size:16.5px;margin-top:22px}.mock-ctas{margin-top:28px}}
+    @media (max-width:700px){.mock-strip{gap:22px}.hero-scifi .disc-art,.hero-scifi .horizon-art{display:none}.mock-hero{padding:32px 0 46px;max-width:100%}.mock-eyebrow{font-size:11px;letter-spacing:.18em;line-height:1.6;margin-bottom:16px}.mock-h1{max-width:100%;overflow-wrap:break-word}.mock-lede{font-size:16.5px;margin-top:20px}.mock-ctas{margin-top:26px;flex-direction:column;align-items:stretch}.mock-ctas .btn{width:100%;padding:11px 18px}}
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://api.fontshare.com"><link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet"><style id="af-p0-system">
 :root{--font-display:"Clash Display","Satoshi",sans-serif;--font-body:"Satoshi",-apple-system,"Segoe UI",sans-serif;--display:"Clash Display","Satoshi",sans-serif;--body:"Satoshi",-apple-system,"Segoe UI",sans-serif;--mono:"Spline Sans Mono",ui-monospace,monospace}
@@ -146,7 +147,7 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Clash Display","Satoshi",sans-serif;fo
 
   <!-- ================= HERO: CINEMATIC (from homepage mock) ================= -->
   <header class="hero">
-    <div class="hero-scifi" aria-hidden="true"><svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><pattern id="heroGrid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#F4F1EA" stroke-width="1" opacity=".07"/></pattern></defs><rect width="1440" height="640" fill="url(#heroGrid)"/><g fill="#F4F1EA"><circle cx="180" cy="96" r="1.6" opacity=".55"/><circle cx="420" cy="168" r="1.2" opacity=".4"/><circle cx="720" cy="84" r="1.4" opacity=".5"/><circle cx="900" cy="220" r="1.2" opacity=".35"/><circle cx="1280" cy="110" r="1.6" opacity=".55"/><circle cx="1340" cy="430" r="1.2" opacity=".4"/><circle cx="260" cy="470" r="1.2" opacity=".35"/></g><g stroke="#F4F1EA" stroke-width="1" opacity=".4"><path d="M648 132h16M656 124v16"/><path d="M1224 492h16M1232 484v16"/></g><g fill="none" stroke="#F4F1EA"><circle cx="1128" cy="302" r="168" stroke-width="1.5" opacity=".38"/><path d="M918 246h-72M906 302H810M918 358h-72M1338 246h72M1350 302h96M1338 358h72" stroke="#C9A25E" stroke-width="2" opacity=".75"/></g><circle cx="1128" cy="302" r="17" fill="#C9A25E"/><line x1="0" y1="576" x2="1440" y2="576" stroke="#C9A25E" stroke-width="1" opacity=".45"/><g stroke="#F4F1EA" stroke-width="1" opacity=".5"><path d="M72 568v16M216 568v16M360 568v16M504 568v16M648 568v16M792 568v16M936 568v16M1080 568v16M1224 568v16M1368 568v16"/></g></svg></div>
+    <div class="hero-scifi" aria-hidden="true"><svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><pattern id="heroGrid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#F4F1EA" stroke-width="1" opacity=".07"/></pattern></defs><rect width="1440" height="640" fill="url(#heroGrid)"/><g fill="#F4F1EA"><circle cx="180" cy="96" r="1.6" opacity=".55"/><circle cx="420" cy="168" r="1.2" opacity=".4"/><circle cx="720" cy="84" r="1.4" opacity=".5"/><circle cx="900" cy="220" r="1.2" opacity=".35"/><circle cx="1280" cy="110" r="1.6" opacity=".55"/><circle cx="1340" cy="430" r="1.2" opacity=".4"/><circle cx="260" cy="470" r="1.2" opacity=".35"/></g><g stroke="#F4F1EA" stroke-width="1" opacity=".4"><path d="M648 132h16M656 124v16"/><path d="M1224 492h16M1232 484v16"/></g><g class="disc-art" fill="none" stroke="#F4F1EA"><circle cx="1128" cy="302" r="168" stroke-width="1.5" opacity=".38"/><path d="M918 246h-72M906 302H810M918 358h-72M1338 246h72M1350 302h96M1338 358h72" stroke="#C9A25E" stroke-width="2" opacity=".75"/></g><circle class="disc-art" cx="1128" cy="302" r="17" fill="#C9A25E"/><line class="horizon-art" x1="0" y1="576" x2="1440" y2="576" stroke="#C9A25E" stroke-width="1" opacity=".45"/><g class="horizon-art" stroke="#F4F1EA" stroke-width="1" opacity=".5"><path d="M72 568v16M216 568v16M360 568v16M504 568v16M648 568v16M792 568v16M936 568v16M1080 568v16M1224 568v16M1368 568v16"/></g></svg></div>
     <div class="hero-coords" aria-hidden="true"><span><span class="gold">+</span> 11,148 tools indexed</span><span class="hide-sm">AI Pages / Grid 01</span><span class="hide-sm">Signal / Live</span></div>
     <div class="container">
       <div class="mock-hero">
