@@ -912,6 +912,9 @@
         '<li>Support contact real — <em>checked when claimed</em></li></ul>' +
         '<a href="' + mail + '" style="display:inline-block;background:#F4F1EA;color:#0A0A0A;' +
         'padding:12px 18px;text-decoration:none;font-weight:700">Claim this page — free</a>' +
+        '<p style="margin:12px 0 0;font-size:14px">Want the five checks done and dated? ' +
+        '<a href="/advertise/#af-verified-offer" style="color:#C9A25E;font-weight:700">Verified checks — $99 / 90 days</a>. ' +
+        'Claiming stays free.</p>' +
         '<p style="margin:12px 0 0;font-size:14px;opacity:.85">Email from your company domain. ' +
         'A person checks it. <a href="/advertise/" style="color:#C9A25E">How Verified works</a></p>';
       var anchor = document.querySelector("main") || h1.parentNode;
