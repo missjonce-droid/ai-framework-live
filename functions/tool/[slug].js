@@ -45,6 +45,13 @@ function applyToolMeta(html, slug, entry) {
   const url = `https://ai-framework.io/tool/${slug}`;
   let out = setCanonical(html, url);
   out = setMeta(out, "property", "og:url", url);
+  out = setMeta(out, "property", "og:site_name", "AI Framework");
+  out = setMeta(out, "property", "og:image", "https://ai-framework.io/social-card.png");
+  out = setMeta(out, "property", "og:image:width", "1200");
+  out = setMeta(out, "property", "og:image:height", "630");
+  out = setMeta(out, "property", "og:image:alt", "AI Framework \u2014 AI Pages, every tool has a page");
+  out = setMeta(out, "name", "twitter:card", "summary_large_image");
+  out = setMeta(out, "name", "twitter:image", "https://ai-framework.io/social-card.png");
   if (entry) {
     const title = `${entry.name} | AI Framework`;
     const desc = String(entry.description || "").slice(0, 300);

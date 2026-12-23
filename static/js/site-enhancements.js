@@ -916,9 +916,27 @@
         '<a href="/advertise/#af-verified-offer" style="color:#C9A25E;font-weight:700">Verified checks — $99 / 90 days</a>. ' +
         'Claiming stays free.</p>' +
         '<p style="margin:12px 0 0;font-size:14px;opacity:.85">Email from your company domain. ' +
-        'A person checks it. <a href="/advertise/" style="color:#C9A25E">How Verified works</a></p>';
+        'A person checks it. <a href="/advertise/" style="color:#C9A25E">How Verified works</a></p>' +
+        '<p style="margin:14px 0 0;font-size:14px">' +
+        '<button type="button" id="af-share-page" style="background:none;color:#F4F1EA;border:1px solid rgba(244,241,234,.4);' +
+        'padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit">Share this page</button> ' +
+        '<a href="/badges/?tool=' + encodeURIComponent(slug) + '" style="color:#C9A25E;font-weight:700;margin-left:10px">Get your Listed badge</a></p>';
       var anchor = document.querySelector("main") || h1.parentNode;
       anchor.appendChild(s);
+      var shareBtn = document.getElementById("af-share-page");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", function () {
+          var url = "https://ai-framework.io/tool/" + slug;
+          if (navigator.share) {
+            navigator.share({ title: name + " | AI Framework", url: url }).catch(function () {});
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              shareBtn.textContent = "Link copied";
+              setTimeout(function () { shareBtn.textContent = "Share this page"; }, 1800);
+            }, function () {});
+          }
+        });
+      }
       return true;
     }
     var tries = 0;
