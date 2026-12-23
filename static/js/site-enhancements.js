@@ -875,9 +875,9 @@
   }
 })();
 
-/* Claim / Verified preview (Dec 22, 2026, branch only): honest demo section
-   on tool pages. Nothing here is a real claim yet — checks are labeled
-   preview until a founder claims and we re-read their site. */
+/* Claim / Verified (live Dec 22, 2026): honest claim section on tool
+   pages. No page is Verified until a founder claims and we re-read
+   their site — checks stay waiting until then. */
 (function () {
   try {
     var m = window.location.pathname.match(/^\/tool\/([^\/]+)\/?$/);
@@ -895,11 +895,11 @@
           "\nYour website:\nYour role:\nPlease send from your company email so we can confirm it's really you.\n");
       var s = document.createElement("section");
       s.id = "af-verified";
-      s.setAttribute("aria-label", "Claim and Verified preview");
+      s.setAttribute("aria-label", "Claim and Verified");
       s.style.cssText = "background:#0A0A0A;color:#F4F1EA;border:1px solid #C9A25E;" +
         "padding:20px;margin:28px auto;max-width:760px;font-family:inherit";
       s.innerHTML =
-        '<p style="color:#C9A25E;letter-spacing:.14em;font-size:12px;margin:0 0 8px">PREVIEW — NOT LIVE YET</p>' +
+        '<p style="color:#C9A25E;letter-spacing:.14em;font-size:12px;margin:0 0 8px">CLAIM / VERIFIED</p>' +
         '<h2 style="margin:0 0 6px;font-size:24px">Is this your tool?</h2>' +
         '<p style="margin:0 0 14px">Claim this page free. Fix your facts. ' +
         'Verified means we checked — not that you paid.</p>' +
@@ -910,8 +910,6 @@
         '<li>Link works — <em>checked when claimed</em></li>' +
         '<li>Description accurate — <em>checked when claimed</em></li>' +
         '<li>Support contact real — <em>checked when claimed</em></li></ul>' +
-        '<p style="margin:0 0 10px"><span style="border:1px solid #C9A25E;color:#C9A25E;' +
-        'padding:3px 8px;font-size:12px;letter-spacing:.1em">✓ VERIFIED — DEMO BADGE</span></p>' +
         '<a href="' + mail + '" style="display:inline-block;background:#F4F1EA;color:#0A0A0A;' +
         'padding:12px 18px;text-decoration:none;font-weight:700">Claim this page — free</a>' +
         '<p style="margin:12px 0 0;font-size:14px;opacity:.85">Email from your company domain. ' +
