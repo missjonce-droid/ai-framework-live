@@ -15,32 +15,100 @@ const THIN_SLUGS = new Set(["10web", "11x-ai-alice-julian", "15minuteplan-ai", "
 const TITLE_PROMISE = ": Features, Pricing &amp; Alternatives | AI Framework";
 let homeBody = null;
 let appBody = null;
+let indexCache = null;
+
+// Canonical/title/meta fix (Dec 22, 2026): tools without a static shell were
+// served app.html verbatim, whose canonical/og:url point at the homepage and
+// whose title is generic — every such tool page told crawlers "I'm really
+// the homepage". Rewrite head metadata per slug before serving, using the
+// live directory index for the real name/description. Unknown slugs get a
+// real 404 + noindex instead of a soft-404 homepage copy.
+function esc(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+function setCanonical(html, url) {
+  if (/<link[^>]*rel="canonical"[^>]*>/.test(html)) {
+    return html.replace(/<link[^>]*rel="canonical"[^>]*>/,
+      `<link rel="canonical" href="${url}"/>`);
+  }
+  return html.replace("</head>", `<link rel="canonical" href="${url}"/></head>`);
+}
+function setMeta(html, attr, key, content) {
+  const re = new RegExp(`<meta[^>]*${attr}="${key}"[^>]*>`);
+  const tag = `<meta ${attr}="${key}" content="${esc(content)}"/>`;
+  if (re.test(html)) return html.replace(re, tag);
+  return html.replace("</head>", `${tag}</head>`);
+}
+function applyToolMeta(html, slug, entry) {
+  const url = `https://ai-framework.io/tool/${slug}`;
+  let out = setCanonical(html, url);
+  out = setMeta(out, "property", "og:url", url);
+  if (entry) {
+    const title = `${entry.name} | AI Framework`;
+    const desc = String(entry.description || "").slice(0, 300);
+    out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
+    if (desc) {
+      out = setMeta(out, "name", "description", desc);
+      out = setMeta(out, "property", "og:description", desc);
+      out = setMeta(out, "name", "twitter:description", desc);
+    }
+    out = setMeta(out, "property", "og:title", title);
+    out = setMeta(out, "name", "twitter:title", title);
+    out = setMeta(out, "property", "og:type", "article");
+  }
+  return out;
+}
+async function lookupEntry(env, request, slug) {
+  try {
+    if (!indexCache) {
+      const res = await env.ASSETS.fetch(new URL("/data/directory-index.json", request.url));
+      const data = await res.json();
+      indexCache = new Map((data.entries || []).map((e) => [String(e.slug).toLowerCase(), e]));
+    }
+    return indexCache.get(slug) || null;
+  } catch (e) {
+    return undefined; // lookup failed: serve shell, do not 404 real tools
+  }
+}
 
 export async function onRequest({ request, env }) {
   const asset = await env.ASSETS.fetch(request);
   if (asset.status >= 300 && asset.status < 400) return asset;
 
   const body = await asset.text();
+  const slug = decodeURIComponent(
+    new URL(request.url).pathname.replace(/\/+$/, "").split("/").pop() || "",
+  ).toLowerCase();
   if (!homeBody) {
     homeBody = await (await env.ASSETS.fetch(new URL("/index.html", request.url))).text();
   }
   if (body !== homeBody) {
-    const slug = new URL(request.url).pathname.replace(/\/+$/, "").split("/").pop();
-    if (slug && THIN_SLUGS.has(slug) && body.includes(TITLE_PROMISE)) {
-      let out = body.split(TITLE_PROMISE).join(" | AI Framework");
+    // Static shell exists: point canonical/og:url at this tool, keep its
+    // own title/description (thin-listing title softening unchanged).
+    let out = slug ? applyToolMeta(body, slug, null) : body;
+    if (slug && THIN_SLUGS.has(slug) && out.includes(TITLE_PROMISE)) {
+      out = out.split(TITLE_PROMISE).join(" | AI Framework");
       out = out.replace(
         "</head>",
         `<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://ai-framework.io/tool/${slug}","dateModified":"2026-11-01"}</script></head>`,
       );
-      return new Response(out, { status: asset.status, headers: asset.headers });
     }
-    return new Response(body, { status: asset.status, headers: asset.headers });
+    return new Response(out, { status: asset.status, headers: asset.headers });
   }
   if (!appBody) {
     appBody = await (await env.ASSETS.fetch(new URL("/app.html", request.url))).text();
   }
-  return new Response(appBody, {
-    status: 200,
+  const entry = slug ? await lookupEntry(env, request, slug) : undefined;
+  let out = applyToolMeta(appBody, slug, entry || null);
+  let status = 200;
+  if (entry === null) {
+    status = 404;
+    out = setMeta(out, "name", "robots", "noindex, follow");
+  }
+  return new Response(out, {
+    status,
     headers: { "content-type": "text/html; charset=utf-8" },
   });
 }
