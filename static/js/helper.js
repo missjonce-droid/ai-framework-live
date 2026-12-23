@@ -27,7 +27,7 @@
       ['Flip deals \u2192 Flip','/build-my-framework/?character=flip'],
       ['Save on bills \u2192 Saver','/build-my-framework/?character=saver'],
       ['See Money Lab','/money-lab/']]},
-    tool:{title:'What kind of tool?',sub:'11,227 tools, checked pages.',opts:[
+    tool:{title:'What kind of tool?',sub:'11,229 tools, checked pages.',opts:[
       ['Browse all tools','/directory/'],
       ['Automation & agents','/directory/'],
       ['Not sure \u2014 show me featured','/#af-home-featured'],
