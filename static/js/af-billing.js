@@ -66,8 +66,19 @@
         btn.addEventListener("click", function (e) {
           e.preventDefault();
           if (!auth.user) {
-            var slot = document.querySelector("[data-af-auth]");
-            if (slot) slot.scrollIntoView({ behavior: "smooth", block: "center" });
+            var note = document.querySelector("[data-af-signin-note]");
+            if (!note) {
+              note = document.createElement("p");
+              note.setAttribute("data-af-signin-note", "1");
+              note.setAttribute("role", "status");
+              note.style.cssText = "border:1px solid #C9A25E;color:#F4F1EA;background:#0A0A0A;padding:14px 16px;margin:16px auto;max-width:640px;text-align:center;font-weight:600";
+              var pricing = document.getElementById("pricing");
+              if (pricing) pricing.insertBefore(note, pricing.firstChild);
+            }
+            note.textContent = "Sign in first — tap Sign in at the top, enter your email, then tap Subscribe again.";
+            note.scrollIntoView({ behavior: "smooth", block: "center" });
+            var slot = document.querySelector("[data-af-auth] button");
+            if (slot) setTimeout(function(){ slot.focus(); }, 600);
             return;
           }
           startCheckout(plan, btn);

@@ -575,6 +575,30 @@
           + '<span class="tp-desc">' + t.desc + "</span>"
           + '<span class="tp-steel">Steel this system →</span></span></button>';
       }).join("");
+      // Preselect from homepage character chips: ?character=nova etc.
+      try {
+        var want = (new URLSearchParams(window.location.search).get("character") || "").toLowerCase();
+        var alias = { nova: "content-engine", bidwatch: "win-bids" };
+        var wantId = alias[want] || want;
+        var pre = TEMPLATES.filter(function (t) { return t.id === wantId; })[0];
+        if (pre) {
+          state = applyTemplate(state, pre);
+          if (!state.budget) state.budget = "starter";
+          if (!state.experience) state.experience = "beginner";
+          var card = tplGrid.querySelector('[data-template="' + pre.id + '"]');
+          if (card) {
+            card.style.borderColor = "#C9A25E";
+            card.style.outline = "2px solid #C9A25E";
+            card.setAttribute("aria-current", "true");
+            var tag = document.createElement("span");
+            tag.textContent = "Selected — tap Steel to build it";
+            tag.style.cssText = "display:block;color:#C9A25E;font-weight:700;margin-top:8px";
+            card.appendChild(tag);
+            setTimeout(function(){ card.scrollIntoView({behavior:"smooth",block:"center"}); }, 300);
+          }
+          fillForm(state);
+        }
+      } catch (e) {}
       tplGrid.addEventListener("click", function (e) {
         var btn = e.target.closest(".template-card");
         if (!btn) return;
