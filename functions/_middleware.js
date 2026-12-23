@@ -12,6 +12,8 @@ export async function onRequest(context) {
       p.startsWith("/static/") || p.startsWith("/data/")) {
     return next();
   }
+  const redirectPaths = ["/pricing","/browse","/submit","/contact","/vault","/prompt-alchemy","/prompt-lab","/receipt","/the-receipt","/news","/alternatives","/tree"];
+  if (redirectPaths.some(k => p === k || p === k + "/")) return next();
   try {
     const asset = await env.ASSETS.fetch(new Request(url.toString(), { method: "GET" }));
     if (asset.status === 404) {
@@ -20,7 +22,7 @@ export async function onRequest(context) {
     // SPA fallback: asset store returns homepage for unknown paths on some
     // configs. Detect by final URL/body only for extensionless paths that
     // are not known app routes.
-    const known = ["/alternatives", "/tree", "/app", "/app.html", "/promptlab", "/discover"];
+    const known = ["/alternatives", "/tree", "/app", "/app.html", "/promptlab", "/discover", "/pricing", "/browse", "/submit", "/contact", "/vault", "/prompt-alchemy", "/prompt-lab", "/receipt", "/the-receipt", "/news"];
     if (asset.status === 200 && !p.includes(".") && !known.some(k => p === k || p.startsWith(k + "/"))) {
       const text = await asset.clone().text();
       if (text.includes("<title>AI Framework \u2014 AI Pages")) {
