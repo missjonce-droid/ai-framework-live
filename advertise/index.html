@@ -71,6 +71,13 @@
   .stat b{font-family:"Clash Display",sans-serif;font-size:34px;letter-spacing:-.02em;color:var(--ivory);display:block;line-height:1.05}
   .stat span{font-size:14px;color:var(--faint)}
   .proof-note{font-size:14px;color:var(--faint);margin-top:10px}
+
+  .af-vcheck{display:inline-flex;width:22px;height:22px;flex:none;vertical-align:-5px}
+  .af-vcheck svg{width:100%;height:100%;display:block}
+  .af-vcheck-lg{width:30px;height:30px;vertical-align:-7px}
+  .af-checks{list-style:none;margin:16px 0;padding:0;display:grid;gap:11px}
+  .af-checks li{display:flex;align-items:center;gap:11px;color:var(--ivory);font-weight:600;font-size:16px}
+  .af-verified-h{display:flex;align-items:center;gap:11px}
   .badge-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:16px 0}
   .badge-row img{max-width:100%;height:auto}
   footer{border-top:1px solid var(--line);margin-top:52px;padding:24px 0 44px;color:var(--faint);font-size:14px}
@@ -194,8 +201,8 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Clash Display","Satoshi",sans-serif;fo
 
   <section id="af-verified-offer" aria-label="Verified page" style="background:#0A0A0A;color:#F4F1EA;border:1px solid #C9A25E;padding:24px;margin:28px 0">
     <p style="color:#C9A25E;letter-spacing:.14em;font-size:12px;margin:0 0 8px">CLAIM FREE — VERIFIED $99 / 90 DAYS</p>
-    <h2 style="margin:0 0 8px">Claim your page. Get Verified.</h2>
-    <p>Your listing is free and stays free. Claim it to fix your facts. Verified adds five checks buyers and AI assistants can read: owner confirmed, price current, link works, description accurate, support contact real — with a last-checked date on your page and a recheck at day 90.</p>
+    <h2 class="af-verified-h" style="margin:0 0 8px"><span class="af-vcheck af-vcheck-lg" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="11" fill="#F0CE7E"/><path d="M7 12.6 L10.6 16 L17.2 8.4" stroke="#0A0A0A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Claim your page. Get Verified.</h2>
+    <p>Your listing is free and stays free. Claim it to fix your facts. Verified adds five checks buyers and AI assistants can read:</p><ul class="af-checks"><li><span class="af-vcheck" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="11" fill="#F0CE7E"/><path d="M7 12.6 L10.6 16 L17.2 8.4" stroke="#0A0A0A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Owner confirmed</li><li><span class="af-vcheck" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="11" fill="#F0CE7E"/><path d="M7 12.6 L10.6 16 L17.2 8.4" stroke="#0A0A0A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Price current</li><li><span class="af-vcheck" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="11" fill="#F0CE7E"/><path d="M7 12.6 L10.6 16 L17.2 8.4" stroke="#0A0A0A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Link works</li><li><span class="af-vcheck" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="11" fill="#F0CE7E"/><path d="M7 12.6 L10.6 16 L17.2 8.4" stroke="#0A0A0A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Description accurate</li><li><span class="af-vcheck" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="11" fill="#F0CE7E"/><path d="M7 12.6 L10.6 16 L17.2 8.4" stroke="#0A0A0A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Support contact real</li></ul><p>Each check is dated on your page, with a recheck at day 90.</p>
     <p><strong>Paying never buys the badge.</strong> Featured and Sponsored are placement. Verified is being believed.</p>
     <p class="price">$99 <small>/ 90 days</small></p>
     <a class="cta" href="https://buy.stripe.com/8x23cvgir1nDcX2cgl0Jq06">Get Verified — $99</a>
