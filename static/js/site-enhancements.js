@@ -744,7 +744,7 @@
         "#af-tool-fallback .af-top a{color:#C9A25E;text-decoration:none;font-size:15px}" +
         "#af-tool-fallback h1{font-size:34px;line-height:1.15;margin:0 0 10px}" +
         "#af-tool-fallback .af-meta{color:#C9A25E;font-size:15px;margin:0 0 16px}" +
-        "#af-tool-fallback .af-featured{display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:5px 9px;border-radius:0;margin:0 0 16px;box-shadow:none}" +
+        "#af-tool-fallback .af-featured{display:inline-block;background:#0B1526;color:#D9A441;border:1px solid rgba(217,164,65,.45);font-weight:700;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin:0 0 16px;box-shadow:none}" +
         "#af-tool-fallback .af-desc{font-size:17px;line-height:1.55;margin:0 0 22px}" +
         "#af-tool-fallback .af-visit{display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;padding:14px 24px;border-radius:2px;text-decoration:none;font-size:16px;margin:0 0 26px}" +
         "#af-tool-fallback .af-tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}" +

@@ -48,6 +48,8 @@
     s.id = "af-auth-css";
     s.textContent =
       ".af-auth-slot{display:inline-flex;align-items:center;gap:8px}" +
+      ".af-auth-slot .btn{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#F4F1EA;border:1px solid rgba(201,162,94,.55);border-radius:8px;padding:8px 14px;min-height:38px;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:normal;text-transform:none;white-space:nowrap;cursor:pointer}" +
+      ".af-auth-slot .btn:hover{color:#F0CE7E;border-color:#C9A25E}" +
       ".af-auth-email{font-size:13px;color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
       "@media (max-width:560px){.af-auth-email{max-width:110px}}" +
       ".af-login-form{display:flex;gap:8px;align-items:center}" +

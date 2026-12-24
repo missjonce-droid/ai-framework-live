@@ -45,9 +45,13 @@
   @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:26px;display:flex;flex-direction:column}
   .card.hot{border-color:var(--gold)}
-  .card.featured{border-color:rgba(244,241,234,.4);border-top:2px solid var(--gold);background:#0A0A0A;box-shadow:none}
-  .card.featured .tag{color:var(--gold)}
-  .card.featured .cta{background:#F4F1EA;color:#0A0A0A;border-color:#F4F1EA}
+  .card.featured{background:#0B1526;border:1px solid #334155;border-radius:16px;color:#E2E8F0;box-shadow:0 10px 15px -3px rgba(0,0,0,.5)}
+  .card.featured h3{color:#FFFFFF}
+  .card.featured .price{color:#FFFFFF}
+  .card.featured .price small{color:#94A3B8}
+  .card.featured li{color:#CBD5E1}
+  .card.featured .tag{align-self:flex-start;background:rgba(245,158,11,.12);color:#D9A441;padding:5px 12px;border-radius:20px;letter-spacing:.18em}
+  .card.featured .cta{background:linear-gradient(135deg,#D9A441 0%,#B45309 100%);color:#111827;border:0;border-radius:8px}
   .card .tag{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
   .card h3{font-size:21px;margin:8px 0 4px}
   .price{font-family:"Clash Display",sans-serif;font-size:44px;font-weight:700;letter-spacing:-.03em;color:var(--ivory)}
