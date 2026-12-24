@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="260" height="64" viewBox="0 0 260 64" role="img" aria-label="Verified On AI Framework">
 <rect width="260" height="64" fill="#0A0A0A"/>
-<rect x="1" y="1" width="258" height="62" fill="none" stroke="#C9A25E" stroke-width="2"/>
-<circle cx="34" cy="32" r="15" fill="#C9A25E"/><path d="M27 32.5 L32 37 L42 26" stroke="#0A0A0A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="68" y="27" font-family="Satoshi, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="#C9A25E">VERIFIED ON</text>
-<text x="68" y="49" font-family="Satoshi, Arial, sans-serif" font-size="21" font-weight="700" fill="#F4F1EA">AI Framework</text>
+<rect x="1.25" y="1.25" width="257.5" height="61.5" fill="none" stroke="#C9A25E" stroke-width="2.5"/>
+<circle cx="34" cy="32" r="18" fill="#F0CE7E"/><path d="M25.5 32.8 L31.5 38.5 L43.5 25" stroke="#0A0A0A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="27" font-family="Satoshi, Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="2.5" fill="#F0CE7E">VERIFIED ON</text>
+<text x="66" y="50" font-family="Satoshi, Arial, sans-serif" font-size="21" font-weight="700" fill="#F4F1EA">AI Framework</text>
 </svg>
