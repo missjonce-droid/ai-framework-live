@@ -899,21 +899,21 @@
       s.style.cssText = "background:#0A0A0A;color:#F4F1EA;border:1px solid #C9A25E;" +
         "padding:20px;margin:28px auto;max-width:760px;font-family:inherit";
       s.innerHTML =
-        '<p style="color:#C9A25E;letter-spacing:.14em;font-size:12px;margin:0 0 8px">CLAIM / VERIFIED</p>' +
+        '<p style="color:#F0CE7E;letter-spacing:.14em;font-size:12px;font-weight:700;margin:0 0 8px"><span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none;vertical-align:-4px;margin-right:7px"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="11" fill="#F0CE7E"/><path d="M7 12.6 L10.6 16 L17.2 8.4" stroke="#0A0A0A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>CLAIM / VERIFIED</p>' +
         '<h2 style="margin:0 0 6px;font-size:24px">Is this your tool?</h2>' +
         '<p style="margin:0 0 14px">Claim this page free. Fix your facts. ' +
         'Verified means we checked — not that you paid.</p>' +
         '<p style="margin:0 0 14px"><strong>Not claimed yet</strong> &middot; Last checked: not yet</p>' +
-        '<ul style="margin:0 0 16px;padding-left:18px;line-height:1.7">' +
-        '<li>Owner confirmed — <em>waiting on claim</em></li>' +
-        '<li>Price current — <em>checked when claimed</em></li>' +
-        '<li>Link works — <em>checked when claimed</em></li>' +
-        '<li>Description accurate — <em>checked when claimed</em></li>' +
-        '<li>Support contact real — <em>checked when claimed</em></li></ul>' +
+        '<ul style="margin:0 0 16px;padding:0;list-style:none;line-height:1.5;display:grid;gap:9px">' +
+        '<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="10" fill="none" stroke="#F0CE7E" stroke-width="2.4"/><path d="M7.4 12.6 L10.8 15.8 L16.8 8.8" stroke="#F0CE7E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Owner confirmed — <em>waiting on claim</em></span></li>' +
+        '<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="10" fill="none" stroke="#F0CE7E" stroke-width="2.4"/><path d="M7.4 12.6 L10.8 15.8 L16.8 8.8" stroke="#F0CE7E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Price current — <em>checked when claimed</em></span></li>' +
+        '<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="10" fill="none" stroke="#F0CE7E" stroke-width="2.4"/><path d="M7.4 12.6 L10.8 15.8 L16.8 8.8" stroke="#F0CE7E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Link works — <em>checked when claimed</em></span></li>' +
+        '<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="10" fill="none" stroke="#F0CE7E" stroke-width="2.4"/><path d="M7.4 12.6 L10.8 15.8 L16.8 8.8" stroke="#F0CE7E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Description accurate — <em>checked when claimed</em></span></li>' +
+        '<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="10" fill="none" stroke="#F0CE7E" stroke-width="2.4"/><path d="M7.4 12.6 L10.8 15.8 L16.8 8.8" stroke="#F0CE7E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Support contact real — <em>checked when claimed</em></span></li></ul>' +
         '<a href="' + mail + '" style="display:inline-block;background:#F4F1EA;color:#0A0A0A;' +
         'padding:12px 18px;text-decoration:none;font-weight:700">Claim this page — free</a>' +
         '<p style="margin:12px 0 0;font-size:14px">Want the five checks done and dated? ' +
-        '<a href="/advertise/#af-verified-offer" style="color:#C9A25E;font-weight:700">Verified checks — $99 / 90 days</a>. ' +
+        '<span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none;vertical-align:-4px;margin-right:7px"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="11" fill="#F0CE7E"/><path d="M7 12.6 L10.6 16 L17.2 8.4" stroke="#0A0A0A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a href="/advertise/#af-verified-offer" style="color:#F0CE7E;font-weight:700">Verified checks — $99 / 90 days</a>. ' +
         'Claiming stays free.</p>' +
         '<p style="margin:12px 0 0;font-size:14px;opacity:.85">Email from your company domain. ' +
         'A person checks it. <a href="/advertise/" style="color:#C9A25E">How Verified works</a></p>' +
