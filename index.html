@@ -163,6 +163,30 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Clash Display","Satoshi",sans-serif;fo
     </div>
   </header>
 
+
+  <!-- ================= AI TOOL BATTLE ================= -->
+  <section id="battle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Play in 10 seconds</span>
+        <h2>AI Tool Battle</h2>
+        <p>Two tools. Tap your winner. Next battle. No signup — real votes build the leaderboard.</p>
+      </div>
+      <div id="af-battle" style="max-width:760px;margin:0 auto">
+        <p data-battle-meta style="color:#C9A25E;font-weight:700;margin:0 0 12px">Battle 1 of 5</p>
+        <div data-battle-arena>
+          <div style="display:flex;gap:12px;align-items:stretch">
+            <div style="flex:1;background:#141311;border:1px solid rgba(201,162,94,.35);border-radius:2px;padding:20px"><span style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Chat</span><div style="font-size:26px;font-weight:800;margin:6px 0">ChatGPT</div><p style="color:#A8A294;font-size:14px;margin:0">Everyday answers, writing, ideas.</p></div>
+            <div style="align-self:center;color:#C9A25E;font-weight:900">VS</div>
+            <div style="flex:1;background:#141311;border:1px solid rgba(201,162,94,.35);border-radius:2px;padding:20px"><span style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Chat</span><div style="font-size:26px;font-weight:800;margin:6px 0">Claude</div><p style="color:#A8A294;font-size:14px;margin:0">Long documents, careful writing.</p></div>
+          </div>
+        </div>
+        <div data-battle-result hidden style="background:#141311;border:1px solid #C9A25E;border-radius:2px;padding:20px;margin-top:16px;line-height:1.5"></div>
+        <p style="color:#8A8474;font-size:13px;margin-top:14px">Winner earns the Battle Winner badge. Built a tool? <a href="/advertise/" style="color:#C9A25E">Claim your page free</a> — Sponsored battle slots coming.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= FEATURED TOOLS (live) ================= -->
   <section id="tools">
     <div class="container">
@@ -355,6 +379,7 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Clash Display","Satoshi",sans-serif;fo
     } catch (e) { /* never break the page */ }
   })();
   </script>
+<script src="static/js/battle.js?v=20261224a" defer></script>
 <script src="static/js/helper.js?v=20261223a" defer></script>
 </body>
 </html>
