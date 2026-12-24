@@ -12,6 +12,8 @@ async function ensure(db){
     id TEXT PRIMARY KEY, battle_id TEXT NOT NULL, choice TEXT NOT NULL,
     voter_id TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
     UNIQUE(battle_id, voter_id))`).run();
+  // Launch cleanup: drop preview/test votes cast before go-live (2026-12-24).
+  await db.prepare(`DELETE FROM battle_votes WHERE created_at < '2026-12-24T18:52:16Z'`).run();
 }
 async function counts(db){
   const { results } = await db.prepare('SELECT battle_id, choice, COUNT(*) AS n FROM battle_votes GROUP BY battle_id, choice').all();
