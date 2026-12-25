@@ -50,7 +50,8 @@ export async function onRequestPost({request}){
     if(cands.length){const stem=norm(h.split('.')[0]);
       cands.sort((a,b)=>{const score=e=>{let v=0;try{v+=new URL(data.go[e.slug]).pathname.length}catch{} if(norm(e.name)===stem)v-=100; if(norm(e.slug)===stem)v-=90; return v};return score(a)-score(b)});
       match=cands[0];matchHow='domain matches the official link in our directory';}
-    if(!match){const stem=norm(h.split('.')[0]);match=data.entries.find(e=>norm(e.slug)===stem||norm(e.name)===stem)||null;if(match)matchHow='name matches, but the domain is not the official link we have';}
+    {const stem=norm(h.split('.')[0]);const exact=data.entries.find(e=>norm(e.slug)===stem||norm(e.name)===stem);
+     if(exact&&exact!==match){match=exact;matchHow='name matches the tool in our directory';}}
   }else{
     const q=norm(input);
     match=data.entries.find(e=>norm(e.name)===q||norm(e.slug)===q)
@@ -60,7 +61,8 @@ export async function onRequestPost({request}){
   }
   const officialUrl=match?(data.go[match.slug]||''):'' ;
   const live=await liveCheck(targetUrl||officialUrl);
-  const domainMatchesOfficial=!!(match&&targetUrl&&officialUrl&&hostOf(targetUrl)===hostOf(officialUrl));
+  const ALIAS={'chatgpt.com':'chat.openai.com','chat.openai.com':'chatgpt.com'};
+  const domainMatchesOfficial=!!(match&&targetUrl&&officialUrl&&(hostOf(targetUrl)===hostOf(officialUrl)||ALIAS[hostOf(targetUrl)]===hostOf(officialUrl)));
   let verdict,verdictDetail;
   if(match&&live.alive&&(!isUrl||domainMatchesOfficial)){verdict='Listed + alive';verdictDetail='It is in our directory and the site answered just now. Still confirm the price on the official site before you pay — prices change.';}
   else if(match&&live.alive&&isUrl&&!domainMatchesOfficial){verdict='Careful — different domain';verdictDetail='A tool with this name is listed, but the link you pasted is not the official link we have. Use the official link below instead.';}
