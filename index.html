@@ -164,29 +164,6 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Clash Display","Satoshi",sans-serif;fo
   </header>
 
 
-  <!-- ================= AI TOOL BATTLE ================= -->
-  <section id="battle">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Play in 10 seconds</span>
-        <h2>AI Tool Battle</h2>
-        <p>Two tools. Tap your winner. Next battle. No signup — real votes build the leaderboard.</p>
-      </div>
-      <div id="af-battle" style="max-width:760px;margin:0 auto">
-        <p data-battle-meta style="color:#C9A25E;font-weight:700;margin:0 0 12px">Battle 1 of 5</p>
-        <div data-battle-arena>
-          <div style="display:flex;gap:12px;align-items:stretch">
-            <div style="flex:1;background:#141311;border:1px solid rgba(201,162,94,.35);border-radius:2px;padding:20px"><span style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Chat</span><div style="font-size:26px;font-weight:800;margin:6px 0">ChatGPT</div><p style="color:#A8A294;font-size:14px;margin:0">Everyday answers, writing, ideas.</p></div>
-            <div style="align-self:center;color:#C9A25E;font-weight:900">VS</div>
-            <div style="flex:1;background:#141311;border:1px solid rgba(201,162,94,.35);border-radius:2px;padding:20px"><span style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Chat</span><div style="font-size:26px;font-weight:800;margin:6px 0">Claude</div><p style="color:#A8A294;font-size:14px;margin:0">Long documents, careful writing.</p></div>
-          </div>
-        </div>
-        <div data-battle-result hidden style="background:#141311;border:1px solid #C9A25E;border-radius:2px;padding:20px;margin-top:16px;line-height:1.5"></div>
-        <p style="color:#8A8474;font-size:13px;margin-top:14px">Winner earns the Battle Winner badge. Built a tool? <a href="/advertise/" style="color:#C9A25E">Claim your page free</a> — Sponsored battle slots coming.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= FEATURED TOOLS (live) ================= -->
   <section id="tools">
     <div class="container">
@@ -216,6 +193,30 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Clash Display","Satoshi",sans-serif;fo
   </section>
 
   
+
+  <!-- ================= AI TOOL BATTLE ================= -->
+  <section id="battle" style="background:#180B07;border-top:2px solid #FF5A2D;border-bottom:2px solid #FF5A2D">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" style="color:#FF7A4D">Play in 10 seconds</span>
+        <h2 style="color:#FF5A2D">AI Tool Battle</h2>
+        <p>Two tools. Tap your winner. Next battle. No signup — real votes build the leaderboard.</p>
+      </div>
+      <div id="af-battle" style="max-width:760px;margin:0 auto">
+        <p data-battle-meta style="color:#FF7A4D;font-weight:700;margin:0 0 12px">Battle 1 of 5</p>
+        <div data-battle-arena>
+          <div style="display:flex;gap:12px;align-items:stretch">
+            <div style="flex:1;background:#241009;border:2px solid rgba(255,90,45,.65);border-radius:2px;padding:clamp(14px,4vw,20px);min-width:0"><span style="color:#FF7A4D;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Chat</span><div style="font-size:clamp(18px,5.4vw,26px);font-weight:800;margin:6px 0;line-height:1.05;overflow-wrap:anywhere">ChatGPT</div><p style="color:#A8A294;font-size:14px;margin:0">Everyday answers, writing, ideas.</p></div>
+            <div style="align-self:center;background:#FF5A2D;color:#180B07;font-weight:900;padding:6px 4px;border-radius:2px">VS</div>
+            <div style="flex:1;background:#241009;border:2px solid rgba(255,90,45,.65);border-radius:2px;padding:clamp(14px,4vw,20px);min-width:0"><span style="color:#FF7A4D;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Chat</span><div style="font-size:clamp(18px,5.4vw,26px);font-weight:800;margin:6px 0;line-height:1.05;overflow-wrap:anywhere">Claude</div><p style="color:#A8A294;font-size:14px;margin:0">Long documents, careful writing.</p></div>
+          </div>
+        </div>
+        <div data-battle-result hidden style="background:#141311;border:2px solid #FF5A2D;border-radius:2px;padding:20px;margin-top:16px;line-height:1.5"></div>
+        <p style="color:#8A8474;font-size:13px;margin-top:14px">Winner earns the Battle Winner badge. Built a tool? <a href="/advertise/" style="color:#FF7A4D">Claim your page free</a> — Sponsored battle slots coming.</p>
+      </div>
+    </div>
+  </section>
+
 
   <!-- ================= PRICING ================= -->
   
@@ -379,7 +380,7 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Clash Display","Satoshi",sans-serif;fo
     } catch (e) { /* never break the page */ }
   })();
   </script>
-<script src="static/js/battle.js?v=20261224a" defer></script>
+<script src="static/js/battle.js?v=20261224b" defer></script>
 <script src="static/js/helper.js?v=20261223a" defer></script>
 </body>
 </html>
