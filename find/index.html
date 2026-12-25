@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://ai-framework.io/find/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-:root{--bg:#0A0A0A;--surface:#141311;--surface2:#1E1B16;--text:#F4F1EA;--muted:#A8A294;--gold:#C9A25E;--gold2:#F0CE7E;--border:rgba(201,162,94,.28)}
+:root{--bg:#0A0A0A;--surface:#141311;--surface2:#1E1B16;--text:#F4F1EA;--muted:#A8A294;--gold:#C9A25E;--gold2:#F0CE7E;--border:rgba(201,162,94,.28);--emerald:#8B5CF6;--emerald2:#A78BFA;--deep:#120A26}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 a{color:inherit}.wrap{max-width:980px;margin:0 auto;padding:20px 16px 64px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 18px}
@@ -18,12 +18,12 @@ a{color:inherit}.wrap{max-width:980px;margin:0 auto;padding:20px 16px 64px}
 h1{font-size:clamp(38px,9vw,72px);line-height:.98;margin:10px 0 12px;letter-spacing:-.02em}
 .sub{color:var(--muted);font-size:18px;line-height:1.45;margin:0 0 22px;max-width:640px}
 .searchbox{display:flex;gap:10px}
-input[type=search]{flex:1;min-width:0;background:var(--surface);border:2px solid var(--gold);color:var(--text);font-size:20px;padding:18px 16px;border-radius:4px;outline:none}
+input[type=search]{flex:1;min-width:0;background:var(--surface);border:2px solid var(--emerald);color:var(--text);font-size:20px;padding:18px 16px;border-radius:4px;outline:none}
 input::placeholder{color:#8A8474}
-.go{background:var(--gold);color:#180F06;border:0;font-size:18px;font-weight:900;padding:0 22px;border-radius:4px;cursor:pointer;min-height:60px}
+.go{background:var(--emerald);color:var(--deep);border:0;font-size:18px;font-weight:900;padding:0 22px;border-radius:4px;cursor:pointer;min-height:60px}
 .examples{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 30px}
 .chip{background:transparent;color:var(--text);border:1px solid var(--border);padding:11px 14px;border-radius:999px;font-size:15px;cursor:pointer;min-height:44px}
-.chip:active,.chip.on{background:var(--gold);color:#180F06;border-color:var(--gold);font-weight:800}
+.chip:active,.chip.on{background:var(--emerald);color:var(--deep);border-color:var(--emerald);font-weight:800}
 h2{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:28px 0 12px}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
@@ -31,14 +31,14 @@ h2{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold
 .tile b{display:block;font-size:21px;line-height:1.15;margin-bottom:6px}
 .tile span{color:var(--muted);font-size:14px;line-height:1.35;display:block}
 .tile em{color:var(--gold2);font-style:normal;font-weight:800;font-size:13px;display:block;margin-top:8px}
-.tile.on{border-color:var(--gold);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--gold)}
+.tile.on{border-color:var(--emerald);background:#1B1035;box-shadow:inset 0 0 0 1px var(--emerald)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
 .bar .sp{flex:1}
 .count{font-size:20px;font-weight:900}.count span{color:var(--gold2)}
 .results{display:grid;gap:10px}
 @media(min-width:700px){.results{grid-template-columns:1fr 1fr}}
 .card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:18px;text-decoration:none}
-.card:active{border-color:var(--gold)}
+.card:active{border-color:var(--emerald)}
 .card h3{margin:0 0 6px;font-size:23px;line-height:1.15;overflow-wrap:anywhere}
 .card p{margin:0;color:var(--muted);line-height:1.45;font-size:15px}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -51,7 +51,7 @@ h2{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold
 .cardfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
 .cmp{background:transparent;border:1px solid var(--gold);color:var(--gold2);font-weight:800;padding:10px 12px;border-radius:999px;cursor:pointer;min-height:44px}
 .cmp.on{background:var(--gold);color:#180F06}
-#compare{border:2px solid var(--gold);border-radius:4px;padding:16px;margin:16px 0;background:var(--surface)}
+#compare{border:2px solid var(--emerald);border-radius:4px;padding:16px;margin:16px 0;background:var(--surface)}
 #compare h3{margin:0 0 10px;font-size:22px}
 .cmpgrid{display:grid;gap:10px}@media(min-width:700px){.cmpgrid{grid-template-columns:repeat(3,1fr)}}
 .cmpcol{border:1px solid var(--border);padding:14px;border-radius:4px}.cmpcol b{font-size:19px}
