@@ -105,7 +105,7 @@
     if (path === "/") {
       setMetadata(
         "AI Framework — Find the Right AI Tools & Build a Working Stack",
-        "Find the right AI tools, compare the tradeoffs, and build a practical AI stack for your exact goal. Explore 11,854 indexed tools and step-by-step frameworks.",
+        "Find the right AI tools, compare the tradeoffs, and build a practical AI stack for your exact goal. Explore 11,856 indexed tools and step-by-step frameworks.",
         SITE + "/",
         "website",
       );
@@ -152,7 +152,7 @@
 
     var routeMetadata = {
       "/browse": [
-        "Browse 11,854 AI Tools by Category | AI Framework",
+        "Browse 11,856 AI Tools by Category | AI Framework",
         "Browse the complete AI Framework directory by category, use case, price, verification status, and platform.",
       ],
       "/discover": [
