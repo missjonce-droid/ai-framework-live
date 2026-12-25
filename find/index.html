@@ -47,6 +47,15 @@ h2{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold
 .more{width:100%;margin-top:16px;background:transparent;color:var(--gold2);border:2px solid var(--gold);font-size:18px;font-weight:900;padding:16px;border-radius:4px;cursor:pointer}
 .note{color:var(--muted);line-height:1.5}
 .empty{border:1px dashed var(--border);padding:22px;border-radius:4px;color:var(--muted);line-height:1.5}
+.card .open{font-weight:900;color:var(--gold2);text-decoration:none}
+.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.cmp{background:transparent;border:1px solid var(--gold);color:var(--gold2);font-weight:800;padding:10px 12px;border-radius:999px;cursor:pointer;min-height:44px}
+.cmp.on{background:var(--gold);color:#180F06}
+#compare{border:2px solid var(--gold);border-radius:4px;padding:16px;margin:16px 0;background:var(--surface)}
+#compare h3{margin:0 0 10px;font-size:22px}
+.cmpgrid{display:grid;gap:10px}@media(min-width:700px){.cmpgrid{grid-template-columns:repeat(3,1fr)}}
+.cmpcol{border:1px solid var(--border);padding:14px;border-radius:4px}.cmpcol b{font-size:19px}
+.cmpcol p{color:var(--muted);line-height:1.45;font-size:14px}
 .foot{margin-top:40px;border-top:1px solid var(--border);padding-top:18px;color:var(--muted);line-height:1.6}
 .foot a{color:var(--gold2)}
 </style>
@@ -71,15 +80,22 @@ h2{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold
   <div class="bar">
     <div class="count" id="count">Type or tap — results land here.</div>
     <div class="sp"></div>
-    <button class="chip on" id="sortBest" type="button">Best match</button>
-    <button class="chip" id="sortAZ" type="button">A–Z</button>
+    <button class="chip on" data-sort="best" type="button">Best match</button>
+    <button class="chip" data-sort="az" type="button">A–Z</button>
+    <button class="chip" data-sort="cheap" type="button">Cheapest first</button>
+    <button class="chip" data-sort="popular" type="button">Battle votes</button>
+    <button class="chip" data-sort="reviews" type="button">Reviews</button>
   </div>
   <div class="bar" id="priceBar">
     <button class="chip on" data-price="all" type="button">All prices</button>
     <button class="chip" data-price="free" type="button">Free</button>
     <button class="chip" data-price="freemium" type="button">Free + paid</button>
     <button class="chip" data-price="paid" type="button">Paid</button>
+    <button class="chip" id="featuredOnly" type="button">Featured</button>
+    <button class="chip" id="pricedOnly" type="button">Pricing listed</button>
   </div>
+  <p class="note" id="sortNote"></p>
+  <section id="compare" hidden></section>
   <section class="results" id="results" aria-live="polite"></section>
   <button class="more" id="more" type="button" hidden>Show more</button>
 
