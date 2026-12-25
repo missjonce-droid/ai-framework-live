@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find an AI Tool — Type What You Want To Do | AI Framework</title>
+<meta name="description" content="Type what you want to do — make a cartoon, make music, build a website — or tap a category. See just that part of the 11,854-tool AI Framework directory.">
+<link rel="canonical" href="https://ai-framework.io/find/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0A0A0A;--surface:#141311;--surface2:#1E1B16;--text:#F4F1EA;--muted:#A8A294;--gold:#C9A25E;--gold2:#F0CE7E;--border:rgba(201,162,94,.28)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}.wrap{max-width:980px;margin:0 auto;padding:20px 16px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 18px}
+.logo{font-weight:900;letter-spacing:.04em;text-decoration:none}.logo span{color:var(--gold)}
+.top a.small{color:var(--muted);text-decoration:none;font-size:14px}
+.eyebrow{color:var(--gold);letter-spacing:.22em;font-size:12px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(38px,9vw,72px);line-height:.98;margin:10px 0 12px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:18px;line-height:1.45;margin:0 0 22px;max-width:640px}
+.searchbox{display:flex;gap:10px}
+input[type=search]{flex:1;min-width:0;background:var(--surface);border:2px solid var(--gold);color:var(--text);font-size:20px;padding:18px 16px;border-radius:4px;outline:none}
+input::placeholder{color:#8A8474}
+.go{background:var(--gold);color:#180F06;border:0;font-size:18px;font-weight:900;padding:0 22px;border-radius:4px;cursor:pointer;min-height:60px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 30px}
+.chip{background:transparent;color:var(--text);border:1px solid var(--border);padding:11px 14px;border-radius:999px;font-size:15px;cursor:pointer;min-height:44px}
+.chip:active,.chip.on{background:var(--gold);color:#180F06;border-color:var(--gold);font-weight:800}
+h2{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:28px 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{background:var(--surface);border:1px solid var(--border);color:var(--text);text-align:left;padding:18px 16px;border-radius:4px;cursor:pointer;min-height:104px}
+.tile b{display:block;font-size:21px;line-height:1.15;margin-bottom:6px}
+.tile span{color:var(--muted);font-size:14px;line-height:1.35;display:block}
+.tile em{color:var(--gold2);font-style:normal;font-weight:800;font-size:13px;display:block;margin-top:8px}
+.tile.on{border-color:var(--gold);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--gold)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.bar .sp{flex:1}
+.count{font-size:20px;font-weight:900}.count span{color:var(--gold2)}
+.results{display:grid;gap:10px}
+@media(min-width:700px){.results{grid-template-columns:1fr 1fr}}
+.card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:18px;text-decoration:none}
+.card:active{border-color:var(--gold)}
+.card h3{margin:0 0 6px;font-size:23px;line-height:1.15;overflow-wrap:anywhere}
+.card p{margin:0;color:var(--muted);line-height:1.45;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--border);color:var(--gold2);padding:5px 8px;border-radius:999px}
+.tag.price{color:var(--text)}
+.more{width:100%;margin-top:16px;background:transparent;color:var(--gold2);border:2px solid var(--gold);font-size:18px;font-weight:900;padding:16px;border-radius:4px;cursor:pointer}
+.note{color:var(--muted);line-height:1.5}
+.empty{border:1px dashed var(--border);padding:22px;border-radius:4px;color:var(--muted);line-height:1.5}
+.foot{margin-top:40px;border-top:1px solid var(--border);padding-top:18px;color:var(--muted);line-height:1.6}
+.foot a{color:var(--gold2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><a class="logo" href="/">AI <span>FRAMEWORK</span></a><a class="small" href="/directory/">Full directory</a></div>
+  <div class="eyebrow">The AI phone book · 11,854 tools</div>
+  <h1>What do you want to do?</h1>
+  <p class="sub">Type it like you'd say it. Or tap a section. You get just that part of the directory — no digging.</p>
+
+  <form class="searchbox" id="searchForm">
+    <input type="search" id="q" placeholder="Make a cartoon…" autocomplete="off" enterkeyhint="search" aria-label="What do you want to do?">
+    <button class="go" type="submit">Find</button>
+  </form>
+  <div class="examples" id="examples"></div>
+
+  <h2>Or tap a section</h2>
+  <div class="tiles" id="tiles"><p class="note">Loading sections…</p></div>
+
+  <h2 id="resultsTitle">Start above</h2>
+  <div class="bar">
+    <div class="count" id="count">Type or tap — results land here.</div>
+    <div class="sp"></div>
+    <button class="chip on" id="sortBest" type="button">Best match</button>
+    <button class="chip" id="sortAZ" type="button">A–Z</button>
+  </div>
+  <div class="bar" id="priceBar">
+    <button class="chip on" data-price="all" type="button">All prices</button>
+    <button class="chip" data-price="free" type="button">Free</button>
+    <button class="chip" data-price="freemium" type="button">Free + paid</button>
+    <button class="chip" data-price="paid" type="button">Paid</button>
+  </div>
+  <section class="results" id="results" aria-live="polite"></section>
+  <button class="more" id="more" type="button" hidden>Show more</button>
+
+  <div class="foot">
+    Built a tool? <a href="/advertise/">Claim your page free</a> — like Google Business, for AI tools.
+    Pricing is shown only when the listing states it; “pricing not listed” means we don't guess.
+  </div>
+</main>
+<script src="/static/js/finder.js" defer></script>
+</body>
+</html>
