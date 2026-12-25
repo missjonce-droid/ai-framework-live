@@ -46,7 +46,10 @@ export async function onRequestPost({request}){
     targetUrl=/^https?:\/\//i.test(input)?input:'https://'+input;
     const h=hostOf(targetUrl);
     if(blockedHost(h))return json({error:'That address cannot be checked.'},400);
-    for(const e of data.entries){const official=data.go[e.slug];if(official&&hostOf(official)===h){match=e;matchHow='domain matches the official link in our directory';break;}}
+    const cands=data.entries.filter(e=>data.go[e.slug]&&hostOf(data.go[e.slug])===h);
+    if(cands.length){const stem=norm(h.split('.')[0]);
+      cands.sort((a,b)=>{const score=e=>{let v=0;try{v+=new URL(data.go[e.slug]).pathname.length}catch{} if(norm(e.name)===stem)v-=100; if(norm(e.slug)===stem)v-=90; return v};return score(a)-score(b)});
+      match=cands[0];matchHow='domain matches the official link in our directory';}
     if(!match){const stem=norm(h.split('.')[0]);match=data.entries.find(e=>norm(e.slug)===stem||norm(e.name)===stem)||null;if(match)matchHow='name matches, but the domain is not the official link we have';}
   }else{
     const q=norm(input);
