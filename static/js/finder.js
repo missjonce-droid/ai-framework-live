@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
-var entries=[], current=[], shown=30, sortMode="best", price="all", activeTile=null;
+var entries=[], current=[], shown=30, sortMode="best", price="all", activeTile=null, featuredOnly=false, pricedOnly=false, compare=[], battleVotes={};
 
 var TILES=[
  {label:"Make a cartoon",hint:"Animation, anime, characters",cats:["Video & Animation"],kw:["cartoon","animation","animated","anime","toon","character"]},
@@ -66,9 +66,21 @@ function score(e,tokens,tile){
   return s;
 }
 
+function votesFor(e){return battleVotes[e.slug]||0}
+function priceRank(p){return p==="free"||p==="open-source"?0:p==="freemium"?1:p==="paid"?2:3}
 function render(){
-  var list=current.filter(function(e){return price==="all"||e.pricing===price});
+  var list=current.filter(function(e){
+    return (price==="all"||e.pricing===price)&&(!featuredOnly||e.featured)&&(!pricedOnly||e.pricing!=="unknown");
+  });
   if(sortMode==="az")list=list.slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+  if(sortMode==="cheap")list=list.slice().sort(function(a,b){return priceRank(a.pricing)-priceRank(b.pricing)||a.name.localeCompare(b.name)});
+  if(sortMode==="popular")list=list.slice().sort(function(a,b){return votesFor(b)-votesFor(a)||a.name.localeCompare(b.name)});
+  var notes={
+    cheap:"Cheapest first uses listed pricing only: Free, then Free + paid, then Paid. Exact prices are not in the directory, and “pricing not listed” goes last — never assumed cheap.",
+    popular:"Battle votes are real votes from AI Tool Battle. Only 10 tools are in Battle so far, so most tools have no votes yet. No votes does not mean bad.",
+    reviews:"No review scores exist in the directory yet, so there is no honest review sort. We will not invent stars. Showing best match instead."
+  };
+  $("sortNote").textContent=notes[sortMode]||"";
   $("count").innerHTML=list.length?("<span>"+list.length.toLocaleString()+"</span> tools"):"No tools match that yet.";
   var box=$("results");
   if(!list.length){
@@ -76,14 +88,45 @@ function render(){
     $("more").hidden=true;return;
   }
   box.innerHTML=list.slice(0,shown).map(function(e){
-    return '<a class="card" href="'+esc(e.path||("/tool/"+e.slug))+'"><h3>'+esc(e.name)+'</h3><p>'+esc(e.description)+'</p>'+
+    var v=votesFor(e), picked=compare.some(function(x){return x.slug===e.slug});
+    return '<article class="card"><h3>'+esc(e.name)+'</h3><p>'+esc(e.description)+'</p>'+
       '<div class="meta"><span class="tag">'+esc(e.category||catsOf(e)[0]||"Tool")+'</span>'+
-      '<span class="tag price">'+esc(priceLabel(e.pricing))+'</span></div></a>';
+      '<span class="tag price">'+esc(priceLabel(e.pricing))+'</span>'+
+      (e.featured?'<span class="tag">Featured</span>':'')+
+      (v?'<span class="tag">'+v+' Battle vote'+(v===1?'':'s')+'</span>':'')+'</div>'+
+      '<div class="cardfoot"><a class="open" href="'+esc(e.path||("/tool/"+e.slug))+'">Open tool page →</a>'+
+      '<button class="cmp'+(picked?' on':'')+'" type="button" data-cmp="'+esc(e.slug)+'">'+(picked?'✓ Comparing':'+ Compare')+'</button></div></article>';
   }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-cmp]"),function(btn){
+    btn.addEventListener("click",function(){toggleCompare(btn.getAttribute("data-cmp"))});
+  });
   $("more").hidden=shown>=list.length;
   $("more").textContent="Show more ("+(list.length-shown).toLocaleString()+" left)";
 }
-
+function toggleCompare(slug){
+  var i=compare.findIndex(function(x){return x.slug===slug});
+  if(i>-1)compare.splice(i,1);
+  else{
+    if(compare.length>=3){$("sortNote").textContent="Compare holds 3 tools. Remove one first.";return}
+    var e=entries.find(function(x){return x.slug===slug}); if(e)compare.push(e);
+  }
+  renderCompare();render();
+}
+function renderCompare(){
+  var box=$("compare");
+  if(!compare.length){box.hidden=true;box.innerHTML="";return}
+  box.hidden=false;
+  box.innerHTML='<h3>Compare your picks ('+compare.length+'/3)</h3><div class="cmpgrid">'+compare.map(function(e){
+    var v=votesFor(e);
+    return '<div class="cmpcol"><b>'+esc(e.name)+'</b><p>'+esc(e.description)+'</p><p><strong>Section:</strong> '+esc(e.category||"")+
+    '<br><strong>Pricing:</strong> '+esc(priceLabel(e.pricing))+
+    '<br><strong>Battle votes:</strong> '+(v?v:"none yet")+
+    '<br><strong>Tags:</strong> '+esc((e.tags||[]).join(", ")||"—")+'</p>'+
+    '<a class="open" href="'+esc(e.path||("/tool/"+e.slug))+'">Open tool page →</a></div>';
+  }).join("")+'</div><p class="note">No review scores or exact prices are shown because the directory does not have them yet.</p>'+
+  '<button class="chip" id="clearCompare" type="button">Clear compare</button>';
+  $("clearCompare").addEventListener("click",function(){compare=[];renderCompare();render()});
+}
 function show(title,list){
   current=list;shown=30;
   $("resultsTitle").textContent=title;
@@ -142,8 +185,15 @@ $("q").addEventListener("input",function(){
   if(v.trim().length>=3)debounce=setTimeout(function(){search(v)},450);
 });
 $("more").addEventListener("click",function(){shown+=30;render()});
-$("sortBest").addEventListener("click",function(){sortMode="best";$("sortBest").classList.add("on");$("sortAZ").classList.remove("on");render()});
-$("sortAZ").addEventListener("click",function(){sortMode="az";$("sortAZ").classList.add("on");$("sortBest").classList.remove("on");render()});
+Array.prototype.forEach.call(document.querySelectorAll("[data-sort]"),function(el){
+  el.addEventListener("click",function(){
+    sortMode=el.getAttribute("data-sort");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-sort]"),function(x){x.classList.toggle("on",x===el)});
+    shown=30;render();
+  });
+});
+$("featuredOnly").addEventListener("click",function(){featuredOnly=!featuredOnly;this.classList.toggle("on",featuredOnly);shown=30;render()});
+$("pricedOnly").addEventListener("click",function(){pricedOnly=!pricedOnly;this.classList.toggle("on",pricedOnly);shown=30;render()});
 Array.prototype.forEach.call(document.querySelectorAll("#priceBar .chip"),function(el){
   el.addEventListener("click",function(){
     price=el.getAttribute("data-price");
@@ -152,6 +202,14 @@ Array.prototype.forEach.call(document.querySelectorAll("#priceBar .chip"),functi
   });
 });
 
+fetch("/api/battle").then(function(r){return r.json()}).then(function(d){
+  Object.keys(d.counts||{}).forEach(function(k){
+    Object.keys(d.counts[k]).forEach(function(slug){
+      if(slug!=="total")battleVotes[slug]=(battleVotes[slug]||0)+d.counts[k][slug];
+    });
+  });
+  if(current.length)render();
+}).catch(function(){});
 fetch("/data/directory-index.json").then(function(r){return r.json()}).then(function(d){
   entries=d.entries||[];
   buildTiles();
