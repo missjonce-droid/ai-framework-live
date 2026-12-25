@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make Money Picker — Pick a Path, No Promises | AI Framework</title>
+<meta name="description" content="Answer 4 taps and get one honest way to try making money with AI tools, your first steps, and real tools from the AI Framework directory. No income guarantees.">
+<link rel="canonical" href="https://ai-framework.io/money/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0A0A0A;--surface:#141311;--surface2:#1B1426;--text:#F4F1EA;--muted:#A8A294;--gold:#C9A25E;--gold2:#F0CE7E;--purple:#8B5CF6;--purple2:#A78BFA;--border:rgba(139,92,246,.4)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--gold2)}.wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 18px}
+.logo{font-weight:900;letter-spacing:.04em;text-decoration:none;color:var(--text)}.logo span{color:var(--gold)}
+.top a.small{color:var(--muted);text-decoration:none;font-size:14px}
+.eyebrow{color:var(--purple2);letter-spacing:.22em;font-size:12px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(38px,9vw,68px);line-height:.98;margin:10px 0 12px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:18px;line-height:1.45;margin:0 0 18px;max-width:640px}
+.honest{border:2px solid var(--gold);border-radius:4px;padding:16px 18px;line-height:1.55;background:var(--surface);margin:0 0 26px}
+.honest b{color:var(--gold2)}
+.progress{color:var(--muted);font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+h2.q{font-size:clamp(26px,6vw,38px);line-height:1.1;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+@media(min-width:700px){.opts{grid-template-columns:1fr 1fr}}
+.opt{background:var(--surface);border:1px solid var(--border);color:var(--text);text-align:left;padding:20px 18px;border-radius:4px;cursor:pointer;min-height:88px;font:inherit}
+.opt b{display:block;font-size:21px;line-height:1.15;margin-bottom:6px}
+.opt span{color:var(--muted);font-size:15px;line-height:1.4;display:block}
+.opt:active,.opt.on{border-color:var(--purple);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--purple)}
+.back{background:none;border:0;color:var(--muted);font:inherit;font-weight:700;padding:14px 0;cursor:pointer;min-height:44px}
+.result{border:2px solid var(--purple);border-radius:4px;padding:22px 18px;background:var(--surface2)}
+.result .eyebrow{color:var(--gold2)}
+.result h2{font-size:clamp(30px,7vw,46px);line-height:1.02;margin:8px 0 10px}
+.result p{color:var(--muted);line-height:1.55;font-size:16px}
+.result h3{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--purple2);margin:26px 0 10px}
+ol.steps{margin:0;padding-left:22px;line-height:1.6;font-size:16px}
+ol.steps li{margin:0 0 10px}
+.warn{border-left:4px solid var(--gold);padding:4px 0 4px 14px;color:var(--muted);line-height:1.55}
+.tools{display:grid;gap:10px}
+@media(min-width:700px){.tools{grid-template-columns:1fr 1fr}}
+.card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:16px;text-decoration:none;color:var(--text)}
+.card h4{margin:0 0 6px;font-size:20px;overflow-wrap:anywhere}
+.card p{margin:0;color:var(--muted);line-height:1.45;font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--border);color:var(--purple2);padding:5px 8px;border-radius:999px}
+.tag.price{color:var(--gold2)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{background:var(--purple);color:#fff;border:0;font:inherit;font-size:17px;font-weight:900;padding:16px 20px;border-radius:4px;cursor:pointer;min-height:56px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--gold2);border:2px solid var(--gold)}
+.note{color:var(--muted);line-height:1.55;font-size:14px}
+.foot{margin-top:40px;border-top:1px solid var(--border);padding-top:18px;color:var(--muted);line-height:1.6}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><a class="logo" href="/">AI <span>FRAMEWORK</span></a><a class="small" href="/find/">Find a tool</a></div>
+  <div class="eyebrow">Make Money picker</div>
+  <h1>Pick a path.<br>No promises.</h1>
+  <p class="sub">Four taps. You get one way to try, your first steps, and real tools from the directory to start with.</p>
+  <div class="honest"><b>Honest first:</b> no AI tool guarantees income, and neither do we. Money comes from a customer who wants the result — not from the tool. Most tries make $0 until the offer is tested. So the rule here is simple: <b>test the offer before you pay for tools.</b></div>
+
+  <section id="picker" aria-live="polite"></section>
+  <section id="result" hidden></section>
+
+  <div class="foot">
+    Not sure about a tool someone is selling you? <a href="/receipt/">Check it with AI Receipt</a> before you pay.
+    Built a tool? <a href="/advertise/">Claim your page free</a> — like Google Business, for AI tools.
+  </div>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||"").replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+var QUESTIONS=[
+ {key:"style",q:"What sounds most like you?",opts:[
+   {v:"service",b:"Sell a service",s:"Do a job for people or businesses and charge for it."},
+   {v:"content",b:"Make content",s:"Post videos or posts and grow an audience first."},
+   {v:"products",b:"Sell products",s:"Designs, templates, or a small online store."},
+   {v:"unsure",b:"Not sure yet",s:"Show me the simplest place to start."}]},
+ {key:"time",q:"How much time can you give it each week?",opts:[
+   {v:"little",b:"Under 2 hours",s:"Small tests only. No big builds."},
+   {v:"some",b:"2 to 5 hours",s:"Enough to make samples and pitch."},
+   {v:"lots",b:"5+ hours",s:"You can build something properly."}]},
+ {key:"budget",q:"What can you spend to start?",opts:[
+   {v:"zero",b:"$0",s:"Free tools only until money comes in."},
+   {v:"small",b:"A little",s:"One cheap tool if it clearly helps."},
+   {v:"proven",b:"Only after it works",s:"Spend once a customer proves the idea."}]},
+ {key:"face",q:"Do you want to be on camera?",opts:[
+   {v:"yes",b:"Yes, that's fine",s:"Your face can be part of the offer."},
+   {v:"no",b:"No face, no voice",s:"Keep it behind the scenes."},
+   {v:"either",b:"Either way",s:"Whatever works best."}]}
+];
+
+var PATHS={
+ service:{title:"Sell one service to local businesses",
+   why:"Businesses already pay for posts, photos, ads, and replies. You are selling the finished result, not “AI.” That is the fastest honest test: one business, one small job, one price.",
+   steps:["Pick ONE offer: 10 social posts, product photos, or a simple ad. Make 3 free samples for a real local business you can name.",
+          "Walk in or message 10 businesses with the sample already made. Say the price up front. A “no” costs you nothing.",
+          "Deliver the first job by hand with free tools. Only pay for a tool after a customer pays you."],
+   warn:"Do not promise a business more sales or followers — you cannot control that. Promise the deliverable: the posts, the photos, the ad, done on time.",
+   cats:["Marketing","Social Media","Image & Design"],kw:["social media","marketing","advertis","copywrit","content","design","post"],find:"marketing"},
+ writing:{title:"Sell writing people already need",
+   why:"Resumes, product descriptions, emails, and posts are jobs people pay for now. AI speeds up your first draft; your job is checking it sounds human and true.",
+   steps:["Pick one: resumes OR product descriptions OR weekly posts. Make 3 samples from made-up examples and label them as samples.",
+          "Offer the first one at a clear fixed price to people you can reach. Fixed price beats hourly when you are starting.",
+          "Check every fact by hand before you send it. One invented claim can cost you the customer."],
+   warn:"Never invent experience on a resume or results in a post. If AI wrote a claim you cannot prove, delete it.",
+   cats:["Text & Writing","Marketing","Money & Careers"],kw:["resume","writing","copywrit","email","blog","cover letter"],find:"write a resume"},
+ content:{title:"Grow a faceless content channel",
+   why:"Short videos can be made without your face or voice. But be clear-eyed: this is the slowest path here. Audience first, money later — if it comes.",
+   steps:["Pick one narrow topic you can post about 30 times. “AI tools for realtors” beats “AI stuff.”",
+          "Post one short video a day for 14 days with free tools. Judge by saves and comments, not just views.",
+          "If nothing moves after 14 honest posts, change the topic — do not buy a course or a pricier tool to fix it."],
+   warn:"Nobody can promise a video will go viral or that a platform will pay you. Anyone selling that promise is the one making the money.",
+   cats:["Video Generation","Music & Audio","Social Media"],kw:["video","clip","short","voice","music","caption","avatar","reel"],find:"make video"},
+ creator:{title:"Build a channel around you",
+   why:"Showing your face builds trust faster than faceless posts, and trust is what later turns into sponsors, services, or products. Still slow — audience first.",
+   steps:["Pick one topic and one person it helps. Film 5 short videos on your phone before buying anything.",
+          "Post daily for 14 days. Reply to every comment; early comments are your market research.",
+          "Once people ask the same question twice, that question is your first paid offer or product idea."],
+   warn:"Views are not income. Do not spend on gear or tools until a real offer exists.",
+   cats:["Video Generation","Social Media","Creators & Influencers"],kw:["tiktok","video","social media","clip","caption","creator"],find:"grow on tiktok"},
+ products:{title:"Sell digital products you design",
+   why:"Templates, printables, and designs can sell while you sleep — after the work of making and listing them. Most listings sell nothing, so test small and cheap.",
+   steps:["Pick one buyer with one problem: a planner for nurses, a menu template for food trucks. Make 5 designs, not 100.",
+          "List them where buyers already shop. Use your own words and check every design for other people's logos or characters.",
+          "Give it 30 days. If nothing sells, the topic or the listing is wrong — fix that before making more."],
+   warn:"Do not sell designs using brands, celebrities, or characters you do not own. Marketplaces can close your shop for it.",
+   cats:["Image Generation","Design","Image & Design"],kw:["design","logo","illustration","art","template","print","image generat"],find:"make pictures"},
+ automation:{title:"Help businesses automate the boring parts",
+   why:"Businesses pay to save time: answering common questions, sorting leads, drafting replies. This pays better than content, but you must be able to support what you sell.",
+   steps:["Pick one boring task for one kind of business — missed-call replies, review replies, lead follow-up.",
+          "Build it once for a sample business. Show the before and after in plain numbers: minutes saved, replies sent.",
+          "Charge for setup plus a monthly fee only if you will actually maintain it. If you cannot support it, do not sell it."],
+   warn:"Do not sell automation you cannot fix when it breaks. A broken bot answering a business's customers is your problem.",
+   cats:["Automation & Agents","Business","Customer Service"],kw:["automation","agent","chatbot","customer support","workflow","lead"],find:"automation"},
+ starter:{title:"Start with one skill and 3 samples",
+   why:"Not sure is a fine answer. The cheapest way to find out is one small skill, three samples, and asking real people if they would pay.",
+   steps:["Pick the skill closest to what you already know — writing, pictures, video, or organizing.",
+          "Make 3 samples this week with free tools. Samples prove more than any course certificate.",
+          "Show them to 10 people who might buy. If nobody bites, switch the skill, not the spending."],
+   warn:"Do not buy a course to decide. Samples and real replies decide faster and cost nothing.",
+   cats:["Money & Careers","Text & Writing","Image & Design"],kw:["resume","writing","design","freelanc","portfolio","career"],find:"make money online"}
+};
+
+var answers={}, step=0, entries=[];
+function pickPath(a){
+  if(a.style==="content")return a.face==="yes"?"creator":"content";
+  if(a.style==="products")return "products";
+  if(a.style==="service"){
+    if(a.time==="lots"&&a.budget!=="zero")return "automation";
+    if(a.face==="no"&&a.time==="little")return "writing";
+    return "service";
+  }
+  if(a.time==="little")return "starter";
+  return a.face==="no"?"writing":"starter";
+}
+function priceLabel(p){return p==="free"?"Free":p==="freemium"?"Free + paid":p==="paid"?"Paid":p==="open-source"?"Open source":"Pricing not listed"}
+function priceRank(p){return p==="free"||p==="open-source"?0:p==="freemium"?1:p==="paid"?2:3}
+function toolsFor(path){
+  var scored=[];
+  entries.forEach(function(e){
+    var cs=e.categories&&e.categories.length?e.categories:[e.category];
+    if(!path.cats.some(function(c){return cs.indexOf(c)>-1}))return;
+    var name=(e.name||"").toLowerCase(),tags=(e.tags||[]).join(" ").toLowerCase(),desc=(e.description||"").toLowerCase(),s=0;
+    (path.kw||[]).forEach(function(k){
+      if(name.indexOf(k)>-1)s+=8;
+      if(tags.indexOf(k)>-1)s+=5;
+      if(desc.indexOf(k)>-1)s+=2;
+    });
+    if(s>0)scored.push({e:e,s:s-4*priceRank(e.pricing)});
+  });
+  scored.sort(function(a,b){return b.s-a.s||a.e.name.localeCompare(b.e.name)});
+  return scored.map(function(x){return x.e});
+}
+function renderQuestion(){
+  var q=QUESTIONS[step];
+  $("result").hidden=true;$("picker").hidden=false;
+  $("picker").innerHTML='<p class="progress">Tap '+(step+1)+' of '+QUESTIONS.length+'</p>'+
+   '<h2 class="q">'+esc(q.q)+'</h2><div class="opts">'+
+   q.opts.map(function(o){return '<button class="opt'+(answers[q.key]===o.v?" on":"")+'" type="button" data-v="'+o.v+'"><b>'+esc(o.b)+'</b><span>'+esc(o.s)+'</span></button>'}).join("")+
+   '</div>'+(step>0?'<button class="back" type="button" id="backBtn">← Back</button>':"");
+  Array.prototype.forEach.call($("picker").querySelectorAll(".opt"),function(btn){
+    btn.addEventListener("click",function(){
+      answers[q.key]=btn.getAttribute("data-v");
+      if(step<QUESTIONS.length-1){step++;renderQuestion()}
+      else renderResult(pickPath(answers));
+    });
+  });
+  var back=$("backBtn");
+  if(back)back.addEventListener("click",function(){step--;renderQuestion()});
+}
+function renderResult(key){
+  var p=PATHS[key], tools=toolsFor(p), shown=tools.slice(0,6);
+  $("picker").hidden=true;$("result").hidden=false;
+  try{history.replaceState(null,"","?path="+key)}catch(e){}
+  $("result").innerHTML='<div class="result"><div class="eyebrow">Your path to test</div>'+
+   '<h2>'+esc(p.title)+'</h2><p>'+esc(p.why)+'</p>'+
+   '<h3>Your first 3 steps</h3><ol class="steps">'+p.steps.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ol>"+
+   '<h3>Watch out</h3><div class="warn">'+esc(p.warn)+"</div>"+
+   "<h3>Start with these tools</h3>"+
+   (shown.length?'<p class="note">'+tools.length.toLocaleString()+" tools in the directory fit this path. Best matches first, free tools boosted — pricing shown only when the listing states it.</p>"+
+     '<div class="tools">'+shown.map(function(e){
+       return '<a class="card" href="'+esc(e.path||("/tool/"+e.slug))+'"><h4>'+esc(e.name)+"</h4><p>"+esc(e.description)+"</p>"+
+       '<div class="meta"><span class="tag">'+esc(e.category||"Tool")+'</span><span class="tag price">'+esc(priceLabel(e.pricing))+"</span></div></a>";
+     }).join("")+"</div>"
+    :'<p class="note">Tool list could not load. <a href="/find/?q='+encodeURIComponent(p.find)+'">Open the finder for this path</a>.</p>')+
+   '<div class="actions"><a class="btn" href="/find/?q='+encodeURIComponent(p.find)+'">See all tools for this path</a>'+
+   '<button class="btn ghost" type="button" id="copyBtn">Copy my path</button>'+
+   '<button class="btn ghost" type="button" id="againBtn">Start over</button></div>'+
+   '<p class="note" id="copyNote"></p></div>';
+  $("againBtn").addEventListener("click",function(){answers={};step=0;try{history.replaceState(null,"",location.pathname)}catch(e){}renderQuestion();window.scrollTo({top:0,behavior:"smooth"})});
+  $("copyBtn").addEventListener("click",function(){
+    var text="My Make Money path: "+p.title+"\n1. "+p.steps[0]+"\n2. "+p.steps[1]+"\n3. "+p.steps[2]+"\nNo income guarantees — test the offer before paying for tools.\n"+location.href;
+    function done(){$("copyNote").textContent="Copied. Paste it anywhere."}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){$("copyNote").textContent=text});
+    else $("copyNote").textContent=text;
+  });
+  $("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+fetch("/data/directory-index.json").then(function(r){return r.json()}).then(function(d){
+  entries=d.entries||[];
+  var key=new URLSearchParams(location.search).get("path");
+  if(key&&PATHS[key])renderResult(key);else renderQuestion();
+}).catch(function(){
+  var key=new URLSearchParams(location.search).get("path");
+  if(key&&PATHS[key])renderResult(key);else renderQuestion();
+});
+})();
+</script>
+</body>
+</html>
