@@ -32,6 +32,7 @@ button:disabled{opacity:.55}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-to
 <p class="muted" style="margin-top:24px">Honest limits: we show what our directory has and whether the site answered just now. We do not guess claimed/verified status, earnings, or whether a tool is worth it. Built a tool? <a href="/advertise/">Claim your page free</a>.</p>
 </main><script>
 const q=document.getElementById('q'),go=document.getElementById('go'),out=document.getElementById('out');
+const decode=s=>{const t=document.createElement('textarea');t.innerHTML=String(s??'');return t.value};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function check(){
  const input=q.value.trim();if(!input){q.focus();return}
@@ -49,7 +50,7 @@ async function check(){
   ${t.officialUrl?`<div class="row"><span>Official link we have</span><b><a href="${esc(t.officialUrl)}" rel="noopener">${esc(t.officialUrl)}</a></b></div>`:''}
   <p class="muted">${esc(t.description)}</p>`:`<div class="row"><span>In directory</span><b>No — not among ${esc(d.directoryCount)} tools</b></div>`}
   <div class="row"><span>Site alive just now</span><b>${l.alive?'Yes'+(l.status?' ('+l.status+')':''):'No / did not answer'}</b></div>
-  ${l.title?`<div class="row"><span>Page title</span><b>${esc(l.title)}</b></div>`:''}
+  ${l.title?`<div class="row"><span>Page title</span><b>${esc(decode(l.title))}</b></div>`:''}
   <div class="row"><span>Claimed / Verified</span><b>${esc(d.claimedVerified)}</b></div>
   ${d.alternatives&&d.alternatives.length?`<p class="eyebrow" style="margin-top:18px">Same category — compare first</p>`+d.alternatives.map(a=>`<a class="alt" href="${esc(a.path)}"><span>${esc(a.pricing)}</span><br><b>${esc(a.name)}</b><br><span style="color:#A8A294;letter-spacing:0;text-transform:none;font-weight:400">${esc(a.description)}</span></a>`).join(''):''}
   </div>`;
