@@ -69,7 +69,7 @@ h1{margin:14px 0 8px}
 <header>
 <div class="logo">Data<span>Reclaim</span></div>
 <p class="tagline">Your data. Your rights. Your decision.</p>
-<nav><a href="#pricing">Plans</a><a href="#how">What we do</a><a href="#send">Authorize</a><a href="#tracker">Tracker</a><a href="#limits">Limits</a><a href="https://ai-framework.io/">AI Framework</a></nav>
+<nav><a href="#pricing">Plans</a><a href="#how">What we do</a><a href="#calls">No more calls</a><a href="#send">Authorize</a><a href="#tracker">Tracker</a><a href="#limits">Limits</a><a href="https://ai-framework.io/">AI Framework</a></nav>
 </header>
 
 <h1>We send your deletion requests. You track the proof.</h1>
@@ -80,7 +80,7 @@ h1{margin:14px 0 8px}
 <div class="plan">
 <div class="pname">Personal</div>
 <div class="price">$9.99<span>/month</span></div>
-<ul><li>We send your requests</li><li>45-day tracking + follow-ups</li><li>Proof of every reply</li></ul>
+<ul><li>We send your requests, do-not-call included</li><li>45-day tracking + follow-ups</li><li>Proof of every reply</li></ul>
 <a class="btn" href="mailto:hello@ai-framework.io?subject=DataReclaim%20Personal%20%249.99%2Fmonth&amp;body=Please%20start%20me%20on%20DataReclaim%20Personal%20at%20%249.99%2Fmonth%20when%20paid%20sending%20opens.%20I%20understand%20nothing%20is%20charged%20and%20no%20request%20is%20sent%20in%20my%20name%20until%20I%20sign%20the%20final%20authorization.">Start Personal</a>
 </div>
 <div class="plan premium">
@@ -98,13 +98,21 @@ h1{margin:14px 0 8px}
 <section id="how">
 <h2>What you are paying for</h2>
 <ol class="steps">
-<li><strong>We send it.</strong> As your authorized agent, we submit deletion and opt-out requests to the companies you list — including data they bought about you.</li>
+<li><strong>We send it.</strong> As your authorized agent, we submit deletion, opt-out, and do-not-call requests to the companies you list — including data they bought about you.</li>
 <li><strong>We track the clock.</strong> Covered businesses generally have 45 days to respond. We watch every deadline so nothing quietly expires.</li>
 <li><strong>We follow up.</strong> No reply, a stall, or a verification demand — we chase it and tell you exactly what a company needs from you, if anything.</li>
 <li><strong>You keep the proof.</strong> Every confirmation, denial, partial deletion, and legal exception is recorded in your tracker.</li>
 </ol>
 <p>Deletion is your legal right. You are paying for the sending, tracking, follow-up, and proof — the work, not the right.</p>
 </section>
+
+<section id="calls">
+<h2>No more phone calls</h2>
+<p><strong>Paid plans include do-not-call requests.</strong> When we contact a company for you, we also tell it: stop sales calls to your number and put you on its own do-not-call list. That matters because a company you have done business with can keep calling even if you are on the national registry — until you tell that company to stop. We make that request for you, track the reply, and keep the proof with the rest of your requests.</p>
+<div class="notice"><p><strong>Also do this free step yourself:</strong> register your number on the official <strong>National Do Not Call Registry</strong> at <a href="https://www.donotcall.gov/" target="_blank" rel="noopener">donotcall.gov</a>, or call <strong>1-888-382-1222</strong> from the phone you want to register. It is free, and never pay anyone just to register you. California uses the federal registry as its own list, so there is no separate California list to join — one registration covers both.</p></div>
+<p><strong>Honest limits:</strong> your number should appear on the registry the next day, but sales calls can take <strong>up to 31 days</strong> to stop. The registry stops unwanted <strong>sales calls from real companies that follow the law</strong> — it does not block calls, so scam calls ignore it. Political calls, charity calls, debt-collection calls, surveys, and purely informational calls can still come through, and companies you recently did business with may keep calling until told to stop. That last part is exactly what our paid do-not-call requests handle company by company.</p>
+<p class="small">Official source: <a href="https://consumer.ftc.gov/articles/national-do-not-call-registry-faqs" target="_blank" rel="noopener">FTC National Do Not Call Registry FAQs</a>. Still getting sales calls after 31 days? Report them at donotcall.gov.</p>
+
 
 <section id="send">
 <h2>Authorize us to send for you</h2>
@@ -122,6 +130,7 @@ h1{margin:14px 0 8px}
 <fieldset><legend>What should we ask for?</legend>
 <label class="check"><input type="checkbox" id="reqDelete" checked><span><strong>Delete</strong> my eligible personal information, including information bought or acquired from another source</span></label>
 <label class="check"><input type="checkbox" id="reqOptOut" checked><span><strong>Opt me out</strong> of sale or sharing of my personal information</span></label>
+<label class="check"><input type="checkbox" id="reqNoCall" checked><span><strong>No more phone calls</strong> — stop sales calls to my number and add me to your do-not-call list</span></label>
 <label class="check"><input type="checkbox" id="reqKnow"><span><strong>Tell me</strong> what personal information they hold about me</span></label>
 <label class="check"><input type="checkbox" id="reqCorrect"><span><strong>Correct</strong> inaccurate personal information about me</span></label>
 </fieldset>
@@ -260,6 +269,7 @@ $('signAuth').onclick=()=>{
  const asks=[];
  if($('reqDelete').checked)asks.push('delete all eligible personal information about me, including information purchased or acquired from a data broker or another source, confirm completion, explain anything retained under a legal exception, and direct service providers and contractors to delete it too');
  if($('reqOptOut').checked)asks.push('opt me out of sale or sharing of my personal information');
+ if($('reqNoCall').checked)asks.push('stop sales calls to my phone number and add my number to your internal do-not-call list');
  if($('reqKnow').checked)asks.push('disclose the personal information held about me');
  if($('reqCorrect').checked)asks.push('correct inaccurate personal information about me');
  if(!name)return authFail('Enter your full legal name.','authName');
