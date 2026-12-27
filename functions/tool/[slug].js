@@ -16,6 +16,7 @@ const TITLE_PROMISE = ": Features, Pricing &amp; Alternatives | AI Framework";
 let homeBody = null;
 let appBody = null;
 let indexCache = null;
+let goCache = null;
 
 // Canonical/title/meta fix (Dec 22, 2026): tools without a static shell were
 // served app.html verbatim, whose canonical/og:url point at the homepage and
@@ -80,6 +81,80 @@ async function lookupEntry(env, request, slug) {
   }
 }
 
+
+// Server-rendered tool body (SEO preview, Dec 27, 2026): function-served
+// tool pages previously shipped an empty #root plus a generic noscript
+// fallback, so crawlers that do not run JS saw no tool name, description,
+// category or pricing in the body. Inject the real directory record into
+// #root as static HTML; the React app replaces it on load, so signed-in
+// interactivity (claim box, favorites) is unchanged. Static-shell tools
+// already carry body content and pass through untouched above.
+async function lookupOfficial(env, request, slug) {
+  try {
+    if (!goCache) {
+      const res = await env.ASSETS.fetch(new URL("/data/go-map.json", request.url));
+      goCache = await res.json();
+    }
+    return goCache[slug] || null;
+  } catch (e) {
+    return null;
+  }
+}
+function catSlug(c) {
+  return String(c || "").toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function pricingLabel(pricing) {
+  const map = { free: "Free", freemium: "Freemium", paid: "Paid" };
+  return map[String(pricing || "").toLowerCase()] || "Pricing not listed";
+}
+function renderToolBody(slug, entry, official) {
+  const cats = (entry.categories && entry.categories.length ? entry.categories : [entry.category]).filter(Boolean);
+  const tags = (entry.tags || []).filter(Boolean);
+  const pricing = pricingLabel(entry.pricing);
+  let host = "";
+  try { host = official ? new URL(official).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: entry.name,
+    description: String(entry.description || "").slice(0, 300),
+    url: `https://ai-framework.io/tool/${slug}`,
+    applicationCategory: entry.category || undefined,
+  };
+  if (String(entry.pricing).toLowerCase() === "free") {
+    ld.offers = { "@type": "Offer", price: "0", priceCurrency: "USD" };
+  }
+  const catLinks = cats.map((c) =>
+    `<a href="/category/${catSlug(c)}">${esc(c)}</a>`).join(" · ");
+  const tagList = tags.length
+    ? `<p class="af-ssr-tags">${tags.map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : "";
+  return `<main class="af-ssr-tool">
+<style>
+.af-ssr-tool{max-width:860px;margin:0 auto;padding:40px 20px 56px;color:#F4F1EA;font-family:Satoshi,-apple-system,"Segoe UI",sans-serif}
+.af-ssr-tool .af-ssr-crumb{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#C9A25E;margin:0 0 14px}
+.af-ssr-tool .af-ssr-crumb a{color:#C9A25E}
+.af-ssr-tool h1{font-family:"Clash Display",Satoshi,sans-serif;font-size:clamp(34px,7vw,56px);line-height:1.05;margin:0 0 10px}
+.af-ssr-tool .af-ssr-meta{color:#A8A294;font-size:15px;margin:0 0 18px}
+.af-ssr-tool .af-ssr-desc{font-size:18px;line-height:1.6;margin:0 0 22px;max-width:42em}
+.af-ssr-tool .af-ssr-visit{display:inline-block;background:#8B5CF6;color:#fff;font-weight:700;padding:13px 22px;border-radius:8px;text-decoration:none;margin:0 12px 14px 0}
+.af-ssr-tool .af-ssr-official{color:#A8A294;font-size:14px}
+.af-ssr-tool .af-ssr-tags span{display:inline-block;border:1px solid rgba(201,162,94,.45);border-radius:999px;padding:4px 11px;margin:0 7px 8px 0;font-size:13px;color:#F4F1EA}
+.af-ssr-tool .af-ssr-claim{border:1px solid rgba(139,92,246,.55);border-radius:10px;padding:16px 18px;margin-top:26px;font-size:15px;line-height:1.55}
+.af-ssr-tool .af-ssr-claim a{color:#C9A25E;font-weight:700}
+.af-ssr-tool .af-ssr-more{margin-top:22px;font-size:15px}.af-ssr-tool .af-ssr-more a{color:#C9A25E}
+</style>
+<p class="af-ssr-crumb"><a href="/directory/">Directory</a> / ${catLinks}</p>
+<h1>${esc(entry.name)}</h1>
+<p class="af-ssr-meta">${esc(cats.join(" · "))} · ${esc(pricing)}</p>
+<p class="af-ssr-desc">${esc(entry.description || "")}</p>
+<p><a class="af-ssr-visit" href="/go/${esc(slug)}" rel="noopener">Visit ${esc(entry.name)}</a>${host ? `<span class="af-ssr-official">Official site: ${esc(host)}</span>` : ""}</p>
+${tagList}
+<div class="af-ssr-claim">Own ${esc(entry.name)}? <a href="/tool/${esc(slug)}#claim">Claim this page free</a> — kind of like Google Business, for AI tools. Verified is $99 for 90 days; paying never buys the badge, the checks must pass.</div>
+<p class="af-ssr-more">Browse more ${catLinks} tools, or <a href="/find/?q=${encodeURIComponent(entry.name)}">find alternatives in the finder</a>.</p>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+</main>`;
+}
+
 export async function onRequest({ request, env }) {
   const asset = await env.ASSETS.fetch(request);
   if (asset.status >= 300 && asset.status < 400) return asset;
@@ -109,6 +184,11 @@ export async function onRequest({ request, env }) {
   }
   const entry = slug ? await lookupEntry(env, request, slug) : undefined;
   let out = applyToolMeta(appBody, slug, entry || null);
+  if (entry) {
+    const official = await lookupOfficial(env, request, slug);
+    out = out.replace('<div id="root" tabindex="-1"></div>',
+      `<div id="root" tabindex="-1">${renderToolBody(slug, entry, official)}</div>`);
+  }
   let status = 200;
   if (entry === null) {
     status = 404;
