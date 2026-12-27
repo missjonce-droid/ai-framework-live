@@ -1,91 +1,199 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DataReclaim — Your data. Your rights. Your decision. | AI Framework</title>
-<meta name="description" content="Free California privacy check, deletion request builder and tracker. Delete your data, even data they bought.">
+<title>DataReclaim — California data deletion help | AI Framework</title>
+<meta name="description" content="Free California privacy check, deletion request builder, authorized-agent sending beta and tracker. Delete your data, even data they bought.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ai-framework.io/reclaim/">
-<meta property="og:title" content="DataReclaim — Your data. Your rights. Your decision.">
-<meta property="og:description" content="Free California privacy check, deletion request builder and tracker. Delete your data, even data they bought.">
+<meta property="og:title" content="DataReclaim — California data deletion help">
+<meta property="og:description" content="Free California privacy check, deletion request builder, authorized-agent sending beta and tracker. Delete your data, even data they bought.">
 <meta property="og:url" content="https://ai-framework.io/reclaim/">
 <meta property="og:type" content="website">
 <style>
-:root{--bg:#0A0A0A;--bone:#F4F1EA;--mut:#B8B2A6;--gold:#C9A25E;--purple:#8B5CF6;--card:#141414;--line:#2A2A2A}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--bone);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
-a{color:var(--gold)}header,main,footer{max-width:1080px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-weight:900;letter-spacing:.04em;font-size:22px}.logo span{color:var(--purple)}
-nav a{margin-left:16px;text-decoration:none;color:var(--bone);font-size:14px}
-.hero{padding:44px 20px 28px}.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:800}
-h1{font-size:clamp(38px,8vw,68px);line-height:1.02;margin:12px 0}h2{font-size:clamp(26px,5vw,38px);margin:0 0 10px}h3{margin:0 0 6px}
-.lede{font-size:19px;color:var(--mut);max-width:720px}
-.btn{display:inline-block;background:var(--purple);color:#fff;padding:14px 20px;border-radius:8px;text-decoration:none;font-weight:800;border:0;cursor:pointer;font-size:16px;margin:6px 8px 6px 0}
-.btn.gold{background:var(--gold);color:#111}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--bone)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card p,.mut{color:var(--mut)}section{padding:28px 20px;border-top:1px solid var(--line)}
-label{display:block;font-weight:700;margin:14px 0 6px}select,input,textarea{width:100%;padding:13px;border-radius:8px;border:1px solid var(--line);background:#0f0f0f;color:var(--bone);font-size:16px}
-textarea{min-height:220px}.score{font-size:52px;font-weight:900;color:var(--gold)}
-.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800}
-table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.price{font-size:34px;font-weight:900}.small{font-size:13px;color:var(--mut)}
-@media(max-width:560px){nav a{margin-left:10px}.hero{padding-top:24px}}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1a1a1a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:17px}
+a{color:#14532d}
+.topbar{background:#1a1a1a;color:#fff;padding:10px 20px;font-size:14px}
+.topbar strong{letter-spacing:.02em}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid #14532d;padding:18px 0 14px}
+.logo{font-size:26px;font-weight:800;letter-spacing:.01em}
+.logo span{color:#14532d}
+.tagline{color:#444;margin:2px 0 10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px}nav a{font-size:15px;white-space:nowrap}
+.notice{background:#f4f4f0;border:1px solid #c9c9c0;border-left:5px solid #14532d;padding:14px 16px;margin:20px 0}
+.notice p{margin:0}
+h1{font-size:34px;line-height:1.15;margin:18px 0 10px}
+h2{font-size:24px;margin:0 0 8px;padding-top:6px}
+h3{font-size:18px;margin:0 0 4px}
+section{border-top:1px solid #d8d8d0;padding:24px 0}
+.lede{font-size:19px;color:#333;max-width:680px}
+.btn{display:inline-block;background:#14532d;color:#fff;padding:13px 22px;border:1px solid #14532d;border-radius:3px;text-decoration:none;font-weight:700;font-size:16px;cursor:pointer;margin:6px 10px 6px 0}
+.btn.secondary{background:#fff;color:#14532d}
+.small{font-size:14px;color:#555}
+ol.steps{padding-left:22px}
+ol.steps li{margin:10px 0}
+label{display:block;font-weight:700;margin:16px 0 6px}
+select,input,textarea{width:100%;padding:12px;border:1px solid #888;border-radius:3px;background:#fff;color:#1a1a1a;font-size:16px;font-family:inherit}
+textarea{min-height:230px}
+.result{background:#f4f4f0;border:1px solid #c9c9c0;padding:16px;margin-top:18px}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border:1px solid #c9c9c0;padding:10px;text-align:left;vertical-align:top}
+th{background:#f4f4f0}
+.score{font-size:40px;font-weight:800}
+footer{border-top:3px solid #14532d;padding:18px 0 34px;color:#444;font-size:14px}
+@media(max-width:560px){h1{font-size:29px}.btn{display:block;text-align:center;margin-right:0}table{font-size:14px}th,td{padding:7px;overflow-wrap:anywhere}td select{padding:6px;font-size:14px}}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0}
+.check input{width:auto;margin-top:5px;flex:0 0 auto}
+fieldset{border:1px solid #c9c9c0;padding:6px 16px 12px;margin:18px 0}
+legend{font-weight:700;padding:0 6px}
+#authPacket{min-height:300px}
 </style></head><body>
-<header><div class="logo">Data<span>Reclaim</span></div><nav><a href="#check">Free check</a><a href="#builder">Request builder</a><a href="#tracker">Tracker</a><a href="#pricing">Pricing</a><a href="https://ai-framework.io/">AI Framework</a></nav></header>
-<main>
-<div class="hero">
-<div class="kicker">California · January 1, 2027 · Free privacy tools</div>
-<h1>Take back control of your personal data.</h1>
-<p class="lede">Your data. Your rights. Your decision. From January 1, 2027, covered California businesses must delete eligible personal information about you — even data they bought from someone else.</p>
-<a class="btn" href="#check">Start my free privacy check</a><a class="btn gold" href="https://privacy.ca.gov/drop/" target="_blank" rel="noopener">Free official DROP</a>
-<p class="small">DROP is California's free government platform for registered data brokers. Never pay anyone just to use DROP. DataReclaim is independent — not a government agency or law firm.</p>
-</div>
+<div class="topbar"><div class="wrap" style="padding:0"><strong>DataReclaim</strong> by AI Framework — an independent service. Not a government agency.</div></div>
+<div class="wrap">
+<header>
+<div class="logo">Data<span>Reclaim</span></div>
+<p class="tagline">Your data. Your rights. Your decision.</p>
+<nav><a href="#check">Free check</a><a href="#builder">Request builder</a><a href="#send">Send for me</a><a href="#tracker">Tracker</a><a href="#pricing">Pricing</a><a href="https://ai-framework.io/">AI Framework</a></nav>
+</header>
 
-<section id="check"><h2>Free privacy check</h2><p class="mut">Three taps. Instant plan. Nothing you type here is sent or stored by us.</p>
-<label>Where do you live?</label><select id="state"><option value="ca">California</option><option value="other">Another state</option><option value="unsure">Not sure</option></select>
-<label>What bothers you most?</label><select id="worry"><option value="brokers">Data brokers selling my info</option><option value="companies">Companies I bought from</option><option value="search">People-search sites showing me</option><option value="ai">AI companies deciding about me</option></select>
-<label>How much help do you want?</label><select id="help"><option value="diy">Just tell me the steps</option><option value="track">Track my requests and deadlines</option><option value="done">Help me manage it all</option></select>
-<div class="card" style="margin-top:18px"><h3>Your plan</h3><p id="plan"></p></div>
+<h1>Request deletion of your personal data in California</h1>
+<p class="lede">From January 1, 2027, covered California businesses must delete eligible personal information about you when you ask — even data they bought from someone else.</p>
+<a class="btn" href="#check">Start the free check</a>
+<a class="btn secondary" href="#send">We can send it for you — beta</a>
+<a class="btn secondary" href="https://privacy.ca.gov/drop/" target="_blank" rel="noopener">Use free official DROP</a>
+
+<div class="notice"><p><strong>Please note:</strong> DROP is California's free government platform for registered data brokers. Never pay anyone just to use DROP. DataReclaim is independent — not a government agency or law firm, and this is not legal advice.</p></div>
+
+<section id="check">
+<h2>Step 1 — Free privacy check</h2>
+<p>Answer three questions. You get a plain plan right away. Nothing you enter here is sent to us or stored by us.</p>
+<label for="state">Where do you live?</label>
+<select id="state"><option value="ca">California</option><option value="other">Another state</option><option value="unsure">Not sure</option></select>
+<label for="worry">What concerns you most?</label>
+<select id="worry"><option value="brokers">Data brokers selling my information</option><option value="companies">Companies I bought from</option><option value="search">People-search sites showing me</option><option value="ai">AI companies making decisions about me</option></select>
+<label for="help">How much help do you want?</label>
+<select id="help"><option value="diy">Just tell me the steps</option><option value="track">Track my requests and deadlines</option><option value="done">Help me manage it all</option></select>
+<div class="result"><h3>Your plan</h3><p id="plan" style="margin-bottom:0"></p></div>
 </section>
 
-<section><h2>How it works</h2><div class="grid">
-<div class="card"><h3>1. Check</h3><p>See which California rights fit: deletion, opt-out of sale/sharing, correction, and automated-decision notice.</p></div>
-<div class="card"><h3>2. Request</h3><p>Use free DROP for data brokers, then send direct requests to covered companies with the builder below.</p></div>
-<div class="card"><h3>3. Track</h3><p>Log each request, watch the 45-day response clock, save confirmations, follow up when overdue.</p></div>
-<div class="card"><h3>4. Verify</h3><p>Confirmed, denied, or partial — record what they said and what they kept under a legal exception.</p></div>
-</div></section>
+<section>
+<h2>How it works</h2>
+<ol class="steps">
+<li><strong>Check.</strong> See which California rights fit: deletion, opt-out of sale or sharing, correction, and notice about automated decisions.</li>
+<li><strong>Request.</strong> Use free DROP for data brokers. Send direct requests yourself with the builder below, or sign the beta authorization and DataReclaim will prepare to send them for you.</li>
+<li><strong>Track.</strong> Record each request and watch the 45-day response deadline.</li>
+<li><strong>Verify.</strong> Record whether deletion was confirmed, denied, or partial, and what was kept under a legal exception.</li>
+</ol>
+</section>
 
-<section id="builder"><h2>Deletion request builder</h2><p class="mut">Finished request, no blanks. Copy it, send it through the company's privacy portal or email, then log it in your tracker.</p>
-<label>How did they get your data?</label><select id="source"><option value="bought">They bought it / got it from another source</option><option value="direct">I gave it to them directly</option><option value="unsure">I'm not sure</option></select>
-<label>Company (optional)</label><input id="company" placeholder="Company name">
-<label>Your name (optional)</label><input id="name" placeholder="Your full name">
-<label>Reply email (optional)</label><input id="email" type="email" placeholder="you@example.com">
-<label>Your request</label><textarea id="letter" readonly></textarea>
-<button class="btn" id="copy">Copy request</button><button class="btn gold" id="addTrack">Add to my tracker</button>
+<section id="builder">
+<h2>Step 2 — Build your deletion request</h2>
+<p>The request below is complete — no blanks to fill in. Copy it, send it through the company's privacy portal or by email, then record it in your tracker.</p>
+<label for="source">How did the company get your data?</label>
+<select id="source"><option value="bought">They bought it, or got it from another source</option><option value="direct">I gave it to them directly</option><option value="unsure">I am not sure</option></select>
+<label for="company">Company name (optional)</label>
+<input id="company" placeholder="Company name">
+<label for="name">Your name (optional)</label>
+<input id="name" placeholder="Your full name">
+<label for="email">Reply email (optional)</label>
+<input id="email" type="email" placeholder="you@example.com">
+<label for="letter">Your request</label>
+<textarea id="letter" readonly></textarea>
+<button class="btn" id="copy">Copy request</button>
+<button class="btn secondary" id="addTrack">Add to my tracker</button>
 <p class="small" id="copyMsg"></p>
 </section>
 
-<section id="tracker"><h2>Your tracker <span class="badge">saved only on this device</span></h2>
-<div class="grid"><div class="card"><div class="score" id="score">0</div><p>Privacy progress score — based only on requests you log here. Not a guarantee of anonymity.</p></div>
-<div class="card"><h3>Demo view</h3><p>Retail company — deletion confirmed<br>Marketing company — awaiting response<br>Marketplace — verification required<br>Ad network — follow-up due</p><p class="small">Demonstration data, clearly labeled. Your real requests appear below.</p></div></div>
-<div id="rows"><p class="mut">No requests logged yet. Build one above and tap “Add to my tracker.”</p></div>
+
+<section id="send">
+<h2>Step 3 — We send it for you (beta)</h2>
+<p>You sign one authorization. DataReclaim, operated by AI Framework LLC, acts as your <strong>authorized agent</strong> and submits deletion requests to the companies you list, then tracks their replies and 45-day deadlines.</p>
+<div class="notice"><p><strong>Beta preview — please read:</strong> signing below creates your authorization copy and tracker entries on this device only. <strong>Nothing is sent to any company yet, nothing is charged, and we do not receive or store what you type.</strong> Actual sending starts only after legal and security review and a verified company-contact list. Join the beta list below and we will email you before anything is submitted in your name.</p></div>
+
+<label for="authName">Your full legal name</label>
+<input id="authName" autocomplete="name" placeholder="Full legal name">
+<label for="authEmail">Your email</label>
+<input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+<label for="authCompanies">Companies to contact (one per line)</label>
+<textarea id="authCompanies" style="min-height:110px" placeholder="Example Retail Co&#10;Example Marketing Co"></textarea>
+<p class="small">List companies that may hold your data, including data they bought. Do not list data brokers for DROP here — DROP stays free and you submit it yourself, or disclose DataReclaim as your agent inside your own DROP account after California verifies your residency.</p>
+
+<fieldset><legend>What should we ask for?</legend>
+<label class="check"><input type="checkbox" id="reqDelete" checked><span><strong>Delete</strong> my eligible personal information, including information bought or acquired from another source</span></label>
+<label class="check"><input type="checkbox" id="reqOptOut" checked><span><strong>Opt me out</strong> of sale or sharing of my personal information</span></label>
+<label class="check"><input type="checkbox" id="reqKnow"><span><strong>Tell me</strong> what personal information they hold about me</span></label>
+<label class="check"><input type="checkbox" id="reqCorrect"><span><strong>Correct</strong> inaccurate personal information about me</span></label>
+</fieldset>
+
+<fieldset><legend>Your authorization</legend>
+<label class="check"><input type="checkbox" id="authCA"><span>I am a California resident.</span></label>
+<label class="check"><input type="checkbox" id="authAgent"><span>I authorize AI Framework LLC, operating DataReclaim, as my authorized agent to submit the requests above to the companies I listed, and to follow up on replies and deadlines for me.</span></label>
+<label class="check"><input type="checkbox" id="authUse"><span>DataReclaim may use my information only to fulfill these requests, verify my identity or permission, and prevent fraud — never to sell it or use it for marketing.</span></label>
+<label class="check"><input type="checkbox" id="authVerify"><span>I understand a company may ask me to verify my identity or confirm this permission directly. DataReclaim will not impersonate me or bypass security checks or CAPTCHAs.</span></label>
+<label class="check"><input type="checkbox" id="authRevoke"><span>I can revoke this authorization any time by emailing <a href="mailto:hello@ai-framework.io?subject=Revoke%20DataReclaim%20authorization">hello@ai-framework.io</a>. Revoking stops future submissions; it cannot undo requests already sent.</span></label>
+<label class="check"><input type="checkbox" id="authLimits"><span>I understand deletion is not guaranteed: legal exceptions may let a company keep some records, and smaller companies may not be covered. DataReclaim is not a government agency or law firm.</span></label>
+</fieldset>
+
+<label for="authSig">Type your full name as your signature</label>
+<input id="authSig" placeholder="Type full name to sign">
+<p class="small">Date: <span id="authDate"></span></p>
+<button class="btn" id="signAuth">Sign authorization (beta preview)</button>
+<p class="small" id="authMsg" role="status"></p>
+
+<div class="result" id="authResult" hidden>
+<h3>Your signed authorization copy</h3>
+<p class="small">Keep this copy. In the beta preview it is stored only in this browser. Nothing has been sent to the companies yet.</p>
+<label for="authPacket">Authorization and request packet</label>
+<textarea id="authPacket" readonly></textarea>
+<button class="btn" id="copyAuth">Copy packet</button>
+<button class="btn secondary" id="downloadAuth">Download copy</button>
+<button class="btn secondary" id="trackAuth">Add companies to tracker</button>
+<p class="small" id="authCopyMsg"></p>
+</div>
+
+<h3>Join the sending beta</h3>
+<p>When sending opens, beta members go first. Joining only sends us your email from your own mail app — do not email us identity documents.</p>
+<a class="btn secondary" href="mailto:hello@ai-framework.io?subject=DataReclaim%20sending%20beta&amp;body=Please%20add%20me%20to%20the%20DataReclaim%20sending%20beta.%20I%20understand%20no%20request%20will%20be%20sent%20in%20my%20name%20until%20I%20sign%20the%20final%20authorization.">Join the sending beta</a>
 </section>
 
-<section><h2>Know the limits</h2><div class="grid">
-<div class="card"><h3>Not the whole internet</h3><p>DROP covers registered data brokers. Direct-company requests are separate. Exceptions exist for legal, security, and transaction records.</p></div>
-<div class="card"><h3>Not every business</h3><p>California law covers businesses that meet size or data thresholds. Small companies may still honor requests voluntarily.</p></div>
-<div class="card"><h3>45-day clock</h3><p>Covered businesses generally respond within 45 days, with one possible 45-day extension. Brokers process DROP at least every 30 days from January 1, 2027.</p></div>
-</div><p class="small">Sources: <a href="https://privacy.ca.gov/2026/12/new-year-new-protections-blog/" target="_blank" rel="noopener">CalPrivacy, Dec 22, 2026</a> · <a href="https://privacy.ca.gov/drop/about-drop-and-the-delete-act" target="_blank" rel="noopener">About DROP</a>. Not legal advice.</p></section>
+<section id="tracker">
+<h2>Step 4 — Your tracker</h2>
+<p>Saved only in this browser, on this device.</p>
+<p><span class="score" id="score">0</span><br><span class="small">Privacy progress score, based only on requests you record here. It is not a guarantee of anonymity.</span></p>
+<div id="rows"><p>No requests recorded yet. Build one above and select “Add to my tracker.”</p></div>
+<p class="small">Example only: retail company — deletion confirmed; marketing company — awaiting response; marketplace — verification required.</p>
+</section>
 
-<section id="pricing"><h2>Pricing</h2><p class="mut">Deletion itself is your right and DROP is free. Paid plans would pay for tracking, reminders, and management — never for access to the government service.</p>
-<div class="grid">
-<div class="card"><h3>Free</h3><div class="price">$0</div><p>Privacy check, request builder, DROP guidance, basic tracker.</p><a class="btn ghost" href="#check">Start free</a></div>
-<div class="card"><h3>Personal</h3><div class="price">$9.99<span class="small">/mo</span></div><p>Deadline reminders, follow-up drafts, reports, recurring rechecks.</p><a class="btn" href="mailto:hello@ai-framework.io?subject=DataReclaim%20Personal%20waitlist">Join waitlist</a></div>
-<div class="card"><h3>Premium</h3><div class="price">$19.99<span class="small">/mo</span></div><p>Assisted management, complaint packets, priority support.</p><a class="btn" href="mailto:hello@ai-framework.io?subject=DataReclaim%20Premium%20waitlist">Join waitlist</a></div>
-<div class="card"><h3>For AI companies</h3><div class="price">$29<span class="small">/mo</span></div><p>California Privacy Ready: request form, inbox, 45-day tracker, templates.</p><a class="btn gold" href="mailto:hello@ai-framework.io?subject=California%20Privacy%20Ready%20waitlist">Join waitlist</a></div>
-</div><p class="small">Planned pricing — waitlist only, no checkout yet, nothing charged.</p></section>
-</main>
-<footer><p class="small">DataReclaim by AI Framework · Your entries stay in your browser on this device · <a href="https://ai-framework.io/delete/">California deletion on AI Framework</a></p></footer>
+<section>
+<h2>Know the limits</h2>
+<table>
+<tr><th>Topic</th><th>What to know</th></tr>
+<tr><td>Coverage</td><td>DROP covers registered data brokers, not the whole internet. Direct requests to companies are separate.</td></tr>
+<tr><td>Which businesses</td><td>California law covers businesses that meet size or data thresholds. Smaller companies may still honor requests voluntarily.</td></tr>
+<tr><td>Exceptions</td><td>Businesses may keep some records for legal, security, or transaction reasons.</td></tr>
+<tr><td>Deadlines</td><td>Covered businesses generally respond within 45 days, with one possible 45-day extension. Data brokers process DROP requests at least every 30 days from January 1, 2027.</td></tr>
+</table>
+<p class="small">Official sources: <a href="https://privacy.ca.gov/2026/12/new-year-new-protections-blog/" target="_blank" rel="noopener">CalPrivacy, December 22, 2026</a> · <a href="https://privacy.ca.gov/drop/about-drop-and-the-delete-act" target="_blank" rel="noopener">About DROP</a></p>
+</section>
+
+<section id="pricing">
+<h2>Pricing</h2>
+<p>Deletion is your right, and DROP is free. Paid plans would pay for tracking, reminders, and management — never for access to the government service.</p>
+<table>
+<tr><th>Plan</th><th>Price</th><th>Includes</th><th></th></tr>
+<tr><td><strong>Free</strong></td><td>$0</td><td>Privacy check, request builder, DROP guidance, basic tracker</td><td><a href="#check">Start free</a></td></tr>
+<tr><td><strong>Personal</strong></td><td>$9.99/month</td><td>Deadline reminders, follow-up drafts, reports, recurring rechecks</td><td><a href="mailto:hello@ai-framework.io?subject=DataReclaim%20Personal%20waitlist">Join waitlist</a></td></tr>
+<tr><td><strong>Premium</strong></td><td>$19.99/month</td><td>Assisted sending as your authorized agent when the beta opens, complaint packets, priority support</td><td><a href="mailto:hello@ai-framework.io?subject=DataReclaim%20Premium%20waitlist">Join waitlist</a></td></tr>
+<tr><td><strong>For AI companies</strong></td><td>$29/month</td><td>California Privacy Ready: request form, inbox, 45-day tracker, templates</td><td><a href="mailto:hello@ai-framework.io?subject=California%20Privacy%20Ready%20waitlist">Join waitlist</a></td></tr>
+</table>
+<p class="small">Planned pricing — waitlist only. No checkout yet, and nothing is charged.</p>
+</section>
+
+<footer>
+<p>DataReclaim by AI Framework · Independent service, not a government agency or law firm · Your entries stay in your browser on this device · <a href="https://ai-framework.io/delete/">California deletion on AI Framework</a></p>
+</footer>
+</div>
 <script>
 const $=id=>document.getElementById(id);
 function plan(){const s=$('state').value,w=$('worry').value,h=$('help').value;let p='';
@@ -94,9 +202,9 @@ function plan(){const s=$('state').value,w=$('worry').value,h=$('help').value;le
  if(w==='brokers')p+='First: submit free DROP for registered data brokers. ';
  if(w==='companies')p+='First: send direct deletion requests to companies you bought from — use the builder below. ';
  if(w==='search')p+='First: DROP, then direct requests to people-search sites showing you. ';
- if(w==='ai')p+='From Jan 1, 2027, significant automated decisions generally require notice and an opt-out or appeal route. ';
- if(h==='track')p+='Log every request in the tracker so the 45-day clock is watched.';
- if(h==='done')p+='Join the waitlist below for managed help.';
+ if(w==='ai')p+='From January 1, 2027, significant automated decisions generally require notice and an opt-out or appeal route. ';
+ if(h==='track')p+='Record every request in the tracker so the 45-day deadline is watched.';
+ if(h==='done')p+='Use the sending beta below: sign one authorization and DataReclaim prepares your requests.';
  if(h==='diy')p+='Copy your request below and send it yourself — free.';
  $('plan').textContent=p;}
 ['state','worry','help'].forEach(id=>$(id).addEventListener('change',plan));plan();
@@ -107,12 +215,61 @@ function letter(){const c=$('company').value.trim()||'your company',n=$('name').
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('letter').value);$('copyMsg').textContent='Copied. Paste it into the company privacy portal or email.';}catch(e){$('letter').select();$('copyMsg').textContent='Select all and copy.';}};
 let rows=[];try{rows=JSON.parse(localStorage.getItem('datareclaim')||'[]')}catch(e){}
 function render(){const box=$('rows');$('score').textContent=Math.min(100,rows.length*15+rows.filter(r=>r.status==='Confirmed').length*20);
- if(!rows.length){box.innerHTML='<p class="mut">No requests logged yet. Build one above and tap “Add to my tracker.”</p>';return;}
- box.innerHTML='<table><tr><th>Company</th><th>Sent</th><th>45-day date</th><th>Status</th></tr>'+rows.map((r,i)=>`<tr><td>${r.company}</td><td>${r.sent}</td><td>${r.due}</td><td><select data-i="${i}">${['Awaiting','Confirmed','Denied','Partial','Overdue'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')+'</table>';
+ if(!rows.length){box.innerHTML='<p>No requests recorded yet. Build one above and select “Add to my tracker.”</p>';return;}
+ box.innerHTML='<table><tr><th>Company</th><th>Sent</th><th>45-day date</th><th>Status</th></tr>'+rows.map((r,i)=>`<tr><td>${r.company}</td><td>${r.sent}</td><td>${r.due}</td><td><select data-i="${i}">${['Authorized — not sent','Awaiting','Verification needed','Confirmed','Denied','Partial','Overdue'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')+'</table>';
  box.querySelectorAll('select').forEach(sel=>sel.onchange=()=>{rows[sel.dataset.i].status=sel.value;save();render();});}
 function save(){try{localStorage.setItem('datareclaim',JSON.stringify(rows))}catch(e){}}
 $('addTrack').onclick=()=>{const now=new Date(),due=new Date(now.getTime()+45*864e5);
  rows.push({company:($('company').value.trim()||'Company').replace(/[<>&]/g,''),sent:now.toLocaleDateString(),due:due.toLocaleDateString(),status:'Awaiting'});save();render();
  document.getElementById('tracker').scrollIntoView({behavior:'smooth'});};
 render();
+
+$('authDate').textContent=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+let authCompanies=[];
+function authFail(msg,id){$('authMsg').textContent=msg;if(id)$(id).focus();}
+$('signAuth').onclick=()=>{
+ const name=$('authName').value.trim(),email=$('authEmail').value.trim(),sig=$('authSig').value.trim();
+ authCompanies=$('authCompanies').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ const asks=[];
+ if($('reqDelete').checked)asks.push('delete all eligible personal information about me, including information purchased or acquired from a data broker or another source, confirm completion, explain anything retained under a legal exception, and direct service providers and contractors to delete it too');
+ if($('reqOptOut').checked)asks.push('opt me out of sale or sharing of my personal information');
+ if($('reqKnow').checked)asks.push('disclose the personal information held about me');
+ if($('reqCorrect').checked)asks.push('correct inaccurate personal information about me');
+ if(!name)return authFail('Enter your full legal name.','authName');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return authFail('Enter a valid email.','authEmail');
+ if(!authCompanies.length)return authFail('List at least one company, one per line.','authCompanies');
+ if(!asks.length)return authFail('Choose at least one request above.','reqDelete');
+ for(const id of ['authCA','authAgent','authUse','authVerify','authRevoke','authLimits']){
+  if(!$(id).checked)return authFail('Please read and check every authorization box. Nothing is signed until all are checked.',id);}
+ if(sig.toLowerCase()!==name.toLowerCase())return authFail('Type your full name exactly as your signature.','authSig');
+ const date=$('authDate').textContent;
+ $('authPacket').value=
+`AUTHORIZED AGENT AUTHORIZATION — BETA PREVIEW COPY
+Nothing in this preview has been sent to any company yet.
+
+I, ${name}, a California resident, authorize AI Framework LLC, operating DataReclaim, as my authorized agent under California privacy law to submit the following requests on my behalf and follow up on replies and deadlines:
+
+${asks.map(a=>'- '+a[0].toUpperCase()+a.slice(1)).join('\n')}
+
+Companies I listed:
+${authCompanies.map(c=>'- '+c).join('\n')}
+
+DataReclaim may use my information only to fulfill these requests, verify my identity or permission, and prevent fraud. It may not sell my information or use it for marketing. A company may ask me to verify my identity or confirm this permission directly.
+
+I may revoke this authorization by emailing hello@ai-framework.io. Revoking stops future submissions and cannot undo requests already sent. Deletion is not guaranteed; legal exceptions may apply.
+
+California DROP for registered data brokers is a free government service and is separate from this authorization.
+
+Signed: ${sig}
+Email: ${email}
+Date: ${date}`;
+ $('authResult').hidden=false;
+ $('authMsg').textContent='Signed in this beta preview. Your copy is below — nothing has been sent yet.';
+ $('authResult').scrollIntoView({behavior:'smooth'});
+};
+$('copyAuth').onclick=async()=>{try{await navigator.clipboard.writeText($('authPacket').value);$('authCopyMsg').textContent='Copied.';}catch(e){$('authPacket').select();$('authCopyMsg').textContent='Select all and copy.';}};
+$('downloadAuth').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('authPacket').value],{type:'text/plain'}));a.download='datareclaim-authorization.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+$('trackAuth').onclick=()=>{if(!authCompanies.length)return;
+ authCompanies.forEach(c=>rows.push({company:c.replace(/[<>&]/g,''),sent:'Not sent yet',due:'Starts when sent',status:'Authorized — not sent'}));
+ save();render();document.getElementById('tracker').scrollIntoView({behavior:'smooth'});};
 </script></body></html>
