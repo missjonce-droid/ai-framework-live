@@ -232,65 +232,46 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Clash Display","Satoshi",sans-serif;fo
 }
 </style>
 
-<style id="af-awkward">
-/* Awkward / anti-design publication variant (Dec 27, 2026 preview).
-   Intentional: oversized type, asymmetry, rotated stickers, hard offset
-   shadows, thick borders, exposed grid, mono micro-labels, misaligned
-   numbers, hand-marked notes. Black/bone/purple/gold. Flat color only. */
+<style id="af-awwwards">
+/* Awwwards publication variant Dec27: oversized asymmetric type, marquee,
+   grain, mixed grid, floating nav. No tilts/stickers/hand notes. */
 html,body{overflow-x:hidden}
-.pub{position:relative}
-.pub::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M72 0H0v72' fill='none' stroke='%23F4F1EA' stroke-opacity='.5'/%3E%3C/svg%3E")}
-.pub-masthead{text-align:left;padding-top:34px;position:relative}
-.pub-mast-top{border-top:6px solid #F4F1EA;transform:rotate(-.4deg)}
-.pub-name{justify-content:flex-start;gap:10px;margin-left:-6px}
-.pub-name img{transform:rotate(-9deg);width:clamp(52px,9vw,88px)}
-.pub-name span{font-size:clamp(54px,13.5vw,158px);line-height:.82;letter-spacing:-.04em}
-.pub-name span::after{content:"!";color:#8B5CF6}
-.pub-tag{display:inline-block;background:#C9A25E;color:#0A0A0A;padding:5px 12px;transform:rotate(1.2deg);box-shadow:6px 6px 0 #8B5CF6;margin-left:8px}
-.pub-dateline{border-bottom:6px solid #F4F1EA;font-size:10.5px}
-.pub-sections{border-bottom:3px solid #8B5CF6}
-.pub-sections a{border-right:2px solid rgba(244,241,234,.4);font-family:"Spline Sans Mono",monospace}
-.pub-sections a:nth-child(odd){transform:translateY(2px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.05;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.pub-masthead{text-align:left;padding-top:38px}
+.pub-name{justify-content:flex-start}
+.pub-name span{font-size:clamp(56px,12.5vw,168px);line-height:.82;letter-spacing:-.045em;text-transform:uppercase}
+.pub-tag{margin-left:6px;letter-spacing:.28em}
+.pub-dateline{text-align:left}
+.pub-sections{position:sticky;top:12px;z-index:60;background:#0A0A0A;border:1px solid rgba(244,241,234,.35);border-radius:999px;padding:4px 8px;margin:14px 0 6px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.pub-sections a{border-right:0;border-radius:999px;padding:9px 14px}
+.pub-sections a:hover{background:#8B5CF6;color:#0A0A0A}
+.aw-marquee{overflow:hidden;border-top:1px solid rgba(244,241,234,.4);border-bottom:1px solid rgba(244,241,234,.4);margin:18px 0 4px;padding:10px 0;white-space:nowrap}
+.aw-marquee-track{display:inline-block;animation:aw-scroll 28s linear infinite;font-family:"Clash Display",sans-serif;font-weight:700;font-size:clamp(20px,3.4vw,38px);letter-spacing:-.01em;text-transform:uppercase}
+.aw-marquee-track b{color:#8B5CF6;font-weight:700}.aw-marquee-track i{color:#C9A25E;font-style:normal}
+@keyframes aw-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.aw-marquee-track{animation:none}}
 .pub-front{align-items:start}
-.pub-lead{position:relative;padding-top:44px}
-.pub-lead h1,.pub-lead h2{font-size:clamp(44px,9vw,104px)!important;line-height:.88!important;letter-spacing:-.035em!important;text-transform:uppercase}
-.pub-kicker{display:inline-block;background:#8B5CF6;color:#0A0A0A!important;padding:4px 10px;transform:rotate(-1.6deg);box-shadow:5px 5px 0 #C9A25E}
-.pub-deck{font-size:19px;max-width:34ch;margin-left:6%}
-.pub-btn{border:3px solid #0A0A0A;box-shadow:8px 8px 0 #8B5CF6;transform:rotate(-.8deg);border-radius:0}
-.pub-btn.purple{box-shadow:8px 8px 0 #C9A25E;transform:rotate(1deg)}
-.pub-btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #8B5CF6}
-.pub-rail{border-left:4px solid #C9A25E;transform:translateY(26px) rotate(.5deg);background:rgba(139,92,246,.12);padding-right:18px}
-.pub-rail-title{font-family:"Spline Sans Mono",monospace}
-.pub-index li:nth-child(even){margin-left:18px}
-.pub-index li:nth-child(3){margin-left:-8px}
-.pub-steps{gap:0}
-.pub-step{border:3px solid #F4F1EA;padding:14px;background:#0A0A0A}
-.pub-step:nth-child(1){transform:rotate(-1deg);box-shadow:7px 7px 0 #C9A25E}
-.pub-step:nth-child(2){transform:translateY(12px) rotate(.8deg);box-shadow:7px 7px 0 #8B5CF6}
-.pub-step:nth-child(3){transform:rotate(-.5deg);box-shadow:7px 7px 0 #F4F1EA}
-.pub-dept{position:relative}
-.pub-dept-head{border-top:6px solid #F4F1EA}
-.pub-dept-head h2{font-size:clamp(34px,6vw,64px)!important;text-transform:uppercase;line-height:.9}
-.pub-dept:nth-of-type(even) .pub-dept-head h2{margin-left:12%}
+.pub-lead h1{font-size:clamp(52px,9.5vw,128px);line-height:.86;letter-spacing:-.04em;text-transform:uppercase}
+.pub-deck{font-size:19px;max-width:36ch;margin-left:8%}
+.pub-ctas{margin-left:8%}
+.pub-rail{margin-top:64px;background:rgba(139,92,246,.10);padding:26px 22px;border-left:0}
+.aw-big-num{font-family:"Clash Display",sans-serif;font-weight:700;font-size:clamp(58px,10vw,120px);line-height:.85;color:transparent;-webkit-text-stroke:2px #8B5CF6;display:block;margin:8px 0}
+.pub-btn{border-radius:999px;padding:14px 26px}
+.pub-steps{gap:14px}
+.pub-step{border:1px solid rgba(244,241,234,.35);padding:18px}
+.pub-step:nth-child(2){margin-top:26px}
+.pub-dept-head h2{font-size:clamp(38px,6.5vw,78px);text-transform:uppercase;line-height:.9;letter-spacing:-.03em}
+.pub-dept:nth-of-type(even) .pub-dept-head h2{margin-left:10%}
 .pub-cols{align-items:start}
-.pub-col:nth-child(2){transform:translateY(18px)}
-.pub-col:nth-child(3){transform:translateY(-6px)}
-.pub-supplement{border:5px solid #0A0A0A;box-shadow:14px 14px 0 #8B5CF6;transform:rotate(-.6deg);position:relative;margin-left:-10px;margin-right:14px}
-.pub-supplement h2{font-size:clamp(36px,7vw,72px)!important;line-height:.9;text-transform:uppercase}
-.awk-sticker{position:absolute;z-index:5;font-family:"Spline Sans Mono",monospace;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:#C9A25E;color:#0A0A0A;border:3px solid #0A0A0A;padding:6px 10px;box-shadow:5px 5px 0 #0A0A0A;pointer-events:none}
-.awk-sticker.purple{background:#8B5CF6}
-.awk-sticker.bone{background:#F4F1EA}
-.awk-note{font-family:"Spline Sans Mono",monospace;font-size:12px;color:#C9A25E;transform:rotate(-2deg);display:inline-block;margin:10px 0 0 12%}
-.awk-note::before{content:"↳ "}
-.awk-big-num{font-family:"Clash Display","Satoshi",sans-serif;font-weight:700;font-size:clamp(64px,14vw,150px);line-height:.8;color:transparent;-webkit-text-stroke:2px #8B5CF6;display:block;transform:rotate(-3deg);margin:6px 0}
+.pub-col:nth-child(2){margin-top:34px}
+.pub-supplement{border:0;box-shadow:none;padding:38px 34px}
+.pub-supplement h2{font-size:clamp(40px,7vw,84px);line-height:.9;text-transform:uppercase;letter-spacing:-.03em}
 @media(max-width:640px){
- .pub{padding:0 14px}
- .pub-name{flex-wrap:wrap}.pub-name span{font-size:12.2vw;max-width:100%}
- .pub-rail{transform:rotate(.5deg);margin-top:22px}
- .pub-supplement{margin-left:0;margin-right:10px;box-shadow:9px 9px 0 #8B5CF6}
- .pub-deck{margin-left:0}
- .pub-col:nth-child(2),.pub-col:nth-child(3){transform:none}
+ .pub{padding:0 14px}.pub-name{flex-wrap:wrap}.pub-name span{font-size:12vw}
+ .pub-deck,.pub-ctas{margin-left:0}.pub-rail{margin-top:10px}
+ .pub-col:nth-child(2),.pub-step:nth-child(2){margin-top:0}
+ .pub-supplement{padding:28px 20px}
 }
 </style>
 </head>
@@ -307,7 +288,7 @@ html,body{overflow-x:hidden}
       <a href="/build-my-framework/">Builder</a>
       <span data-af-auth></span>
       <button class="af-toggle" id="afNavToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="afMenu">&#9776;</button>
-    </nav>
+    </nav><div class="aw-marquee" aria-hidden="true"><span class="aw-marquee-track">11,871 AI tools <b>·</b> Every tool has a page <i>·</i> Find it <b>·</b> Check it <i>·</i> Claim it free <b>·</b> 11,871 AI tools <b>·</b> Every tool has a page <i>·</i> Find it <b>·</b> Check it <i>·</i> Claim it free <b>·</b> </span></div>
   </div>
   <div class="af-menu" id="afMenu" hidden>
     <div><span class="af-cat-title">Delete your data</span><a href="/delete/">California deletion — free</a><a href="/reclaim/">Privacy Tools — DataReclaim</a></div>
@@ -322,7 +303,7 @@ html,body{overflow-x:hidden}
 
   <!-- ================= PUBLICATION FRONT PAGE (preview Dec 27, 2026) ================= -->
   <div class="pub">
-    <div class="pub-masthead"><span class="awk-sticker purple" style="top:6px;right:2%;transform:rotate(6deg)">Est. California</span>
+    <div class="pub-masthead">
       <div class="pub-mast-top"><span>California</span><span class="mid">Tools &middot; Money &middot; Play</span><span class="gold">Free to read</span></div>
       <div class="pub-name"><img src="/static/images/logo-disc.svg" alt=""><span>AI Framework</span></div>
       <p class="pub-tag">A field guide to the new world</p>
@@ -337,7 +318,8 @@ html,body{overflow-x:hidden}
         <p class="pub-kicker">The Lead &middot; The Directory</p>
         <h1><span class="af-tool-count">11,871</span> AI tools.<br><span class="gold">Every tool has a page.</span></h1>
         <p class="pub-deck">Tell us what you want to accomplish. We&rsquo;ll help you choose the right AI tools and build a practical system to get it done.</p>
-        <p class="pub-byline">Free to browse &middot; No signup &middot; Claim your page free</p><span class="awk-note">yes, every tool really has a page</span><div class="pub-ctas">
+        <p class="pub-byline">Free to browse &middot; No signup &middot; Claim your page free</p>
+        <div class="pub-ctas">
           <a class="pub-btn" href="/find/">Find a tool by task &#8594;</a>
           <a class="pub-link" href="/directory/">Browse the directory &#8594;</a>
         </div>
@@ -348,8 +330,8 @@ html,body{overflow-x:hidden}
         </div>
       </article>
 
-      <aside class="pub-rail" aria-label="In today's edition<span class="awk-big-num">11,871</span>">
-        <h2 class="pub-rail-title">In today&rsquo;s edition</h2>
+      <aside class="pub-rail" aria-label="In today's edition">
+        <h2 class="pub-rail-title">In today&rsquo;s edition<span class="aw-big-num">11,871</span></h2>
         <ul class="pub-index">
           <li><a href="/directory/"><span class="n">01</span><span><b>The Directory</b><small><span class="af-tool-count">11,871</span> AI tools, every tool has a page.</small></span></a></li>
           <li><a href="/money/"><span class="n">02</span><span><b>Make Money picker</b><small>Four taps. A path, no promises.</small></span></a></li>
