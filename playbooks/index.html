@@ -365,13 +365,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* ---------- Responsive ---------- */
   @media (max-width:960px){
     .hero-grid{grid-template-columns:1fr;gap:44px}
-    .index-block{justify-self:start;max-width:400px}
+    .hero-grid>*{min-width:0}
+    .index-block{justify-self:start;max-width:min(400px,100%)}
     .pb-grid,.vault-grid{grid-template-columns:repeat(2,1fr)}
     .cta-block{grid-template-columns:1fr;padding:40px 32px}
   }
   @media (max-width:600px){
     .pb-grid,.vault-grid{grid-template-columns:1fr}
     .hero{padding:52px 0 48px}
+    h1{font-size:12.5vw}
     .result-count{margin-left:0;width:100%}
     .nav-links{gap:16px}
     .nav-links a[href="/tutorials/"],.nav-links a[href="#free"]{display:none}
@@ -720,9 +722,9 @@ const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;
 
 function renderFree(){
   const grids = {
-    content: document.querySelector('[data-grid="content-2"]'),
-    products: document.querySelector('[data-grid="products-2"]'),
-    local: document.querySelector('[data-grid="local-2"]')
+    content: document.querySelector('[data-grid="content"]'),
+    products: document.querySelector('[data-grid="products"]'),
+    local: document.querySelector('[data-grid="local"]')
   };
   FREE.forEach(p => {
     const el = document.createElement("article");
