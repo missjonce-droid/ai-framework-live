@@ -720,9 +720,9 @@ const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;
 
 function renderFree(){
   const grids = {
-    content: document.querySelector('[data-grid="content-2"]'),
-    products: document.querySelector('[data-grid="products-2"]'),
-    local: document.querySelector('[data-grid="local-2"]')
+    content: document.querySelector('[data-grid="content"]'),
+    products: document.querySelector('[data-grid="products"]'),
+    local: document.querySelector('[data-grid="local"]')
   };
   FREE.forEach(p => {
     const el = document.createElement("article");
