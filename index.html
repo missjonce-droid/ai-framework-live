@@ -524,8 +524,6 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
 .fg-video h2{font-family:"Chakra Petch",sans-serif;font-size:clamp(30px,6vw,54px);line-height:1.02;margin:0 0 14px;color:#fff}
 .fg-video h2 em{color:#FFD766;font-style:normal}
 .fg-video p{color:#F7F3E8;font-size:17px;line-height:1.55;margin:0 0 18px;max-width:34em}
-.fg-sound{appearance:none;border:2px solid #FFD766;background:#FFD766;color:#000;font:700 15px "Chakra Petch",sans-serif;padding:12px 18px;cursor:pointer}
-.fg-sound[aria-pressed="true"]{background:#8B5CF6;border-color:#8B5CF6;color:#fff}
 .fg-video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#111;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 64px rgba(139,92,246,.45)}
 @media(max-width:640px){.fg-video{padding:24px 20px 28px}.fg-video-in{grid-template-columns:1fr;gap:20px}.fg-video video{max-width:340px;margin:0 auto}}
 </style></head>
@@ -571,11 +569,10 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
 <div class="fg-video-in">
 <div><h2>Watch the<br><em>field guide.</em></h2>
 <p>11,789 AI tools. Every tool has a page. Find it, check it before you pay, claim it free.</p>
-<button class="fg-sound" id="fgSound" type="button" aria-pressed="false">Tap for 808 sound</button></div>
+</div>
 <video id="fgVideo" src="/static/video/field-guide-808.mp4" poster="/static/video/field-guide-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AI Framework — A field guide to the new world"></video>
 </div>
 </section>
-<script>(function(){var v=document.getElementById("fgVideo"),b=document.getElementById("fgSound");if(!v||!b)return;b.addEventListener("click",function(){v.muted=!v.muted;b.setAttribute("aria-pressed",v.muted?"false":"true");b.textContent=v.muted?"Tap for 808 sound":"Sound on — tap to mute";if(!v.muted){var p=v.play();if(p&&p.catch)p.catch(function(){})}});})();</script>
 <div class="pub-front"><aside class="pub-rail" aria-label="In today's edition">
         <h2 class="pub-rail-title">In today&rsquo;s edition<span class="aw-big-num">11,789</span></h2>
         <ul class="pub-index">
