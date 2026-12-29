@@ -484,8 +484,16 @@ a.h-cta{color:#000!important;display:inline-block;margin-top:18px;background:#FF
 a.i-cta{display:inline-block;margin-top:18px;background:#FFD766;color:#000!important;font:700 16px "Chakra Petch",sans-serif;padding:14px 22px;text-decoration:none}
 .i-links{margin-top:14px;font:700 12px "Chakra Petch",sans-serif;letter-spacing:.12em;white-space:nowrap;text-transform:uppercase}
 .i-links a{color:#fff;text-decoration:none;border-bottom:2px solid #8B5CF6;padding-bottom:2px;margin:0 8px}
+</style><style>
+.i-hero::before{content:"";position:absolute;left:50%;top:8%;width:130vw;max-width:900px;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(139,92,246,.62) 0%,rgba(139,92,246,.34) 34%,rgba(139,92,246,.12) 55%,rgba(139,92,246,0) 72%);pointer-events:none;z-index:0}
+.i-ai,.i-guide,.i-sub{position:relative;z-index:2}
+.i-disc{filter:drop-shadow(0 0 34px rgba(139,92,246,.85)) drop-shadow(0 0 90px rgba(139,92,246,.45))}
+.i-sub p{max-width:360px}
+.i-claim{white-space:nowrap;color:#FFD766;font-weight:700}
+.i-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;padding:0 10px;box-sizing:border-box;white-space:normal;letter-spacing:.08em;font-size:clamp(11px,3.2vw,12px)}
+.i-links a{margin:0}
 </style></head>
-<body><div style="background:#8B5CF6;color:#0A0A0A;font:700 13px Satoshi,sans-serif;text-align:center;padding:8px">I — Poster · real Disc · Chakra Petch</div>
+<body><div style="background:#8B5CF6;color:#0A0A0A;font:700 13px Satoshi,sans-serif;text-align:center;padding:8px">I — Poster · purple glow · Claim it free one line</div>
 
   <!-- ================= NAV ================= -->
   <header class="af-header">
@@ -520,7 +528,7 @@ a.i-cta{display:inline-block;margin-top:18px;background:#FFD766;color:#000!impor
 <img class="i-disc" src="/static/images/logo-disc.svg" alt="AI Framework Disc logo">
 <div class="i-word out">WORK</div>
 <h1 class="i-guide">A field guide<br>to the <em>new world.</em></h1>
-<div class="i-sub"><p>Every tool has a page. Find it. Check it before you pay. Claim it free.</p>
+<div class="i-sub"><p>Every tool has a page. Find it.<br>Check it before you pay.<br><span class="i-claim">Claim it free.</span></p>
 <div class="i-count">11,876<small>tools indexed</small></div>
 <a class="i-cta" href="/find/">Find a tool by task →</a>
 <div class="i-links"><a href="/#directory">Directory</a><a href="/money/">Money</a><a href="/reclaim/">DataReclaim</a></div></div>
