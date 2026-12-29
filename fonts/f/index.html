@@ -396,8 +396,47 @@ h1,h2,h3,h4,.brand,.wordmark,.af-brand,.af-footer-brand,.pub-name span,.pub-lead
 .pub-dept-head h2{letter-spacing:-.01em}
 .pub-supplement h2{font-size:clamp(30px,4.5vw,54px)!important;line-height:1.02!important}
 @media(max-width:700px){.pub-rail{margin-top:0}.pub-lead h1 .gold{margin-left:6%}#af-home-featured-list>a:first-child div:first-of-type{font-size:27px!important}}
+</style><style id="cutoff-fix">
+/* Round 6: no cutoff on phones. Masthead Disc no longer bleeds off-screen or
+   covers the A; type scales with viewport; indents shrink; nothing wider than screen. */
+html,body{overflow-x:clip}
+.pub,.pub *{box-sizing:border-box}
+.pub img{max-width:100%}
+@media(max-width:700px){
+ .pub{padding:0 16px}
+ .pub-mast-top{font-size:10px;letter-spacing:.08em;flex-wrap:wrap}
+ .pub-name{align-items:center;gap:10px;margin:14px 0 4px;max-width:100%}
+ .pub-name img{width:48px;height:48px;margin:0;flex:none}
+ .pub-name span{font-size:clamp(29px,9vw,38px)!important;line-height:.95!important;white-space:nowrap;min-width:0}
+ .pub-tag{margin:2px 0 0 58px!important;font-size:12px!important;letter-spacing:.08em;line-height:1.45}
+ .pub-dateline{font-size:11px;letter-spacing:.04em}
+ .pub-sections a{font-size:11px!important;padding:8px 9px 8px 0!important;margin-right:9px}
+ .aw-marquee{max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+ .aw-marquee-track{font-size:13px;letter-spacing:.1em;animation-duration:20s;will-change:transform}
+ .pub-lead h1{font-size:clamp(32px,10vw,40px)!important}
+ .pub-lead h1 .gold{margin-left:4%}
+ .pub-deck{font-size:17px!important}
+ .pub-deck::first-letter{font-size:44px}
+ .ed-pull{font-size:20px;padding-left:14px}
+ .pub-btn{max-width:100%;white-space:normal;text-align:center}
+ .pub-index li:nth-child(2){margin-left:10px}.pub-index li:nth-child(4){margin-left:6px}
+ #af-home-featured-list>a:nth-child(2){margin-left:4%}#af-home-featured-list>a:nth-child(4){margin-left:2%}
+ #af-home-featured-list>a:first-child div:first-of-type{font-size:25px!important}
+ .pub-dept-head{flex-wrap:wrap;gap:8px 12px}
+ .pub-dept-head h2{font-size:clamp(26px,8vw,34px)!important;min-width:0}
+ .pub-dept-head .more,.pub .more{white-space:normal}
+ .pub-supplement{margin:26px 0 0!important}
+ .pub-supplement h2{font-size:clamp(26px,8vw,34px)!important}
+ .pub-rail-title{letter-spacing:.1em}
+}
+@media(max-width:360px){
+ .pub{padding:0 14px}
+ .pub-name img{width:42px;height:42px}
+ .pub-tag{margin-left:52px!important}
+ .pub-sections a{margin-right:7px;padding-right:7px!important}
+}
 </style></head>
-<body><div style="background:#8B5CF6;color:#0A0A0A;font:700 13px Satoshi,sans-serif;text-align:center;padding:8px">Font F — Chakra Petch · editorial redesign · marquee kept</div>
+<body><div style="background:#8B5CF6;color:#0A0A0A;font:700 13px Satoshi,sans-serif;text-align:center;padding:8px">Font F — Chakra Petch · cutoff fixed · fits your phone</div>
 
   <!-- ================= NAV ================= -->
   <header class="af-header">
