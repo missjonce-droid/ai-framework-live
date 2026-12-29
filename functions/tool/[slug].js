@@ -138,6 +138,7 @@ function renderToolBody(slug, entry, official) {
 .af-ssr-tool .af-ssr-desc{font-size:18px;line-height:1.6;margin:0 0 22px;max-width:42em}
 .af-ssr-tool .af-ssr-visit{display:inline-block;background:#8B5CF6;color:#fff;font-weight:700;padding:13px 22px;border-radius:8px;text-decoration:none;margin:0 12px 14px 0}
 .af-ssr-tool .af-ssr-official{color:#A8A294;font-size:14px}
+.af-ssr-tool .af-ssr-affiliate{color:#C9A25E;font-size:14px;margin:-6px 0 18px}
 .af-ssr-tool .af-ssr-tags span{display:inline-block;border:1px solid rgba(201,162,94,.45);border-radius:999px;padding:4px 11px;margin:0 7px 8px 0;font-size:13px;color:#F4F1EA}
 .af-ssr-tool .af-ssr-claim{border:1px solid rgba(139,92,246,.55);border-radius:10px;padding:16px 18px;margin-top:26px;font-size:15px;line-height:1.55}
 .af-ssr-tool .af-ssr-claim a{color:#C9A25E;font-weight:700}
@@ -147,7 +148,8 @@ function renderToolBody(slug, entry, official) {
 <h1>${esc(entry.name)}</h1>
 <p class="af-ssr-meta">${esc(cats.join(" · "))} · ${esc(pricing)}</p>
 <p class="af-ssr-desc">${esc(entry.description || "")}</p>
-<p><a class="af-ssr-visit" href="/go/${esc(slug)}" rel="noopener">Visit ${esc(entry.name)}</a>${host ? `<span class="af-ssr-official">Official site: ${esc(host)}</span>` : ""}</p>
+<p><a class="af-ssr-visit" href="/go/${esc(slug)}" rel="noopener${entry.affiliate ? " sponsored" : ""}">Visit ${esc(entry.name)}</a>${host ? `<span class="af-ssr-official">Official site: ${esc(host)}</span>` : ""}</p>
+${entry.affiliate ? `<p class="af-ssr-affiliate">Affiliate link: AI Framework may earn a commission if you buy through the Visit link, at no extra cost to you.</p>` : ""}
 ${tagList}
 <div class="af-ssr-claim">Own ${esc(entry.name)}? <a href="/tool/${esc(slug)}#claim">Claim this page free</a> — kind of like Google Business, for AI tools. Verified is $99 for 90 days; paying never buys the badge, the checks must pass.</div>
 <p class="af-ssr-more">Browse more ${catLinks} tools, or <a href="/find/?q=${encodeURIComponent(entry.name)}">find alternatives in the finder</a>.</p>
