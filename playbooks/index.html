@@ -365,7 +365,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* ---------- Responsive ---------- */
   @media (max-width:960px){
     .hero-grid{grid-template-columns:1fr;gap:44px}
-    .index-block{justify-self:start;max-width:400px}
+    .hero-grid>*{min-width:0}
+    .index-block{justify-self:start;max-width:min(400px,100%)}
     .pb-grid,.vault-grid{grid-template-columns:repeat(2,1fr)}
     .cta-block{grid-template-columns:1fr;padding:40px 32px}
   }
