@@ -1,0 +1,2039 @@
+{
+ "schemaVersion": 1,
+ "source": "Stepthrough by Ynteractive",
+ "license": "CC BY 4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution_url": "https://ynteractive.com/",
+ "source_api": "https://ynteractive.com/api/v1/tools.json",
+ "imported": "2026-12-30",
+ "note": "Descriptions are original to AI Framework. Stepthrough data used for discovery, category and pricing leads; pricing and links checked against vendor sites where feasible. Attribution link required under CC BY 4.0.",
+ "count": 70,
+ "entries": [
+  {
+   "slug": "agorapulse",
+   "name": "Agorapulse",
+   "description": "Social media platform for scheduling posts, managing inboxes, listening to mentions, and reporting performance across multiple brand accounts and teams.",
+   "category": "Marketing",
+   "categories": [
+    "Marketing",
+    "Social Media",
+    "Business"
+   ],
+   "tags": [
+    "social-media",
+    "scheduling",
+    "inbox",
+    "listening",
+    "analytics"
+   ],
+   "kind": "tool",
+   "path": "/tool/agorapulse",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://www.agorapulse.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/marketing-social#tool-agorapulse",
+   "stepthrough_category": "Marketing & social",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/agorapulse-ai-writing-assistant-schedule-linkedin-post"
+   ]
+  },
+  {
+   "slug": "airia",
+   "name": "Airia",
+   "description": "Enterprise platform for building AI agents while applying security guardrails, model routing, governance controls, auditing, and compliance oversight centrally.",
+   "category": "Automation & Agents",
+   "categories": [
+    "Automation & Agents",
+    "Business"
+   ],
+   "tags": [
+    "ai-agents",
+    "governance",
+    "security",
+    "model-routing",
+    "enterprise"
+   ],
+   "kind": "tool",
+   "path": "/tool/airia",
+   "pricing": "unknown",
+   "affiliate": false,
+   "website_url": "https://airia.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/airia",
+   "stepthrough_category": "AI agents & agent builders",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/airia-first-no-code-ai-agent-client-onboarding"
+   ]
+  },
+  {
+   "slug": "atoms",
+   "name": "Atoms",
+   "description": "Multi-agent builder that turns plain-language ideas into hosted web applications with authentication, databases, payments, research, SEO, and launch support.",
+   "category": "Website Builders",
+   "categories": [
+    "Website Builders",
+    "App Builders"
+   ],
+   "tags": [
+    "website-builder",
+    "app-builder",
+    "multi-agent",
+    "no-code",
+    "hosting"
+   ],
+   "kind": "tool",
+   "path": "/tool/atoms",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://atoms.dev",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/atoms",
+   "stepthrough_category": "Website & no-code builders",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/atoms-insurance-request-app-staff-access"
+   ]
+  },
+  {
+   "slug": "buffer",
+   "name": "Buffer",
+   "description": "Scheduling tool for planning social posts, managing comments, creating content with AI assistance, and reviewing basic channel performance analytics.",
+   "category": "Marketing",
+   "categories": [
+    "Marketing",
+    "Social Media",
+    "Business"
+   ],
+   "tags": [
+    "social-media",
+    "scheduling",
+    "content",
+    "analytics",
+    "marketing"
+   ],
+   "kind": "tool",
+   "path": "/tool/buffer",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://buffer.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/buffer",
+   "stepthrough_category": "Marketing & social",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/buffer-schedule-one-post-to-every-channel"
+   ]
+  },
+  {
+   "slug": "bulkpublish",
+   "name": "BulkPublish",
+   "description": "Cross-network publisher for composing, adapting, scheduling, and analysing social posts, with API and MCP access for AI assistants.",
+   "category": "Marketing",
+   "categories": [
+    "Marketing",
+    "Social Media",
+    "Business"
+   ],
+   "tags": [
+    "social-media",
+    "scheduling",
+    "publishing",
+    "api",
+    "mcp"
+   ],
+   "kind": "tool",
+   "path": "/tool/bulkpublish",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.bulkpublish.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/bulkpublish",
+   "stepthrough_category": "Marketing & social",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/bulkpublish-month-of-posts-linkedin-google-business"
+   ]
+  },
+  {
+   "slug": "capsule-crm",
+   "name": "Capsule CRM",
+   "description": "Simple CRM for small businesses to manage contacts, sales pipelines, tasks, projects, and customer communications in one workspace.",
+   "category": "Sales",
+   "categories": [
+    "Sales",
+    "Business"
+   ],
+   "tags": [
+    "crm",
+    "sales-pipeline",
+    "contacts",
+    "small-business",
+    "projects"
+   ],
+   "kind": "tool",
+   "path": "/tool/capsule-crm",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://capsulecrm.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/capsule-crm",
+   "stepthrough_category": "Sales & CRM",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/capsule-crm-sales-pipeline-small-firm",
+    "https://ynteractive.com/content/capsule-crm-contract-renewal-reminders"
+   ]
+  },
+  {
+   "slug": "chatdatasync",
+   "name": "ChatData Sync",
+   "description": "Private tracker system that lets AI assistants create, update, search, and export structured records for business or personal workflows.",
+   "category": "Data & Analytics",
+   "categories": [
+    "Data & Analytics",
+    "Productivity"
+   ],
+   "tags": [
+    "data",
+    "trackers",
+    "ai-assistant",
+    "mcp",
+    "records"
+   ],
+   "kind": "tool",
+   "path": "/tool/chatdatasync",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://chatdatasync.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/chatdatasync",
+   "stepthrough_category": "Data & spreadsheets",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/chatdatasync-dental-referral-outreach"
+   ]
+  },
+  {
+   "slug": "coefficient",
+   "name": "Coefficient",
+   "description": "Spreadsheet add-on connecting business systems to Google Sheets and Excel for live imports, scheduled refreshes, alerts, and reporting.",
+   "category": "Data & Analytics",
+   "categories": [
+    "Data & Analytics",
+    "Productivity"
+   ],
+   "tags": [
+    "spreadsheets",
+    "data-sync",
+    "reporting",
+    "google-sheets",
+    "excel"
+   ],
+   "kind": "tool",
+   "path": "/tool/coefficient",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://coefficient.io",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/coefficient",
+   "stepthrough_category": "Data & spreadsheets",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/coefficient-pull-live-pipeline-data-into-google-sheets"
+   ]
+  },
+  {
+   "slug": "cohear",
+   "name": "CoHear",
+   "description": "Mobile AI recorder that transcribes in-person conversations, identifies speakers, and produces summaries, decisions, action items, and shareable notes.",
+   "category": "Productivity",
+   "categories": [
+    "Productivity",
+    "Business"
+   ],
+   "tags": [
+    "meetings",
+    "transcription",
+    "ai-notes",
+    "recording",
+    "mobile"
+   ],
+   "kind": "tool",
+   "path": "/tool/cohear",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.cohear.work",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/cohear",
+   "stepthrough_category": "Meetings & notes",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/cohear-ai-meeting-notes-training-session"
+   ]
+  },
+  {
+   "slug": "crawlcheck",
+   "name": "CrawlCheck",
+   "description": "Website audit service checking technical SEO and what search and AI crawlers receive, grading issues and prioritising practical fixes.",
+   "category": "Marketing",
+   "categories": [
+    "Marketing",
+    "Social Media",
+    "Business"
+   ],
+   "tags": [
+    "seo-audit",
+    "ai-crawlers",
+    "technical-seo",
+    "website-audit",
+    "marketing"
+   ],
+   "kind": "tool",
+   "path": "/tool/crawlcheck",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://crawlcheck.io",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/crawlcheck",
+   "stepthrough_category": "Marketing & social",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/crawlcheck-online-course-site-fix-list-and-competitor",
+    "https://ynteractive.com/content/crawlcheck-online-course-site-fix-list-and-competitor"
+   ]
+  },
+  {
+   "slug": "design-com",
+   "name": "Design.com",
+   "description": "Branding platform offering logo creation, design templates, websites, link-in-bio pages, business cards, and matching marketing assets for businesses.",
+   "category": "Design",
+   "categories": [
+    "Design",
+    "Image & Design"
+   ],
+   "tags": [
+    "logo-maker",
+    "branding",
+    "design",
+    "website-builder",
+    "templates"
+   ],
+   "kind": "tool",
+   "path": "/tool/design-com",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.design.com/",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/design-com",
+   "stepthrough_category": "Design & UI",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/designcom-new-brokerage-logo-business-cards"
+   ]
+  },
+  {
+   "slug": "digiparser",
+   "name": "DigiParser",
+   "description": "Document extraction service converting invoices, purchase orders, statements, and receipts into structured fields and tables for downstream systems.",
+   "category": "Data & Analytics",
+   "categories": [
+    "Data & Analytics",
+    "Productivity"
+   ],
+   "tags": [
+    "document-ai",
+    "data-extraction",
+    "invoices",
+    "ocr",
+    "automation"
+   ],
+   "kind": "tool",
+   "path": "/tool/digiparser",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://www.digiparser.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/digiparser",
+   "stepthrough_category": "Data & spreadsheets",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/digiparser-customer-po-sales-order"
+   ]
+  },
+  {
+   "slug": "domoai",
+   "name": "DomoAI",
+   "description": "Generative media platform for creating and restyling videos, animating characters, producing talking avatars, editing images, and upscaling outputs.",
+   "category": "Video Generation",
+   "categories": [
+    "Video Generation",
+    "Video & Animation"
+   ],
+   "tags": [
+    "ai-video",
+    "animation",
+    "avatars",
+    "image-editing",
+    "upscaling"
+   ],
+   "kind": "tool",
+   "path": "/tool/domoai",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://domoai.app",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/domoai",
+   "stepthrough_category": "Video & avatars",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/domoai-image-to-video-product-photo-social-video"
+   ]
+  },
+  {
+   "slug": "elyx",
+   "name": "Elyx",
+   "description": "Excel add-in agent that writes formulas, cleans data, builds pivot tables and charts, and formats workbooks from plain-language requests.",
+   "category": "Data & Analytics",
+   "categories": [
+    "Data & Analytics",
+    "Productivity"
+   ],
+   "tags": [
+    "excel",
+    "spreadsheet-agent",
+    "data-cleaning",
+    "formulas",
+    "charts"
+   ],
+   "kind": "tool",
+   "path": "/tool/elyx",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://getelyxai.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/elyx",
+   "stepthrough_category": "Data & spreadsheets",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/elyx-warehouse-plan-vs-shipped"
+   ]
+  },
+  {
+   "slug": "fellow",
+   "name": "Fellow",
+   "description": "Meeting workspace that records and transcribes calls, summarises discussions, captures action items, and keeps searchable organisational meeting knowledge.",
+   "category": "Productivity",
+   "categories": [
+    "Productivity",
+    "Business"
+   ],
+   "tags": [
+    "meetings",
+    "ai-notes",
+    "transcription",
+    "action-items",
+    "collaboration"
+   ],
+   "kind": "tool",
+   "path": "/tool/fellow",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://fellow.ai",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/fellow",
+   "stepthrough_category": "Meetings & notes",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/fellow-client-meeting-follow-up-email"
+   ]
+  },
+  {
+   "slug": "figma",
+   "name": "Figma",
+   "description": "Collaborative design platform for interfaces, prototypes, whiteboards, slides, and developer handoff, with shared libraries and real-time multiplayer editing.",
+   "category": "Design",
+   "categories": [
+    "Design",
+    "Image & Design"
+   ],
+   "tags": [
+    "ui-design",
+    "prototyping",
+    "collaboration",
+    "whiteboard",
+    "handoff"
+   ],
+   "kind": "tool",
+   "path": "/tool/figma",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.figma.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/figma",
+   "stepthrough_category": "Design & UI",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/figjam-team-brainstorm-one-board"
+   ]
+  },
+  {
+   "slug": "fillout",
+   "name": "Fillout",
+   "description": "Form builder for surveys, quizzes, scheduling, payments, conditional logic, PDF generation, workflows, and integrations without per-seat pricing.",
+   "category": "Website Builders",
+   "categories": [
+    "Website Builders",
+    "App Builders"
+   ],
+   "tags": [
+    "forms",
+    "surveys",
+    "scheduling",
+    "payments",
+    "workflows"
+   ],
+   "kind": "tool",
+   "path": "/tool/fillout",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.fillout.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/fillout",
+   "stepthrough_category": "Website & no-code builders",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/fillout-tenant-maintenance-request-form"
+   ]
+  },
+  {
+   "slug": "flova",
+   "name": "Flova",
+   "description": "Agent-led creative studio planning and generating video, images, music, and narration using multiple third-party models within one canvas.",
+   "category": "Video Generation",
+   "categories": [
+    "Video Generation",
+    "Video & Animation"
+   ],
+   "tags": [
+    "ai-video",
+    "creative-agent",
+    "images",
+    "music",
+    "narration"
+   ],
+   "kind": "tool",
+   "path": "/tool/flova",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.flova.ai",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/flova",
+   "stepthrough_category": "Video & avatars",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/flova-promo-video-from-a-script"
+   ]
+  },
+  {
+   "slug": "flow-xo",
+   "name": "Flow XO",
+   "description": "No-code chatbot and workflow builder for websites and messaging channels, supporting lead capture, support automation, scheduling, and integrations.",
+   "category": "Automation & Agents",
+   "categories": [
+    "Automation & Agents"
+   ],
+   "tags": [
+    "chatbots",
+    "automation",
+    "no-code",
+    "messaging",
+    "workflows"
+   ],
+   "kind": "tool",
+   "path": "/tool/flow-xo",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://flowxo.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/automation-workflows#tool-flow-xo",
+   "stepthrough_category": "Automation & workflows",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/flow-xo-website-chatbot-lead-capture-tutorial"
+   ]
+  },
+  {
+   "slug": "foxit-pdf-editor",
+   "name": "Foxit PDF Editor",
+   "description": "Desktop and web PDF suite for editing, converting, OCR, forms, signing, redaction, comparison, and AI-assisted document work.",
+   "category": "Document Processing",
+   "categories": [
+    "Document Processing",
+    "Productivity"
+   ],
+   "tags": [
+    "pdf-editor",
+    "ocr",
+    "esign",
+    "documents",
+    "redaction"
+   ],
+   "kind": "tool",
+   "path": "/tool/foxit-pdf-editor",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://www.foxit.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/foxit-pdf-editor",
+   "stepthrough_category": "Presentations & docs",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/review-a-client-contract-in-10-minutes-with-foxit-ai"
+   ]
+  },
+  {
+   "slug": "anwaar-digital-free-tools",
+   "name": "Free Privacy Tools by Anwaar Digital",
+   "description": "Browser-based utility collection for PDFs, images, passwords, QR codes, and security checks, designed to process files locally privately.",
+   "category": "Productivity",
+   "categories": [
+    "Productivity"
+   ],
+   "tags": [
+    "privacy",
+    "utilities",
+    "pdf-tools",
+    "passwords",
+    "browser-tools"
+   ],
+   "kind": "tool",
+   "path": "/tool/anwaar-digital-free-tools",
+   "pricing": "free",
+   "affiliate": false,
+   "website_url": "https://freetools.anwaardigital.com/",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/productivity-tasks#tool-anwaar-digital-free-tools",
+   "stepthrough_category": "Productivity & tasks",
+   "stepthrough_pricing": "Free",
+   "lesson_urls": [
+    "https://ynteractive.com/content/anwaar-lease-signature-pages",
+    "https://ynteractive.com/content/anwaar-listing-photos-website-ready",
+    "https://ynteractive.com/content/anwaar-volunteer-email-list-cleanup",
+    "https://ynteractive.com/content/anwaar-suspicious-link-new-password",
+    "https://ynteractive.com/content/anwaar-signed-client-packet",
+    "https://ynteractive.com/content/anwaar-new-hire-onboarding-packet",
+    "https://ynteractive.com/content/make-event-flyer-qr-code-resize-compress-pdf-free-tools"
+   ]
+  },
+  {
+   "slug": "gimmy",
+   "name": "Gimmy",
+   "description": "Personal AI assistant for chat and voice questions, web search, reminders, memory, media generation, websites, and connected-app briefings.",
+   "category": "AI Chatbots / LLMs",
+   "categories": [
+    "AI Chatbots / LLMs",
+    "Productivity"
+   ],
+   "tags": [
+    "ai-assistant",
+    "chatbot",
+    "voice",
+    "reminders",
+    "memory"
+   ],
+   "kind": "tool",
+   "path": "/tool/gimmy",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://askgimmy.com/",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/gimmy",
+   "stepthrough_category": "LLMs & chat assistants",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/gimmy-vendor-contract-checker"
+   ]
+  },
+  {
+   "slug": "gmail-with-gemini",
+   "name": "Gmail with Gemini",
+   "description": "Gmail enhanced by Gemini for drafting replies, summarising threads, searching inbox context, and prioritising messages within Google Workspace.",
+   "category": "Productivity",
+   "categories": [
+    "Productivity",
+    "Business"
+   ],
+   "tags": [
+    "email",
+    "gmail",
+    "gemini",
+    "inbox",
+    "google-workspace"
+   ],
+   "kind": "tool",
+   "path": "/tool/gmail-with-gemini",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://workspace.google.com/products/gmail/",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/gmail-with-gemini",
+   "stepthrough_category": "Email & inbox",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/gemini-in-gmail-summarize-and-reply"
+   ]
+  },
+  {
+   "slug": "goodday",
+   "name": "GoodDay",
+   "description": "Work management platform for projects, tasks, goals, dashboards, workflows, time tracking, resource planning, and team collaboration across views.",
+   "category": "Productivity",
+   "categories": [
+    "Productivity"
+   ],
+   "tags": [
+    "project-management",
+    "tasks",
+    "productivity",
+    "dashboards",
+    "collaboration"
+   ],
+   "kind": "tool",
+   "path": "/tool/goodday",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.goodday.work",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/goodday",
+   "stepthrough_category": "Productivity & tasks",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/goodday-agency-client-project-board",
+    "https://ynteractive.com/content/goodday-new-hire-onboarding-template-tutorial"
+   ]
+  },
+  {
+   "slug": "goswift",
+   "name": "GoSwift",
+   "description": "Visual no-code builder for creating business apps, AI agents and automated workflows from plain-English descriptions, with integrations to existing tools and hosted deployment.",
+   "category": "Automation & Agents",
+   "categories": [
+    "Automation & Agents",
+    "Business"
+   ],
+   "tags": [
+    "ai-agents",
+    "no-code",
+    "app-builder",
+    "workflow-automation"
+   ],
+   "kind": "tool",
+   "path": "/tool/goswift",
+   "pricing": "unknown",
+   "affiliate": false,
+   "website_url": "https://goswift.ephlux.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/ai-agents#tool-goswift",
+   "stepthrough_category": "AI agents & agent builders",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/goswift-client-onboarding-tracker"
+   ]
+  },
+  {
+   "slug": "guardian",
+   "name": "Guardian",
+   "description": "Approval and audit layer for n8n workflows and AI agents, checking risky actions against policies before allowing, denying or requesting human approval.",
+   "category": "Automation & Agents",
+   "categories": [
+    "Automation & Agents"
+   ],
+   "tags": [
+    "automation",
+    "n8n",
+    "approvals",
+    "audit-log",
+    "ai-safety"
+   ],
+   "kind": "tool",
+   "path": "/tool/guardian",
+   "pricing": "free",
+   "affiliate": false,
+   "website_url": "https://guardian-safety-gate.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/guardian",
+   "stepthrough_category": "Automation & workflows",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/guardian-n8n-ai-agent-approval-before-sending-email"
+   ]
+  },
+  {
+   "slug": "happyscribe",
+   "name": "HappyScribe",
+   "description": "AI meeting recorder and transcription platform that captures calls, summarizes conversations, and converts uploaded audio or video into transcripts, subtitles and translations.",
+   "category": "Productivity",
+   "categories": [
+    "Productivity",
+    "Business"
+   ],
+   "tags": [
+    "meetings",
+    "transcription",
+    "subtitles",
+    "translation",
+    "ai-notetaker"
+   ],
+   "kind": "tool",
+   "path": "/tool/happyscribe",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.happyscribe.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/happyscribe",
+   "stepthrough_category": "Meetings & notes",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/happyscribe-spanish-support-call-english-summary"
+   ]
+  },
+  {
+   "slug": "hardline",
+   "name": "Hardline",
+   "description": "Construction documentation app turning calls, site walks and virtual meetings into summaries, tasks, daily logs, punch lists and synced project records.",
+   "category": "Productivity",
+   "categories": [
+    "Productivity",
+    "Business"
+   ],
+   "tags": [
+    "meetings",
+    "construction",
+    "documentation",
+    "tasks",
+    "daily-logs"
+   ],
+   "kind": "tool",
+   "path": "/tool/hardline",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://hardlineapp.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/hardline",
+   "stepthrough_category": "Meetings & notes",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/hardline-site-walk-daily-log",
+    "https://ynteractive.com/content/hardline-site-photos-punch-list",
+    "https://ynteractive.com/content/hardline-phone-call-rfi-draft"
+   ]
+  },
+  {
+   "slug": "hol-guard",
+   "name": "HOL Guard",
+   "description": "Open-source local security layer reviewing AI coding agents' commands, file access, installs and MCP calls against policy before execution, with decision receipts.",
+   "category": "Coding",
+   "categories": [
+    "Coding",
+    "Development"
+   ],
+   "tags": [
+    "coding",
+    "ai-agents",
+    "security",
+    "open-source",
+    "mcp"
+   ],
+   "kind": "tool",
+   "path": "/tool/hol-guard",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://hol.org/guard",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/hol-guard",
+   "stepthrough_category": "Coding & developer",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/hol-guard-claude-code-ask-before-install-or-secret-read"
+   ]
+  },
+  {
+   "slug": "home-assistant",
+   "name": "Home Assistant",
+   "description": "Free open-source home automation platform running locally to connect smart devices, build dashboards and automations, and control them without mandatory cloud services.",
+   "category": "Automation & Agents",
+   "categories": [
+    "Automation & Agents"
+   ],
+   "tags": [
+    "automation",
+    "smart-home",
+    "open-source",
+    "local-control",
+    "iot"
+   ],
+   "kind": "tool",
+   "path": "/tool/home-assistant",
+   "pricing": "free",
+   "affiliate": false,
+   "website_url": "https://www.home-assistant.io",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/home-assistant",
+   "stepthrough_category": "Automation & workflows",
+   "stepthrough_pricing": "Free",
+   "lesson_urls": [
+    "https://ynteractive.com/content/home-assistant-office-closing-automation-tutorial"
+   ]
+  },
+  {
+   "slug": "imini-ai-agent",
+   "name": "iMini AI Agent",
+   "description": "Multi-model AI creative workspace for generating images, videos, slides and brand assets, with agent tasks that break larger creative requests into steps.",
+   "category": "Automation & Agents",
+   "categories": [
+    "Automation & Agents",
+    "Business"
+   ],
+   "tags": [
+    "ai-agents",
+    "image-generation",
+    "video-generation",
+    "creative-tools"
+   ],
+   "kind": "tool",
+   "path": "/tool/imini-ai-agent",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://imini.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/imini-ai-agent",
+   "stepthrough_category": "AI agents & agent builders",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/imini-ai-agent-marketing-launch-kit"
+   ]
+  },
+  {
+   "slug": "jinxo",
+   "name": "Jinxo",
+   "description": "Group chat workspace where people bring AI agents from different apps into shared rooms to discuss, divide tasks and work with shared context.",
+   "category": "AI Chatbots / LLMs",
+   "categories": [
+    "AI Chatbots / LLMs",
+    "Productivity"
+   ],
+   "tags": [
+    "ai-agents",
+    "group-chat",
+    "collaboration",
+    "llms",
+    "mcp"
+   ],
+   "kind": "tool",
+   "path": "/tool/jinxo",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://getjinxo.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/jinxo",
+   "stepthrough_category": "LLMs & chat assistants",
+   "stepthrough_pricing": "Free",
+   "lesson_urls": [
+    "https://ynteractive.com/content/jinxo-claude-client-kickoff-agenda-group-chat"
+   ]
+  },
+  {
+   "slug": "jotform",
+   "name": "Jotform",
+   "description": "No-code online form builder for collecting submissions, payments and signatures, with conditional logic, templates, integrations and workflow automation for businesses and organizations.",
+   "category": "Website Builders",
+   "categories": [
+    "Website Builders",
+    "App Builders"
+   ],
+   "tags": [
+    "forms",
+    "no-code",
+    "payments",
+    "automation"
+   ],
+   "kind": "tool",
+   "path": "/tool/jotform",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.jotform.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/jotform",
+   "stepthrough_category": "Website & no-code builders",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/jotform-ai-client-intake-form"
+   ]
+  },
+  {
+   "slug": "jotform-ai-agents",
+   "name": "Jotform AI Agents",
+   "description": "No-code AI agents for customer support and intake across chat, voice, SMS and messaging, answering questions and collecting structured information from conversations.",
+   "category": "Customer Service",
+   "categories": [
+    "Customer Service",
+    "Automation & Agents"
+   ],
+   "tags": [
+    "customer-support",
+    "ai-agents",
+    "chatbot",
+    "voice",
+    "sms"
+   ],
+   "kind": "tool",
+   "path": "/tool/jotform-ai-agents",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.jotform.com/ai/agents/",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/jotform-ai-agents",
+   "stepthrough_category": "Customer support & chatbots",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/jotform-ai-agent-client-questions"
+   ]
+  },
+  {
+   "slug": "jupyterlab",
+   "name": "JupyterLab",
+   "description": "Free open-source browser workspace for notebooks, code, terminals and data exploration, supporting many programming languages through kernels and extensible interactive computing tools.",
+   "category": "Data & Analytics",
+   "categories": [
+    "Data & Analytics",
+    "Productivity"
+   ],
+   "tags": [
+    "data",
+    "notebooks",
+    "open-source",
+    "python",
+    "data-science"
+   ],
+   "kind": "tool",
+   "path": "/tool/jupyterlab",
+   "pricing": "free",
+   "affiliate": false,
+   "website_url": "https://jupyter.org",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/jupyterlab",
+   "stepthrough_category": "Data & spreadsheets",
+   "stepthrough_pricing": "Free",
+   "lesson_urls": [
+    "https://ynteractive.com/content/jupyterlab-clean-sales-export-monthly-revenue-chart-tutorial"
+   ]
+  },
+  {
+   "slug": "kdan-pdf",
+   "name": "KDAN PDF",
+   "description": "Cross-platform PDF reader and editor for viewing, annotating, signing and filling forms, with paid tools for editing, conversion, OCR and AI assistance.",
+   "category": "Document Processing",
+   "categories": [
+    "Document Processing",
+    "Productivity"
+   ],
+   "tags": [
+    "pdf-editor",
+    "ocr",
+    "annotations",
+    "e-signatures"
+   ],
+   "kind": "tool",
+   "path": "/tool/kdan-pdf",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://pdf-reader.kdandoc.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/kdan-pdf",
+   "stepthrough_category": "Presentations & docs",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/kdan-ai-chatbot-vendor-contract-key-terms"
+   ]
+  },
+  {
+   "slug": "kosuke",
+   "name": "Kosuke",
+   "description": "Cloud development workspace where AI coding agents work in sandboxes with live previews, automated QA and pull requests for reviewing website changes.",
+   "category": "Coding",
+   "categories": [
+    "Coding",
+    "Development"
+   ],
+   "tags": [
+    "coding",
+    "ai-agents",
+    "sandboxes",
+    "qa",
+    "pull-requests"
+   ],
+   "kind": "tool",
+   "path": "/tool/kosuke",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://kosuke.ai",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/kosuke",
+   "stepthrough_category": "Coding & developer",
+   "stepthrough_pricing": "Paid",
+   "lesson_urls": [
+    "https://ynteractive.com/content/kosuke-automated-qa-test-ai-changes"
+   ]
+  },
+  {
+   "slug": "kylon",
+   "name": "Kylon",
+   "description": "Shared company workspace where AI agents join human teams with memory and permissions, connecting business tools to execute sales, marketing and operations work.",
+   "category": "Sales",
+   "categories": [
+    "Sales",
+    "Business"
+   ],
+   "tags": [
+    "sales-crm",
+    "ai-agents",
+    "workspace",
+    "automation",
+    "integrations"
+   ],
+   "kind": "tool",
+   "path": "/tool/kylon",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://kylon.io",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/kylon",
+   "stepthrough_category": "Sales & CRM",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/kylon-ai-sales-agent-outbound"
+   ]
+  },
+  {
+   "slug": "landbot",
+   "name": "Landbot",
+   "description": "No-code chatbot and AI agent builder for websites and messaging channels, creating conversational flows for support, lead capture and customer engagement.",
+   "category": "Customer Service",
+   "categories": [
+    "Customer Service",
+    "Automation & Agents"
+   ],
+   "tags": [
+    "customer-support",
+    "chatbot",
+    "no-code",
+    "whatsapp",
+    "lead-capture"
+   ],
+   "kind": "tool",
+   "path": "/tool/landbot",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://landbot.io",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/customer-support-chatbots#tool-landbot",
+   "stepthrough_category": "Customer support & chatbots",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/landbot-law-firm-intake-urgent-deadlines",
+    "https://ynteractive.com/content/landbot-law-firm-intake-urgent-deadlines",
+    "https://ynteractive.com/content/landbot-clinic-front-desk-chatbot-faq-booking"
+   ]
+  },
+  {
+   "slug": "listinglift",
+   "name": "ListingLift",
+   "description": "Marketplace listing optimizer rewriting titles, tags, bullets and descriptions for Etsy, Amazon, eBay and Shopify sellers, with free checkers and scoring tools.",
+   "category": "Marketing",
+   "categories": [
+    "Marketing",
+    "Social Media",
+    "Business"
+   ],
+   "tags": [
+    "marketing",
+    "ecommerce",
+    "seo",
+    "etsy",
+    "shopify"
+   ],
+   "kind": "tool",
+   "path": "/tool/listinglift",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://golistinglift.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/listinglift",
+   "stepthrough_category": "Marketing & social",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/listinglift-etsy-candle-listing-free-audit"
+   ]
+  },
+  {
+   "slug": "litescrape",
+   "name": "Litescrape",
+   "description": "Pay-as-you-go web data API returning search, maps, reviews and app-store results as JSON for developers, SEO teams and AI agent builders.",
+   "category": "Coding",
+   "categories": [
+    "Coding",
+    "Development"
+   ],
+   "tags": [
+    "coding",
+    "api",
+    "web-scraping",
+    "serp",
+    "mcp"
+   ],
+   "kind": "tool",
+   "path": "/tool/litescrape",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://litescrape.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/litescrape",
+   "stepthrough_category": "Coding & developer",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/litescrape-n8n-serpapi-alternative"
+   ]
+  },
+  {
+   "slug": "manychat",
+   "name": "Manychat",
+   "description": "Chat marketing automation for Instagram, Messenger, TikTok, Telegram, WhatsApp, SMS and email, turning comments and messages into leads, sales and support conversations.",
+   "category": "Marketing",
+   "categories": [
+    "Marketing",
+    "Social Media",
+    "Business"
+   ],
+   "tags": [
+    "marketing",
+    "chat-automation",
+    "instagram",
+    "whatsapp",
+    "lead-generation"
+   ],
+   "kind": "tool",
+   "path": "/tool/manychat",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://manychat.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/manychat",
+   "stepthrough_category": "Marketing & social",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/manychat-instagram-comments-to-consultations",
+    "https://ynteractive.com/content/manychat-tiktok-dms-to-booked-calls"
+   ]
+  },
+  {
+   "slug": "maxvideoai",
+   "name": "MaxVideoAI",
+   "description": "AI video generation studio routing prompts and reference images to multiple video models, with per-generation pricing based on engine, duration, resolution and audio.",
+   "category": "Video Generation",
+   "categories": [
+    "Video Generation",
+    "Video & Animation"
+   ],
+   "tags": [
+    "video",
+    "ai-video",
+    "text-to-video",
+    "image-to-video"
+   ],
+   "kind": "tool",
+   "path": "/tool/maxvideoai",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://maxvideoai.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/video-avatars#tool-maxvideoai",
+   "stepthrough_category": "Video & avatars",
+   "stepthrough_pricing": "Paid",
+   "lesson_urls": [
+    "https://ynteractive.com/content/maxvideoai-product-photo-to-short-clip",
+    "https://ynteractive.com/content/maxvideoai-law-firm-blog-header-image"
+   ]
+  },
+  {
+   "slug": "mermaid",
+   "name": "Mermaid",
+   "description": "Free open-source live editor turning plain-text diagram definitions into flowcharts, sequence diagrams, Gantt charts and other visuals with instant browser preview and export.",
+   "category": "Design",
+   "categories": [
+    "Design",
+    "Image & Design"
+   ],
+   "tags": [
+    "design",
+    "diagrams",
+    "flowcharts",
+    "open-source",
+    "markdown"
+   ],
+   "kind": "tool",
+   "path": "/tool/mermaid",
+   "pricing": "free",
+   "affiliate": false,
+   "website_url": "https://mermaid.live",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/mermaid",
+   "stepthrough_category": "Design & UI",
+   "stepthrough_pricing": "Free",
+   "lesson_urls": [
+    "https://ynteractive.com/content/mermaid-chatgpt-purchase-approval-flowchart-tutorial"
+   ]
+  },
+  {
+   "slug": "metis-ai",
+   "name": "Metis AI",
+   "description": "Open-source self-hosted workspace for AI agents, combining conversations, memory, files, browser control, MCP tools and multiple model providers in one private application.",
+   "category": "Automation & Agents",
+   "categories": [
+    "Automation & Agents",
+    "Business"
+   ],
+   "tags": [
+    "ai-agents",
+    "self-hosted",
+    "open-source",
+    "mcp",
+    "workspace"
+   ],
+   "kind": "tool",
+   "path": "/tool/metis-ai",
+   "pricing": "free",
+   "affiliate": false,
+   "website_url": "https://metis.f1shy312.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/ai-agents#tool-metis-ai",
+   "stepthrough_category": "AI agents & agent builders",
+   "stepthrough_pricing": "Free",
+   "lesson_urls": [
+    "https://ynteractive.com/content/metis-ai-agent-workspace-research-to-client-brief"
+   ]
+  },
+  {
+   "slug": "mindscrap",
+   "name": "MindScrap",
+   "description": "Private AI notebook for capturing thoughts, photos and PDFs, organizing them into collections, answering questions about saved notes and suggesting confirmed reminders.",
+   "category": "Productivity",
+   "categories": [
+    "Productivity"
+   ],
+   "tags": [
+    "productivity",
+    "notes",
+    "second-brain",
+    "reminders",
+    "ai-memory"
+   ],
+   "kind": "tool",
+   "path": "/tool/mindscrap",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://mindscrap.app/",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/mindscrap",
+   "stepthrough_category": "Productivity & tasks",
+   "stepthrough_pricing": "Paid",
+   "lesson_urls": [
+    "https://ynteractive.com/content/mindscrap-save-client-detail-follow-up-reminder-tutorial"
+   ]
+  },
+  {
+   "slug": "mixdesk",
+   "name": "Mixdesk",
+   "description": "Omnichannel customer engagement inbox unifying WhatsApp, social messaging, web chat and email, with AI agents answering questions and handing conversations to teammates.",
+   "category": "Customer Service",
+   "categories": [
+    "Customer Service",
+    "Automation & Agents"
+   ],
+   "tags": [
+    "customer-support",
+    "shared-inbox",
+    "whatsapp",
+    "ai-agents",
+    "omnichannel"
+   ],
+   "kind": "tool",
+   "path": "/tool/mixdesk",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://mixdesk.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/customer-support-chatbots#tool-mixdesk",
+   "stepthrough_category": "Customer support & chatbots",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/mixdesk-event-inquiry-ai-agent"
+   ]
+  },
+  {
+   "slug": "mixo",
+   "name": "Mixo",
+   "description": "AI website builder generating hosted business websites from a short description, including pages, copy, contact forms, blog tools and search optimization features.",
+   "category": "Website Builders",
+   "categories": [
+    "Website Builders",
+    "App Builders"
+   ],
+   "tags": [
+    "ai-website-builder",
+    "no-code",
+    "small-business",
+    "seo"
+   ],
+   "kind": "tool",
+   "path": "/tool/mixo",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.mixo.io/",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/mixo",
+   "stepthrough_category": "Website & no-code builders",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/mixo-landing-page-collect-early-signups"
+   ]
+  },
+  {
+   "slug": "monstarx",
+   "name": "MonstarX",
+   "description": "AI app builder that turns plain-language ideas into full-stack websites and business tools with accounts, database, hosting, payments, testing, and code export included.",
+   "category": "Website Builders",
+   "categories": [
+    "Website Builders",
+    "App Builders"
+   ],
+   "tags": [
+    "app-builder",
+    "no-code",
+    "website-builder",
+    "saas"
+   ],
+   "kind": "tool",
+   "path": "/tool/monstarx",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://monstarx.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/website-no-code#tool-monstarx",
+   "stepthrough_category": "Website & no-code builders",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/monstarx-client-intake-tracker"
+   ]
+  },
+  {
+   "slug": "moxion",
+   "name": "Moxion",
+   "description": "AI GIF maker creating animated loops from text, photos, or video clips, plus free crop, resize, compression, and GIF-to-MP4 conversion tools.",
+   "category": "Image Generation",
+   "categories": [
+    "Image Generation",
+    "Image & Design"
+   ],
+   "tags": [
+    "gif-maker",
+    "image-to-gif",
+    "video-to-gif",
+    "animation"
+   ],
+   "kind": "tool",
+   "path": "/tool/moxion",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://moxion.ai/",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/moxion",
+   "stepthrough_category": "Image generation",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/moxion-listing-photos-to-just-listed-gif",
+    "https://ynteractive.com/content/moxion-open-house-text-gif"
+   ]
+  },
+  {
+   "slug": "no2bounce",
+   "name": "no2bounce",
+   "description": "Email verification platform for bulk list cleaning, catch-all checking, scoring, finder tools, and real-time API validation to reduce bounces and protect sender reputation.",
+   "category": "Productivity",
+   "categories": [
+    "Productivity",
+    "Business"
+   ],
+   "tags": [
+    "email-verification",
+    "list-cleaning",
+    "deliverability",
+    "api"
+   ],
+   "kind": "tool",
+   "path": "/tool/no2bounce",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.no2bounce.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/no2bounce",
+   "stepthrough_category": "Email & inbox",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/no2bounce-clean-email-list-sender-reputation"
+   ]
+  },
+  {
+   "slug": "octuo",
+   "name": "Octuo",
+   "description": "Personal AI operating system coordinating dedicated specialist agents, coding tools, cloud computer, connected services, memory, schedules, and approvals across desktop, mobile, and web.",
+   "category": "Automation & Agents",
+   "categories": [
+    "Automation & Agents",
+    "Business"
+   ],
+   "tags": [
+    "ai-agents",
+    "automation",
+    "coding-agents",
+    "productivity"
+   ],
+   "kind": "tool",
+   "path": "/tool/octuo",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://tutuo.ai/en/octuo",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/octuo",
+   "stepthrough_category": "AI agents & agent builders",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/octuo-apartment-make-ready-checklist"
+   ]
+  },
+  {
+   "slug": "olum",
+   "name": "Olum",
+   "description": "AI visibility platform checking whether ChatGPT, Perplexity, Claude, and Google recommend your business, then drafting fixes and answers for your approval.",
+   "category": "Marketing",
+   "categories": [
+    "Marketing",
+    "Social Media",
+    "Business"
+   ],
+   "tags": [
+    "ai-visibility",
+    "geo",
+    "marketing",
+    "competitor-intelligence"
+   ],
+   "kind": "tool",
+   "path": "/tool/olum",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://olum.ai",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/olum",
+   "stepthrough_category": "Marketing & social",
+   "stepthrough_pricing": "Paid",
+   "lesson_urls": [
+    "https://ynteractive.com/content/olum-see-if-ai-recommends-your-business"
+   ]
+  },
+  {
+   "slug": "olva",
+   "name": "OLVA",
+   "description": "Bot-free live meeting assistant providing multilingual transcription, question detection, real-time answers, coaching, insights, translation, summaries, and searchable memory for conversations.",
+   "category": "Productivity",
+   "categories": [
+    "Productivity",
+    "Business"
+   ],
+   "tags": [
+    "meetings",
+    "transcription",
+    "live-assistant",
+    "translation"
+   ],
+   "kind": "tool",
+   "path": "/tool/olva",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://olva.ai",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/olva",
+   "stepthrough_category": "Meetings & notes",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/olva-ai-meeting-assistant-client-calls",
+    "https://ynteractive.com/content/olva-ai-live-translation-supplier-calls"
+   ]
+  },
+  {
+   "slug": "pancake",
+   "name": "Pancake",
+   "description": "Plug-and-play go-to-market data warehouse connecting many providers so AI agents can identify leads, upsell opportunities, referrals, and churn risks for sales teams.",
+   "category": "Sales",
+   "categories": [
+    "Sales",
+    "Business"
+   ],
+   "tags": [
+    "sales",
+    "crm-data",
+    "gtm",
+    "ai-agents",
+    "lead-generation"
+   ],
+   "kind": "tool",
+   "path": "/tool/pancake",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://pancake.ai",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/pancake",
+   "stepthrough_category": "Sales & CRM",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/pancake-outbound-sales-from-claude"
+   ]
+  },
+  {
+   "slug": "pangolinfo",
+   "name": "Pangolinfo",
+   "description": "Live Amazon and ecommerce data API delivering product, search, review, keyword, and AI-search intelligence to sellers, builders, and AI agents via MCP.",
+   "category": "Research & Learning",
+   "categories": [
+    "Research & Learning",
+    "Data & Analytics"
+   ],
+   "tags": [
+    "amazon-data",
+    "ecommerce-research",
+    "api",
+    "mcp"
+   ],
+   "kind": "tool",
+   "path": "/tool/pangolinfo",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.pangolinfo.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/pangolinfo",
+   "stepthrough_category": "Research & search",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/pangolinfo-amazon-review-analysis"
+   ]
+  },
+  {
+   "slug": "pensiona-ai",
+   "name": "Pensiona AI",
+   "description": "AI retirement planner exploring retirement age, spending, savings runway, relocation, and what-if scenarios with coaching, readiness scoring, and fraud-awareness education.",
+   "category": "Finance",
+   "categories": [
+    "Finance",
+    "Business"
+   ],
+   "tags": [
+    "retirement-planning",
+    "finance",
+    "scenario-planning",
+    "ai-coach"
+   ],
+   "kind": "tool",
+   "path": "/tool/pensiona-ai",
+   "pricing": "free",
+   "affiliate": false,
+   "website_url": "https://www.pensiona.ai/",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/finance-accounting#tool-pensiona-ai",
+   "stepthrough_category": "Finance & accounting",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/pensiona-retire-at-63-or-65-what-if"
+   ]
+  },
+  {
+   "slug": "pikzels",
+   "name": "Pikzels",
+   "description": "YouTube packaging platform generating and scoring thumbnails and titles, suggesting video ideas, and A/B testing variations to improve click-through and channel growth.",
+   "category": "Image Generation",
+   "categories": [
+    "Image Generation",
+    "Image & Design"
+   ],
+   "tags": [
+    "youtube",
+    "thumbnails",
+    "titles",
+    "ab-testing"
+   ],
+   "kind": "tool",
+   "path": "/tool/pikzels",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://pikzels.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/image-generation#tool-pikzels",
+   "stepthrough_category": "Image generation",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/pikzels-youtube-thumbnail-title"
+   ]
+  },
+  {
+   "slug": "pixeldojo",
+   "name": "PixelDojo",
+   "description": "AI image and video studio offering many generation models, character consistency, editing, upscaling, film and marketing workflows, plus API and MCP access.",
+   "category": "Video Generation",
+   "categories": [
+    "Video Generation",
+    "Video & Animation"
+   ],
+   "tags": [
+    "image-generation",
+    "video-generation",
+    "editing",
+    "creative-studio"
+   ],
+   "kind": "tool",
+   "path": "/tool/pixeldojo",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://pixeldojo.ai",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/pixeldojo",
+   "stepthrough_category": "Video & avatars",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/pixeldojo-marketing-studio-holiday-video-ad-tutorial",
+    "https://ynteractive.com/content/pixeldojo-kling-listing-photo-to-video-tutorial"
+   ]
+  },
+  {
+   "slug": "popnow",
+   "name": "PopNow",
+   "description": "Browser-based AI creative studio for video, images, voice, and music across hundreds of models, using pay-as-you-go credits without a subscription.",
+   "category": "Video Generation",
+   "categories": [
+    "Video Generation",
+    "Video & Animation"
+   ],
+   "tags": [
+    "video-generation",
+    "image-generation",
+    "audio",
+    "creative-studio"
+   ],
+   "kind": "tool",
+   "path": "/tool/popnow",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://popnow.ai",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/popnow",
+   "stepthrough_category": "Video & avatars",
+   "stepthrough_pricing": "Paid",
+   "lesson_urls": [
+    "https://ynteractive.com/content/popnow-testimonial-clip-free-editor"
+   ]
+  },
+  {
+   "slug": "poptin",
+   "name": "Poptin",
+   "description": "Popup, form, and email marketing platform for capturing leads with targeting, exit-intent triggers, segmentation, automation, A/B testing, and extensive integrations.",
+   "category": "Marketing",
+   "categories": [
+    "Marketing",
+    "Social Media",
+    "Business"
+   ],
+   "tags": [
+    "popups",
+    "lead-generation",
+    "email-marketing",
+    "conversion"
+   ],
+   "kind": "tool",
+   "path": "/tool/poptin",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.poptin.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/poptin",
+   "stepthrough_category": "Marketing & social",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/poptin-exit-intent-email-popup"
+   ]
+  },
+  {
+   "slug": "prolevelmax",
+   "name": "ProLevelMax",
+   "description": "Real-time social and public data service supplying posts, comments, profiles, and engagement from many platforms to AI agents, APIs, or downloadable datasets.",
+   "category": "Research & Learning",
+   "categories": [
+    "Research & Learning",
+    "Data & Analytics"
+   ],
+   "tags": [
+    "social-data",
+    "research",
+    "brand-monitoring",
+    "api"
+   ],
+   "kind": "tool",
+   "path": "/tool/prolevelmax",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://prolevelmax.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/prolevelmax",
+   "stepthrough_category": "Research & search",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/prolevelmax-n8n-reddit-rss-replacement",
+    "https://ynteractive.com/content/n8n-prolevelmax-trustpilot-review-themes-google-sheets"
+   ]
+  },
+  {
+   "slug": "propovo",
+   "name": "Propovo",
+   "description": "Proposal and quote software drafting client offers from templates or call notes, sharing one link for options, comments, acceptance, and signing.",
+   "category": "Sales",
+   "categories": [
+    "Sales",
+    "Business"
+   ],
+   "tags": [
+    "proposals",
+    "quotes",
+    "e-signing",
+    "sales"
+   ],
+   "kind": "tool",
+   "path": "/tool/propovo",
+   "pricing": "paid",
+   "affiliate": false,
+   "website_url": "https://propovo.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/propovo",
+   "stepthrough_category": "Sales & CRM",
+   "stepthrough_pricing": "Free trial",
+   "lesson_urls": [
+    "https://ynteractive.com/content/propovo-hr-proposal-client-review"
+   ]
+  },
+  {
+   "slug": "quillbot",
+   "name": "QuillBot",
+   "description": "AI writing suite for paraphrasing, grammar, summarising, research, design, presentations, resumes, and polished professional content across web apps and browser extensions.",
+   "category": "Text & Writing",
+   "categories": [
+    "Text & Writing",
+    "Marketing"
+   ],
+   "tags": [
+    "writing",
+    "paraphrasing",
+    "grammar",
+    "summariser"
+   ],
+   "kind": "tool",
+   "path": "/tool/quillbot",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://quillbot.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/writing-content#tool-quillbot",
+   "stepthrough_category": "Writing & content",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/quillbot-paraphraser-product-announcement-three-tones-tutorial"
+   ]
+  },
+  {
+   "slug": "rankite",
+   "name": "Rankite",
+   "description": "Collection of free SEO and marketing calculators, generators, and checkers covering fees, keywords, content, ads, social limits, and technical site audits.",
+   "category": "Marketing",
+   "categories": [
+    "Marketing",
+    "Social Media",
+    "Business"
+   ],
+   "tags": [
+    "seo-tools",
+    "marketing-calculators",
+    "free-tools",
+    "audits"
+   ],
+   "kind": "tool",
+   "path": "/tool/rankite",
+   "pricing": "free",
+   "affiliate": false,
+   "website_url": "https://rankite.com/free-seo-tools",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/rankite",
+   "stepthrough_category": "Marketing & social",
+   "stepthrough_pricing": "Free",
+   "lesson_urls": [
+    "https://ynteractive.com/content/rankite-ai-visibility-law-firm",
+    "https://ynteractive.com/content/rankite-saas-faq-ai-overviews",
+    "https://ynteractive.com/content/rankite-google-reviews-insurance-agency"
+   ]
+  },
+  {
+   "slug": "renderforest",
+   "name": "Renderforest",
+   "description": "All-in-one AI creative platform making videos, images, logos, websites, avatars, voiceovers, music videos, and branded marketing assets from prompts or templates.",
+   "category": "Video Generation",
+   "categories": [
+    "Video Generation",
+    "Video & Animation"
+   ],
+   "tags": [
+    "video-maker",
+    "logo-maker",
+    "branding",
+    "templates"
+   ],
+   "kind": "tool",
+   "path": "/tool/renderforest",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://www.renderforest.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/renderforest",
+   "stepthrough_category": "Video & avatars",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/renderforest-product-update-explainer-video"
+   ]
+  },
+  {
+   "slug": "resumescorepro",
+   "name": "ResumeScorePro",
+   "description": "ATS resume checker scoring resumes against job postings across keywords, impact, format, brevity, and skills, with missing-keyword and priority-fix guidance.",
+   "category": "Business",
+   "categories": [
+    "Business",
+    "Money & Careers"
+   ],
+   "tags": [
+    "resume-checker",
+    "ats",
+    "job-search",
+    "hr"
+   ],
+   "kind": "tool",
+   "path": "/tool/resumescorepro",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://resumescorepro.com/",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/hr-recruiting#tool-resumescorepro",
+   "stepthrough_category": "HR & recruiting",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/resumescorepro-internal-candidate-resume-check",
+    "https://ynteractive.com/content/check-resume-against-job-posting-ats-score-resumescorepro",
+    "https://ynteractive.com/content/resumescorepro-veteran-ats-resume-checklist"
+   ]
+  },
+  {
+   "slug": "rootr",
+   "name": "Rootr",
+   "description": "Team knowledge workspace saving AI chat work as shared documents and tables, so decisions, orders, notes, and records remain searchable and reusable.",
+   "category": "Productivity",
+   "categories": [
+    "Productivity"
+   ],
+   "tags": [
+    "knowledge-base",
+    "team-docs",
+    "mcp",
+    "productivity"
+   ],
+   "kind": "tool",
+   "path": "/tool/rootr",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://rootr.io",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/rootr",
+   "stepthrough_category": "Productivity & tasks",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/rootr-staffing-agency-client-deals-crm"
+   ]
+  },
+  {
+   "slug": "routine",
+   "name": "Routine",
+   "description": "AI productivity workspace combining tasks, calendar, notes, meetings, integrations, automations, and agents to centralise work, capture quickly, and delegate follow-ups.",
+   "category": "Productivity",
+   "categories": [
+    "Productivity"
+   ],
+   "tags": [
+    "tasks",
+    "calendar",
+    "notes",
+    "ai-agents"
+   ],
+   "kind": "tool",
+   "path": "/tool/routine",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://routine.co",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/routine",
+   "stepthrough_category": "Productivity & tasks",
+   "stepthrough_pricing": "Free plan",
+   "lesson_urls": [
+    "https://ynteractive.com/content/routine-plan-your-week-from-one-inbox"
+   ]
+  },
+  {
+   "slug": "run-solo-studio",
+   "name": "Run Solo Studio",
+   "description": "Notion templates and optional n8n automations helping freelancers track clients, projects, pipeline, invoices, content, and weekly priorities in one simple system.",
+   "category": "Automation & Agents",
+   "categories": [
+    "Automation & Agents"
+   ],
+   "tags": [
+    "notion-templates",
+    "solopreneur",
+    "automation",
+    "crm"
+   ],
+   "kind": "tool",
+   "path": "/tool/run-solo-studio",
+   "pricing": "freemium",
+   "affiliate": false,
+   "website_url": "https://runsolostudio.com",
+   "source": "stepthrough",
+   "source_listing_url": "https://ynteractive.com/content/ai-tools/tool/run-solo-studio",
+   "stepthrough_category": "Automation & workflows",
+   "stepthrough_pricing": "Paid",
+   "lesson_urls": [
+    "https://ynteractive.com/content/run-solo-studio-unpaid-invoice-reminders-n8n"
+   ]
+  }
+ ]
+}
