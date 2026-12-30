@@ -13,11 +13,14 @@ const manifest=JSON.parse(fs.readFileSync(path.join(root,'asset-manifest.json'),
 const all=extract(fs.readFileSync(path.join(root,manifest.files['main.js'].replace(/^\//,'')),'utf8'));
 const records=all.filter(r=>r.status==='active' && !(r.badges||[]).includes('advanced_gated'));
 const affiliateLinks=JSON.parse(fs.readFileSync(path.join(root,'data/affiliate-links.json'),'utf8')).links || {};
+// Affiliate config normalization: plain URL string = approved affiliate;
+// object entry counts only with approved:true (approved:false never flags).
+const isApprovedAffiliate=e=>typeof e==='string'?e.trim().length>0:!!(e&&typeof e==='object'&&e.approved===true);
 const seen=new Set();
 const entries=records.map(r=>{
  if(!/^[a-z0-9-]+$/.test(r.slug)||seen.has(r.slug))throw new Error('Invalid or duplicate slug: '+r.slug);seen.add(r.slug);
  const kind=r.resource_type==='creator'?'creator':r.resource_type==='company'?'company':'tool';
- return {slug:r.slug,name:r.name,description:r.short_description||'',category:r.primary_category||'Other',categories:[r.primary_category,...(r.additional_categories||[])].filter(Boolean),tags:r.tags||[],kind,path:`/${kind}/${r.slug}`,pricing:r.pricing_type||'unknown',affiliate:affiliateLinks[r.slug]?.approved === true};
+ return {slug:r.slug,name:r.name,description:r.short_description||'',category:r.primary_category||'Other',categories:[r.primary_category,...(r.additional_categories||[])].filter(Boolean),tags:r.tags||[],kind,path:`/${kind}/${r.slug}`,pricing:r.pricing_type||'unknown',affiliate:isApprovedAffiliate(affiliateLinks[r.slug])};
 });
 // Badge truth: placements.json is the only source; sync flags so a
 // catalog export can never silently erase Featured/Sponsored/Verified.
@@ -35,7 +38,7 @@ try{
   if(seen.has(e.slug))continue;
   if(!/^[a-z0-9-]+$/.test(e.slug))throw new Error('Invalid import slug: '+e.slug);
   seen.add(e.slug);
-  entries.push({slug:e.slug,name:e.name,description:e.description||'',category:e.category||'Other',categories:e.categories||[e.category||'Other'],tags:e.tags||[],kind:'tool',path:`/tool/${e.slug}`,pricing:e.pricing||'unknown',affiliate:false,audience:'People working on '+(e.tags||[]).slice(0,3).map(t=>t.replace(/-/g,' ')).join(', ')+'.'});
+  entries.push({slug:e.slug,name:e.name,description:e.description||'',category:e.category||'Other',categories:e.categories||[e.category||'Other'],tags:e.tags||[],kind:'tool',path:`/tool/${e.slug}`,pricing:e.pricing||'unknown',affiliate:isApprovedAffiliate(affiliateLinks[e.slug]),audience:'People working on '+(e.tags||[]).slice(0,3).map(t=>t.replace(/-/g,' ')).join(', ')+'.'});
  }
 }catch(err){if(err.code!=='ENOENT')throw err;}
 // Preserve enriched fields (audience/comparison/description_status) already

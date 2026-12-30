@@ -67,6 +67,21 @@ function normalizedDestination(candidate) {
   }
 }
 
+// Affiliate config normalization: plain URL string = approved affiliate;
+// object entry counts only with approved:true (approved:false never
+// redirects). Approved affiliate URL is preferred for /go/<slug>.
+function approvedAffiliateUrl(entry) {
+  if (typeof entry === "string" && entry.trim()) return normalizedDestination(entry);
+  if (entry && typeof entry === "object" && entry.approved === true)
+    return normalizedDestination(entry.url ?? entry.href ?? "");
+  return null;
+}
+function loadAffiliateLinks() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(rootDir, "data/affiliate-links.json"), "utf8")).links || {};
+  } catch (err) { if (err.code !== "ENOENT") throw err; return {}; }
+}
+
 // Records whose go target must be overridden for safety/correctness,
 // independent of the destination they carry in compiled app data.
 const destinationOverrides = {
@@ -75,7 +90,7 @@ const destinationOverrides = {
   "ai-framework-tutorials": "/tutorials/",
 };
 
-function buildGoMap(records) {
+function buildGoMap(records, affiliateLinks = {}) {
   const map = {};
   for (const record of records) {
     if (!record || typeof record !== "object") continue;
@@ -83,7 +98,7 @@ function buildGoMap(records) {
     if (!record.slug) continue;
     if (record.type_code !== "tool") continue;
     const dest = normalizedDestination(
-      destinationOverrides[record.slug] ?? record.affiliate_url ?? record.website_url
+      destinationOverrides[record.slug] ?? approvedAffiliateUrl(affiliateLinks[record.slug]) ?? record.affiliate_url ?? record.website_url
     );
     if (dest) map[record.slug] = dest;
   }
@@ -146,16 +161,21 @@ const REDIRECTS = `# Cloudflare Pages redirects for AI Framework.
 
 function main() {
   const records = getBundleRecords();
-  const map = buildGoMap(records);
+  const affiliateLinks = loadAffiliateLinks();
+  const map = buildGoMap(records, affiliateLinks);
   // Stepthrough import (CC BY 4.0): outbound links for imported tools not
   // in the app bundle; bundle destinations win on slug collision.
   try {
     const imported = [...(JSON.parse(fs.readFileSync(path.join(rootDir, "data/stepthrough-import.json"), "utf8")).entries || []), ...(JSON.parse(fs.readFileSync(path.join(rootDir, "data/submissions-import.json"), "utf8")).entries || [])];
     for (const e of imported) {
-      const dest = normalizedDestination(e.website_url);
+      const dest = approvedAffiliateUrl(affiliateLinks[e.slug]) ?? normalizedDestination(e.website_url);
       if (e.slug && dest && !map[e.slug]) map[e.slug] = dest;
     }
   } catch (err) { if (err.code !== "ENOENT") throw err; }
+  for (const slug of Object.keys(map)) {
+    const aff = approvedAffiliateUrl(affiliateLinks[slug]);
+    if (aff && !destinationOverrides[slug]) map[slug] = aff;
+  }
   fs.writeFileSync(path.join(rootDir, "data/go-map.json"), JSON.stringify(map) + "\n");
   fs.writeFileSync(path.join(rootDir, "_redirects"), REDIRECTS);
   console.log(`go-map entries: ${Object.keys(map).length}`);
