@@ -725,9 +725,10 @@
     }
 
     function isFeatured(e) {
-      if (!e || !e.featured) return false;
+      // Badge truth (Fix #2a): expiry required; missing expiry = no badge.
+      if (!e || !e.featured || !e.featured_until) return false;
       var today = new Date().toISOString().slice(0, 10);
-      return !e.featured_until || e.featured_until >= today;
+      return e.featured_until >= today && (!e.featured_from || e.featured_from <= today);
     }
 
     function render(e) {
@@ -883,7 +884,32 @@
     var m = window.location.pathname.match(/^\/tool\/([^\/]+)\/?$/);
     if (!m) return;
     var slug = decodeURIComponent(m[1]).toLowerCase();
+    // Badge truth (Fix #2a): claim/Verified state comes from
+    // /data/placements.json, never hardcoded. null = not loaded yet;
+    // [] = loaded, no placements (or fetch failed -> neutral copy).
+    var placements = null;
+    var placementsFailed = false;
+    fetch("/data/placements.json").then(function (r) { return r.json(); })
+      .then(function (d) { placements = (d && d.placements) || []; })
+      .catch(function () { placements = []; placementsFailed = true; });
+    var CHECKS = [["owner_confirmed", "Owner confirmed"], ["price_current", "Price current"],
+      ["link_works", "Link works"], ["description_accurate", "Description accurate"],
+      ["support_contact", "Support contact real"]];
+    function stateFor() {
+      var today = new Date().toISOString().slice(0, 10);
+      var mine = (placements || []).filter(function (x) { return x && x.slug === slug; });
+      var verified = mine.filter(function (x) {
+        return x.kind === "verified" && x.claimed === true && x.checks &&
+          x.starts_at <= today && x.expires_at >= today &&
+          CHECKS.every(function (c) { return /^\d{4}-\d{2}-\d{2}$/.test(x.checks[c[0]] || ""); });
+      })[0] || null;
+      var claimed = mine.some(function (x) { return x.claimed === true; });
+      var checks = verified ? verified.checks :
+        ((mine.filter(function (x) { return x.kind === "verified" && x.checks; })[0] || {}).checks || {});
+      return { verified: verified, claimed: claimed, checks: checks };
+    }
     function inject() {
+      if (placements === null) return false; // wait for real state
       if (document.getElementById("af-verified")) return true;
       var h1 = document.querySelector("main h1, #af-tool-fallback h1, h1");
       if (!h1 || /tool not found/i.test(h1.textContent || "")) return false;
@@ -896,18 +922,29 @@
       s.setAttribute("aria-label", "Claim and Verified");
       s.style.cssText = "background:#0A0A0A;color:#F4F1EA;border:1px solid #C9A25E;" +
         "padding:20px;margin:28px auto;max-width:760px;font-family:inherit";
+      var st = stateFor();
+      var lastChecked = CHECKS.map(function (c) { return st.checks[c[0]] || ""; })
+        .filter(Boolean).sort().pop() || "";
+      var statusLine = placementsFailed
+        ? '<p style="margin:0 0 14px">Claim free to fix your facts.</p>'
+        : st.verified
+          ? '<p style="margin:0 0 14px"><strong>Verified</strong> &middot; Claimed by owner &middot; Last checked: ' + lastChecked + '</p>'
+          : st.claimed
+            ? '<p style="margin:0 0 14px"><strong>Claimed by owner</strong> &middot; Verified checks not complete yet' + (lastChecked ? ' &middot; Last checked: ' + lastChecked : '') + '</p>'
+            : '<p style="margin:0 0 14px"><strong>Not claimed yet</strong> &middot; Last checked: not yet</p>';
+      var checkRows = CHECKS.map(function (c) {
+        var d = st.checks[c[0]];
+        var note = d ? 'checked ' + d : (st.claimed ? 'not checked yet' : (c[0] === 'owner_confirmed' ? 'waiting on claim' : 'checked when claimed'));
+        return '<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="10" fill="none" stroke="#F0CE7E" stroke-width="2.4"/><path d="M7.4 12.6 L10.8 15.8 L16.8 8.8" stroke="#F0CE7E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>' + c[1] + ' \u2014 <em>' + note + '</em></span></li>';
+      }).join('');
       s.innerHTML =
         '<p style="color:#F0CE7E;letter-spacing:.14em;font-size:12px;font-weight:700;margin:0 0 8px"><span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none;vertical-align:-4px;margin-right:7px"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="11" fill="#F0CE7E"/><path d="M7 12.6 L10.6 16 L17.2 8.4" stroke="#0A0A0A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>CLAIM / VERIFIED</p>' +
         '<h2 style="margin:0 0 6px;font-size:24px">Is this your tool?</h2>' +
         '<p style="margin:0 0 14px">Claim this page free. Fix your facts. ' +
         'Verified means we checked — not that you paid.</p>' +
-        '<p style="margin:0 0 14px"><strong>Not claimed yet</strong> &middot; Last checked: not yet</p>' +
+        statusLine +
         '<ul style="margin:0 0 16px;padding:0;list-style:none;line-height:1.5;display:grid;gap:9px">' +
-        '<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="10" fill="none" stroke="#F0CE7E" stroke-width="2.4"/><path d="M7.4 12.6 L10.8 15.8 L16.8 8.8" stroke="#F0CE7E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Owner confirmed — <em>waiting on claim</em></span></li>' +
-        '<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="10" fill="none" stroke="#F0CE7E" stroke-width="2.4"/><path d="M7.4 12.6 L10.8 15.8 L16.8 8.8" stroke="#F0CE7E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Price current — <em>checked when claimed</em></span></li>' +
-        '<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="10" fill="none" stroke="#F0CE7E" stroke-width="2.4"/><path d="M7.4 12.6 L10.8 15.8 L16.8 8.8" stroke="#F0CE7E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Link works — <em>checked when claimed</em></span></li>' +
-        '<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="10" fill="none" stroke="#F0CE7E" stroke-width="2.4"/><path d="M7.4 12.6 L10.8 15.8 L16.8 8.8" stroke="#F0CE7E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Description accurate — <em>checked when claimed</em></span></li>' +
-        '<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:inline-flex;width:20px;height:20px;flex:none"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block"><circle cx="12" cy="12" r="10" fill="none" stroke="#F0CE7E" stroke-width="2.4"/><path d="M7.4 12.6 L10.8 15.8 L16.8 8.8" stroke="#F0CE7E" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Support contact real — <em>checked when claimed</em></span></li></ul>' +
+        checkRows + '</ul>' +
         '<a href="' + mail + '" style="display:inline-block;background:#F4F1EA;color:#0A0A0A;' +
         'padding:12px 18px;text-decoration:none;font-weight:700">Claim this page — free</a>' +
         '<p style="margin:12px 0 0;font-size:14px">Want the five checks done and dated? ' +

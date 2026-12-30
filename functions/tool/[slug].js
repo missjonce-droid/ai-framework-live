@@ -17,6 +17,7 @@ let homeBody = null;
 let appBody = null;
 let indexCache = null;
 let goCache = null;
+let placementsCache = null;
 
 // Canonical/title/meta fix (Dec 22, 2026): tools without a static shell were
 // served app.html verbatim, whose canonical/og:url point at the homepage and
@@ -107,7 +108,35 @@ function pricingLabel(pricing) {
   const map = { free: "Free", freemium: "Freemium", paid: "Paid" };
   return map[String(pricing || "").toLowerCase()] || "Pricing not listed";
 }
-function renderToolBody(slug, entry, official) {
+// Badge truth (Fix #2a): placements.json decides badges/claim state in
+// SSR too, same predicate as scripts/placements-lib.mjs. Missing expiry
+// = no badge; Verified requires claimed + all five checks dated.
+async function lookupPlacements(env, request) {
+  try {
+    if (!placementsCache) {
+      const res = await env.ASSETS.fetch(new URL("/data/placements.json", request.url));
+      const data = await res.json();
+      placementsCache = data.placements || [];
+    }
+    return placementsCache;
+  } catch (e) { return []; }
+}
+const VERIFIED_CHECKS = ["owner_confirmed","price_current","link_works","description_accurate","support_contact"];
+function badgeState(placements, slug) {
+  const today = new Date().toISOString().slice(0, 10);
+  const mine = (placements || []).filter((x) => x && x.slug === slug);
+  const active = (x) => /^\d{4}-\d{2}-\d{2}$/.test(x.starts_at || "") &&
+    /^\d{4}-\d{2}-\d{2}$/.test(x.expires_at || "") &&
+    x.starts_at <= today && today <= x.expires_at;
+  return {
+    featured: mine.some((x) => x.kind === "featured" && active(x)),
+    sponsored: mine.some((x) => x.kind === "sponsored" && active(x)),
+    verified: mine.some((x) => x.kind === "verified" && active(x) && x.claimed === true &&
+      x.checks && VERIFIED_CHECKS.every((c) => /^\d{4}-\d{2}-\d{2}$/.test(x.checks[c] || ""))),
+    claimed: mine.some((x) => x.claimed === true),
+  };
+}
+function renderToolBody(slug, entry, official, badges) {
   const cats = (entry.categories && entry.categories.length ? entry.categories : [entry.category]).filter(Boolean);
   const tags = (entry.tags || []).filter(Boolean);
   const pricing = pricingLabel(entry.pricing);
@@ -146,12 +175,13 @@ function renderToolBody(slug, entry, official) {
 </style>
 <p class="af-ssr-crumb"><a href="/directory/">Directory</a> / ${catLinks}</p>
 <h1>${esc(entry.name)}</h1>
+${badges && (badges.featured || badges.sponsored || badges.verified) ? `<p class="af-ssr-meta">${[badges.sponsored ? "Sponsored" : "", badges.featured ? "\u2605 Featured" : "", badges.verified ? "Verified" : ""].filter(Boolean).join(" \u00b7 ")}</p>` : ""}
 <p class="af-ssr-meta">${esc(cats.join(" · "))} · ${esc(pricing)}</p>
 <p class="af-ssr-desc">${esc(entry.description || "")}</p>
 <p><a class="af-ssr-visit" href="/go/${esc(slug)}" rel="noopener${entry.affiliate ? " sponsored" : ""}">Visit ${esc(entry.name)}</a>${host ? `<span class="af-ssr-official">Official site: ${esc(host)}</span>` : ""}</p>
 ${entry.affiliate ? `<p class="af-ssr-affiliate">Affiliate link: AI Framework may earn a commission if you buy through the Visit link, at no extra cost to you.</p>` : ""}
 ${tagList}
-<div class="af-ssr-claim">Own ${esc(entry.name)}? <a href="/advertise/?type=claim&amp;tool=${encodeURIComponent(entry.name)}&amp;page=${encodeURIComponent(`https://ai-framework.io/tool/${slug}/`)}&amp;source=tool-page#claim">Claim this page free</a> — kind of like Google Business, for AI tools. Verified is $99 for 90 days; paying never buys the badge, the checks must pass.</div>
+<div class="af-ssr-claim">${badges && badges.claimed ? "Claimed by owner. " : "Not claimed yet. "}Own ${esc(entry.name)}? <a href="/advertise/?type=claim&amp;tool=${encodeURIComponent(entry.name)}&amp;page=${encodeURIComponent(`https://ai-framework.io/tool/${slug}/`)}&amp;source=tool-page#claim">Claim this page free</a> — kind of like Google Business, for AI tools. Verified is $99 for 90 days; paying never buys the badge, the checks must pass.</div>
 <p class="af-ssr-more">Browse more ${catLinks} tools, or <a href="/find/?q=${encodeURIComponent(entry.name)}">find alternatives in the finder</a>.</p>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </main>`;
@@ -188,8 +218,9 @@ export async function onRequest({ request, env }) {
   let out = applyToolMeta(appBody, slug, entry || null);
   if (entry) {
     const official = await lookupOfficial(env, request, slug);
+    const badges = badgeState(await lookupPlacements(env, request), slug);
     out = out.replace('<div id="root" tabindex="-1"></div>',
-      `<div id="root" tabindex="-1">${renderToolBody(slug, entry, official)}</div>`);
+      `<div id="root" tabindex="-1">${renderToolBody(slug, entry, official, badges)}</div>`);
   }
   let status = 200;
   if (entry === null) {
