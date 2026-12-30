@@ -1,0 +1,27 @@
+import { readFileSync, existsSync } from 'node:fs';
+let pass=0, fail=0;
+const ok=(c,m)=>{c?pass++:fail++; console.log((c?'PASS ':'FAIL ')+m)};
+const page=existsSync('guide/index.html')?readFileSync('guide/index.html','utf8'):'';
+ok(page.length>0,'guide page exists');
+ok(page.includes('Get Your AI Tool Found'),'title present');
+ok(page.includes('$49'),'price $49 present');
+ok(page.includes('within 14 days'),'14-day refund present');
+ok(page.includes('refund the $49'),'refund amount exact');
+ok(page.includes("Who it's for")&&page.includes("Who it's not for"),'who for/not for');
+ok(page.includes("What's inside"),'contents section');
+for(const t of ['Claim your pages','Listing copy that converts','five trust checks','Copy-paste templates','Ten mistakes'])
+  ok(page.includes(t),'contents: '+t);
+ok(page.includes('FAQ'),'FAQ section');
+ok(page.includes('No traffic, sales, ranking, or AI-recommendation guarantees'),'no guarantees copy');
+ok(page.includes('mailto:hello@ai-framework.io?subject=Guide%20order'),'mailto order fallback CTA');
+ok(page.includes('PLACEHOLDER CTA'),'placeholder CTA flagged in code');
+ok(page.includes('Checkout link is being finalized'),'placeholder flagged visibly');
+ok(page.includes('PDF is emailed manually'),'manual delivery promise');
+ok(!/instant delivery/i.test(page),'no instant delivery promise');
+ok(page.includes('/advertise/?utm_source=guide#claim'),'tracked claim link');
+ok(page.includes('"price":"49"'),'product schema price 49');
+ok(page.includes('FAQPage'),'FAQ schema');
+const sm=readFileSync('sitemap-pages.xml','utf8');
+ok(sm.includes('https://ai-framework.io/guide/'),'sitemap includes guide');
+console.log(`\n${pass} pass, ${fail} fail`);
+process.exit(fail?1:0);
