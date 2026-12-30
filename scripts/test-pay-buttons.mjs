@@ -1,0 +1,14 @@
+import { readFileSync } from "node:fs";
+let pass=0, fail=0;
+const ok=(c,m)=>{c?pass++:fail++; console.log((c?"PASS ":"FAIL ")+m)};
+const adv=readFileSync("advertise/index.html","utf8");
+const home=readFileSync("index.html","utf8");
+const billing=readFileSync("static/js/af-billing.js","utf8");
+ok(!adv.includes("buy.stripe.com"),"advertise has no dead Stripe links");
+for(const t of ["Featured%20order","Sponsored%20order","Verified%20order"]) ok(adv.includes(t),"advertise mailto "+t);
+ok(adv.includes("Checkout links are being finalized"),"advertise honest checkout note");
+ok(!home.includes('href="#pricing">Subscribe'),"homepage subscribe not anchor scroll");
+for(const t of ["Pro%20plan","Business%20plan","Agency%20plan"]) ok(home.includes(t),"homepage mailto "+t);
+ok(billing.includes("mailto:hello@ai-framework.io"),"billing fallback mailto when not ready");
+console.log(`\n${pass}/${pass+fail} pass`);
+process.exit(fail?1:0);
