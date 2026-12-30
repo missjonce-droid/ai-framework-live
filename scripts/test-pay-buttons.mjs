@@ -21,6 +21,8 @@ for(const k of ["pro","business","agency"]){
  ok(home.includes(LINKS[k]),"homepage Stripe link "+k);
  ok(billing.includes(LINKS[k]),"billing fallback Stripe link "+k);
 }
+ok(!billing.includes("Sign in first"),"billing has no sign-in gate");
+ok(!billing.includes("removeAttribute(\"href\")"),"billing never strips subscribe href");
 ok(!home.includes("Checkout is being finalized"),"homepage checkout-finalizing note removed");
 ok(guide.includes("mailto:hello@ai-framework.io?subject=Guide%20order"),"guide mailto kept (no guide link yet)");
 console.log(`\n${pass}/${pass+fail} pass`);
