@@ -564,15 +564,22 @@
   }
 
   var approvedAffiliateLinks = {};
+  // Affiliate config normalization: a plain URL string entry is an approved
+  // affiliate link; an object entry counts only with approved:true
+  // (approved:false never labels). Keep in sync with exporter/redirects.
+  function isApprovedAffiliate(entry) {
+    if (typeof entry === 'string') return entry.trim().length > 0;
+    return !!(entry && typeof entry === 'object' && entry.approved === true);
+  }
   function labelConfiguredAffiliateLinks() {
     Array.prototype.forEach.call(document.querySelectorAll('a[href^="/go/"]'), function (link) {
-      var slug = (link.getAttribute('href').split('/go/')[1] || '').split('?')[0];
-      if (!approvedAffiliateLinks[slug] || approvedAffiliateLinks[slug].approved !== true || link.getAttribute('data-affiliate-labeled') === 'true') return;
+      var slug = (link.getAttribute('href').split('/go/')[1] || '').split(/[?#/]/)[0];
+      if (!isApprovedAffiliate(approvedAffiliateLinks[slug]) || link.getAttribute('data-affiliate-labeled') === 'true') return;
       link.setAttribute('data-affiliate-labeled', 'true');
       link.setAttribute('rel', 'sponsored nofollow noopener');
       var note = document.createElement('span');
       note.className = 'framework-affiliate-note';
-      note.textContent = 'Affiliate link · We may earn a commission.';
+      note.textContent = 'Affiliate link · We may earn a commission if you buy through this link, at no extra cost to you.';
       link.insertAdjacentElement('afterend', note);
     });
   }
