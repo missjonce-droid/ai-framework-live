@@ -57,7 +57,13 @@
     window.AFAuth.me().then(function (auth) {
       if (!auth) return;
       addManageButton(auth);
-      if (!auth.billing_ready) return;
+      if (!auth.billing_ready) {
+        document.querySelectorAll("[data-plan-checkout]").forEach(function (btn) {
+          var plan = btn.getAttribute("data-plan-checkout");
+          btn.setAttribute("href", "mailto:hello@ai-framework.io?subject=" + encodeURIComponent(plan + " plan $" + (PLAN_PRICES[plan] || "") + "/mo"));
+        });
+        return;
+      }
       document.querySelectorAll("[data-plan-checkout]").forEach(function (btn) {
         var plan = btn.getAttribute("data-plan-checkout");
         btn.textContent = "Subscribe — $" + (PLAN_PRICES[plan] || "") + "/mo";
