@@ -765,6 +765,25 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
 
   
 
+
+  <!-- ================= EMAIL CAPTURE (Fix #2b) ================= -->
+  <section aria-label="Email updates">
+    <div class="container">
+      <div style="border:1px solid rgba(244,241,234,.28);border-top:2px solid #C9A25E;border-radius:2px;padding:26px 24px;margin:8px 0 40px;text-align:center">
+        <p style="color:#C9A25E;letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:700;margin:0 0 8px">Check before you pay</p>
+        <p style="font-size:19px;margin:0 0 6px"><strong>Get the field guide by email.</strong></p>
+        <p style="margin:0 0 18px;opacity:.85">New tools, price changes, and verification updates. No spam, no selling your address, unsubscribe anytime.</p>
+        <form id="af-subscribe" novalidate style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <label class="sr-only" for="af-subscribe-email" style="position:absolute;left:-9999px">Email address</label>
+          <input id="af-subscribe-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" style="min-width:260px;padding:12px 14px;border-radius:2px;border:1px solid rgba(244,241,234,.4);background:#0A0A0A;color:inherit">
+          <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+        <p id="af-subscribe-status" role="status" aria-live="polite" style="margin:14px 0 0;min-height:1.2em"></p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= ADVERTISE STRIP ================= -->
   <section aria-label="Advertise in the directory">
     <div class="container">
@@ -807,8 +826,8 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
           el.textContent = Number(count).toLocaleString("en-US");
         });
         var featured = entries.filter(function (e) {
-          return e && e.featured && e.featured_until && e.featured_until >= today && (!e.featured_from || e.featured_from <= today);
-        });
+          return e && ((e.sponsored && e.sponsored_until && e.sponsored_until >= today && (!e.sponsored_from || e.sponsored_from <= today)) || (e.featured && e.featured_until && e.featured_until >= today && (!e.featured_from || e.featured_from <= today)));
+        }).sort(function (a, b) { return (b.sponsored ? 1 : 0) - (a.sponsored ? 1 : 0); });
         var wrap = document.getElementById("af-home-featured");
         var list = document.getElementById("af-home-featured-list");
         if (wrap && list && !featured.length) { wrap.hidden = true; var fb0=document.getElementById("af-home-featured-fallback"); if(fb0) fb0.hidden=false; }
@@ -818,7 +837,7 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
             card.href = "/tool/" + e.slug;
             card.style.cssText = "display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A;box-shadow:none;";
             var badge = document.createElement("span");
-            badge.textContent = "\u2605 Featured";
+            badge.textContent = (e.sponsored && e.sponsored_until && e.sponsored_until >= today && (!e.sponsored_from || e.sponsored_from <= today)) ? "Sponsored" : "\u2605 Featured";
             badge.style.cssText = "display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;border-radius:0;margin:0 0 14px;";
             card.appendChild(badge);
             var name = document.createElement("div");
@@ -861,5 +880,18 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
 <script src="static/js/battle.js?v=20261224b" defer></script>
 <script src="static/js/helper.js?v=20261223a" defer></script>
 <script>(function(){var el=document.getElementById("af-edition-date");if(el){try{el.textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});}catch(e){}}})();</script>
+
+<script>
+(function(){var f=document.getElementById("af-subscribe");if(!f)return;var st=document.getElementById("af-subscribe-status");
+f.addEventListener("submit",function(ev){ev.preventDefault();var email=f.email.value.trim();var hp=f.website.value;
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){st.textContent="Please enter a valid email address.";return;}
+var params=new URLSearchParams(location.search);var src="homepage"+(params.get("utm_source")?":"+params.get("utm_source"):"");
+st.textContent="Subscribing\u2026";var btn=f.querySelector("button");btn.disabled=true;
+fetch("/api/v1/subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:email,source:src.slice(0,60),website:hp})})
+.then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
+.then(function(x){btn.disabled=false;if(x.ok&&x.d&&x.d.ok){st.textContent="You\u2019re in. Watch your inbox for the field guide.";f.reset();}
+else{st.textContent=(x.d&&x.d.error)||"Could not subscribe. Please try again, or email hello@ai-framework.io.";}})
+.catch(function(){btn.disabled=false;st.textContent="Could not subscribe. Please try again, or email hello@ai-framework.io.";});});})();
+</script>
 </body>
 </html>

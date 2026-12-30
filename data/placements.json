@@ -4,7 +4,7 @@
     "purpose": "Single source of truth for Featured/Sponsored/Verified badges and claim state. Edit this file only; scripts/export-directory.mjs syncs flags into data/directory-index.json. Never hand-patch directory-index.json badge flags.",
     "kinds": {
       "featured": "Paid or comped placement. Badge shows only while starts_at <= today <= expires_at (UTC dates).",
-      "sponsored": "Paid placement, same expiry rule as featured. Rendering/pinning not yet implemented site-wide; do not sell as rendered until it is.",
+      "sponsored": "Paid placement, same expiry rule as featured. Renders Sponsored badge (homepage, directory, tool page, SSR) and pins above Featured in homepage/directory strips while unexpired.",
       "verified": "Badge shows only while unexpired AND claimed is true AND all five checks carry dates. Paying never buys the badge.",
       "claim": "State-only entry for a claimed page with no placement. Never renders a badge."
     },

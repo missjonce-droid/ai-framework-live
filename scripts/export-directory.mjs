@@ -21,6 +21,11 @@ const entries=records.map(r=>{
 });
 // Badge truth: placements.json is the only source; sync flags so a
 // catalog export can never silently erase Featured/Sponsored/Verified.
+// Legacy editorial 'Featured' category retired (Fix #2b): Featured is a
+// paid placement (placements.json), not a category. Recategorize the five
+// editorial tools so a catalog export cannot resurrect /category/featured.
+const CATEGORY_OVERRIDES={comfyui:'Image Generation','hugging-face':'Development',notebooklm:'Productivity',runway:'Video & Animation',veo:'Video Generation'};
+for(const e of entries){const o=CATEGORY_OVERRIDES[e.slug];if(o){e.category=o;e.categories=[o,...e.categories.filter(c=>c!=='Featured'&&c!==o)];}}
 const placements=JSON.parse(fs.readFileSync(path.join(root,'data/placements.json'),'utf8')).placements||[];
 applyPlacements(entries,placements);
 const categories=[...new Set(entries.flatMap(r=>r.categories))].sort();

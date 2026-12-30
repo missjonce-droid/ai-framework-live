@@ -730,6 +730,11 @@
       var today = new Date().toISOString().slice(0, 10);
       return e.featured_until >= today && (!e.featured_from || e.featured_from <= today);
     }
+    function isSponsored(e) {
+      if (!e || !e.sponsored || !e.sponsored_until) return false;
+      var today = new Date().toISOString().slice(0, 10);
+      return e.sponsored_until >= today && (!e.sponsored_from || e.sponsored_from <= today);
+    }
 
     function render(e) {
       if (settled) return;
@@ -766,6 +771,10 @@
       box.appendChild(top);
       box.appendChild(el("h1", null, e.name || slug));
 
+      if (isSponsored(e)) {
+        box.appendChild(el("span", "af-featured", "Sponsored"));
+        box.appendChild(el("br"));
+      }
       if (isFeatured(e)) {
         box.appendChild(el("span", "af-featured", "\u2605 Featured"));
         box.appendChild(el("br"));

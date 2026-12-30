@@ -178,6 +178,14 @@ const tools = publicResources.filter(
     !resource.resource_type || resource.resource_type === "tool",
 );
 
+// Legacy editorial 'Featured' category retired (Fix #2b): Featured is a
+// paid placement, not a category. Recategorize before grouping so the
+// generator cannot resurrect /category/featured.
+const CATEGORY_OVERRIDES = { comfyui: "Image Generation", "hugging-face": "Development", notebooklm: "Productivity", runway: "Video & Animation", veo: "Video Generation" };
+for (const r of publicResources) {
+  if (CATEGORY_OVERRIDES[r.slug]) r.primary_category = CATEGORY_OVERRIDES[r.slug];
+  else if (r.primary_category === "Featured") r.primary_category = "AI Tools";
+}
 const categories = new Map();
 for (const tool of tools) {
   if (!tool.primary_category) continue;

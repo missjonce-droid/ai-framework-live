@@ -11,6 +11,11 @@
 # Do not proxy /tutorials (or any existing directory) to its index.html: the
 # automatic index.html -> directory redirect can feed back into that proxy.
 
+# Legacy editorial Featured category retired (Fix #2b): Featured is a paid
+# placement now; send the old category URL to the directory featured strip.
+/category/featured   /directory/            301
+/category/featured/  /directory/            301
+
 # Aliases for the two standalone tools, which ship under shorter filenames.
 # /promptlab is served automatically from promptlab.html (no self-rewrite).
 
