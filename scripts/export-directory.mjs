@@ -26,6 +26,24 @@ const entries=records.map(r=>{
 // editorial tools so a catalog export cannot resurrect /category/featured.
 const CATEGORY_OVERRIDES={comfyui:'Image Generation','hugging-face':'Development',notebooklm:'Productivity',runway:'Video & Animation',veo:'Video Generation'};
 for(const e of entries){const o=CATEGORY_OVERRIDES[e.slug];if(o){e.category=o;e.categories=[o,...e.categories.filter(c=>c!=='Featured'&&c!==o)];}}
+// Stepthrough import (CC BY 4.0, attribution in site footer): tools not in
+// the app bundle live in data/stepthrough-import.json and merge here so a
+// catalog export can never silently erase them. Bundle entries win on slug.
+try{
+ const imported=JSON.parse(fs.readFileSync(path.join(root,'data/stepthrough-import.json'),'utf8')).entries||[];
+ for(const e of imported){
+  if(seen.has(e.slug))continue;
+  if(!/^[a-z0-9-]+$/.test(e.slug))throw new Error('Invalid import slug: '+e.slug);
+  seen.add(e.slug);
+  entries.push({slug:e.slug,name:e.name,description:e.description||'',category:e.category||'Other',categories:e.categories||[e.category||'Other'],tags:e.tags||[],kind:'tool',path:`/tool/${e.slug}`,pricing:e.pricing||'unknown',affiliate:false,audience:'People working on '+(e.tags||[]).slice(0,3).map(t=>t.replace(/-/g,' ')).join(', ')+'.'});
+ }
+}catch(err){if(err.code!=='ENOENT')throw err;}
+// Preserve enriched fields (audience/comparison/description_status) already
+// in the published index; the bundle does not carry them.
+try{
+ const prior=new Map((JSON.parse(fs.readFileSync(path.join(root,'data/directory-index.json'),'utf8')).entries||[]).map(e=>[e.slug,e]));
+ for(const e of entries){const p=prior.get(e.slug);if(!p)continue;for(const k of ['audience','comparison','description_status'])if(p[k]&&!e[k])e[k]=p[k];}
+}catch(err){if(err.code!=='ENOENT')throw err;}
 const placements=JSON.parse(fs.readFileSync(path.join(root,'data/placements.json'),'utf8')).placements||[];
 applyPlacements(entries,placements);
 const categories=[...new Set(entries.flatMap(r=>r.categories))].sort();

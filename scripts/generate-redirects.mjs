@@ -90,29 +90,72 @@ function buildGoMap(records) {
   return map;
 }
 
-const REDIRECTS = `# GENERATED FILE - do not edit by hand.
-# Regenerate with: node scripts/generate-redirects.mjs
-# Outbound /go/<slug> redirects live in data/go-map.json (served by
-# functions/go/[slug].js) because Pages caps static rules at 2,000.
+const REDIRECTS = `# Cloudflare Pages redirects for AI Framework.
+#
+# GENERATED FILE - edit scripts/generate-redirects.mjs and re-run
+#   node scripts/generate-redirects.mjs
+#
+# Pages Functions under functions/api handle /api/* directly.
+# Static files are served by Pages; these rules provide URL aliases and
+# rewrites for paths that do not have a corresponding file.
 
-# Legacy hostnames
-http://ai-framework.com/*        https://ai-framework.io/:splat        301!
-https://www.ai-framework.io/*    https://ai-framework.io/:splat        301!
-http://ai-framework.io/*         https://ai-framework.io/:splat        301!
+# Directory index pages use Cloudflare Pages automatic clean-URL routing.
+# Do not proxy /tutorials (or any existing directory) to its index.html: the
+# automatic index.html -> directory redirect can feed back into that proxy.
 
-# Legacy/vanity paths
-/cv        /build-my-framework/        301
-/build     /build-my-framework/        301
+# Legacy editorial Featured category retired (Fix #2b): Featured is a paid
+# placement now; send the old category URL to the directory featured strip.
+/category/featured   /directory/            301
+/category/featured/  /directory/            301
 
-# Dynamic routes handled by the app shell
+# Aliases for the two standalone tools, which ship under shorter filenames.
+# /promptlab is served automatically from promptlab.html (no self-rewrite).
+
+# P0 consolidation (Dec 15, 2026): retire stale directory + dead routes
+/pricing             /#pricing                     301
+/pricing/            /#pricing                     301
+/browse              /directory/                   301
+/browse/             /directory/                   301
+/submit              /advertise/                   301
+/contact             /advertise/                   301
+/vault               /playbooks/#vault             301
+/vault/              /playbooks/#vault             301
+/prompt-alchemy      /promptlab                    301
+/prompt-alchemy/     /promptlab                    301
+/prompt-lab            /promptlab                            302
+/prompt-lab/           /promptlab                            302
+/prompt-lab.html       /promptlab                            302
+/receipt               /receipt.html                         200
+/the-receipt           /receipt.html                         200
+/the-receipt/          /receipt.html                         200
+/the-receipt.html      /receipt.html                         200
+/news                  /news.html                            200
+# Static client-side route aliases rewrite to app.html, the SPA shell,
+# because index.html is a static homepage and carries neither #root nor the
+# bundle, so the router cannot start there.
+/alternatives          /app.html                             200
+/tree                  /app.html                             200
+
+# Outbound links for every resource in the directory, generated from the
+# affiliate_url / website_url fields. 302 rather than 301 so a destination
+# can be corrected without a cached permanent redirect getting in the way.
+
+# Dynamic routes must follow static routes in Cloudflare Pages.
 /alternatives/*        /app.html                             200
-# /tool/<slug> is served by functions/tool/[slug].js (static shells pass through,
-# imported tools fall back to the SPA shell at the original URL).
 `;
 
 function main() {
   const records = getBundleRecords();
   const map = buildGoMap(records);
+  // Stepthrough import (CC BY 4.0): outbound links for imported tools not
+  // in the app bundle; bundle destinations win on slug collision.
+  try {
+    const imported = JSON.parse(fs.readFileSync(path.join(rootDir, "data/stepthrough-import.json"), "utf8")).entries || [];
+    for (const e of imported) {
+      const dest = normalizedDestination(e.website_url);
+      if (e.slug && dest && !map[e.slug]) map[e.slug] = dest;
+    }
+  } catch (err) { if (err.code !== "ENOENT") throw err; }
   fs.writeFileSync(path.join(rootDir, "data/go-map.json"), JSON.stringify(map) + "\n");
   fs.writeFileSync(path.join(rootDir, "_redirects"), REDIRECTS);
   console.log(`go-map entries: ${Object.keys(map).length}`);
