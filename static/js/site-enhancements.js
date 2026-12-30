@@ -888,11 +888,9 @@
       var h1 = document.querySelector("main h1, #af-tool-fallback h1, h1");
       if (!h1 || /tool not found/i.test(h1.textContent || "")) return false;
       var name = (h1.textContent || slug).trim();
-      var mail = "mailto:hello@ai-framework.io?subject=" +
-        encodeURIComponent("Claim this page — " + name) +
-        "&body=" + encodeURIComponent(
-          "Tool: " + name + "\nPage: https://ai-framework.io/tool/" + slug +
-          "\nYour website:\nYour role:\nPlease send from your company email so we can confirm it's really you.\n");
+      var mail = "/advertise/?type=claim&tool=" + encodeURIComponent(name) +
+        "&page=" + encodeURIComponent("https://ai-framework.io/tool/" + slug + "/") +
+        "&source=tool-page#claim";
       var s = document.createElement("section");
       s.id = "af-verified";
       s.setAttribute("aria-label", "Claim and Verified");
