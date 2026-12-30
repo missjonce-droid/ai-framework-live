@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "_schema": {
+    "purpose": "Single source of truth for Featured/Sponsored/Verified badges and claim state. Edit this file only; scripts/export-directory.mjs syncs flags into data/directory-index.json. Never hand-patch directory-index.json badge flags.",
+    "kinds": {
+      "featured": "Paid or comped placement. Badge shows only while starts_at <= today <= expires_at (UTC dates).",
+      "sponsored": "Paid placement, same expiry rule as featured. Rendering/pinning not yet implemented site-wide; do not sell as rendered until it is.",
+      "verified": "Badge shows only while unexpired AND claimed is true AND all five checks carry dates. Paying never buys the badge.",
+      "claim": "State-only entry for a claimed page with no placement. Never renders a badge."
+    },
+    "fields": {
+      "slug": "Directory slug, must exist in data/directory-index.json (exporter fails loudly otherwise).",
+      "kind": "featured | sponsored | verified | claim",
+      "starts_at": "YYYY-MM-DD (UTC), required for badge kinds.",
+      "expires_at": "YYYY-MM-DD (UTC), required for badge kinds. Missing expiry = no badge, ever.",
+      "source": "comp | paid | editorial — how the placement came to exist.",
+      "claimed": "true only after a claim is approved (owner confirmed via company-domain email).",
+      "checks": "Verified only: {owner_confirmed, price_current, link_works, description_accurate, support_contact}, each a YYYY-MM-DD date the check passed."
+    },
+    "manual_steps": {
+      "claim_approved": "Set claimed:true on the tool's entry, or add {slug, kind:'claim', claimed:true} if it has no placement. Commit + deploy; claim box updates from this file.",
+      "payment_or_renewal": "Add/update the featured/sponsored/verified entry with source:'paid', real starts_at/expires_at. Run node scripts/export-directory.mjs and commit both files.",
+      "verified_checks_pass": "Add kind:'verified' entry with claimed:true and all five check dates; expires_at = last check + 90 days.",
+      "expiry": "Nothing to do: badges drop automatically after expires_at. Renewal = extend expires_at before that date."
+    }
+  },
+  "placements": [
+    {"slug": "notfair", "kind": "featured", "starts_at": "2026-12-15", "expires_at": "2027-01-14", "source": "comp", "claimed": false},
+    {"slug": "jynno", "kind": "featured", "starts_at": "2026-12-15", "expires_at": "2027-01-14", "source": "comp", "claimed": false},
+    {"slug": "watermarkremovervideo", "kind": "featured", "starts_at": "2026-12-15", "expires_at": "2027-01-14", "source": "comp", "claimed": false},
+    {"slug": "forme", "kind": "featured", "starts_at": "2026-12-15", "expires_at": "2027-01-14", "source": "comp", "claimed": false},
+    {"slug": "orima", "kind": "featured", "starts_at": "2026-12-15", "expires_at": "2027-01-14", "source": "comp", "claimed": false},
+    {"slug": "fluxwriter", "kind": "featured", "starts_at": "2026-12-15", "expires_at": "2027-01-14", "source": "comp", "claimed": false}
+  ]
+}

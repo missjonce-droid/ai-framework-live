@@ -1007,7 +1007,7 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Clash Display","Satoshi",sans-serif;fo
       fetch("/data/directory-index.json").then(function (r) { return r.json(); }).then(function (index) {
         var entries = (index && (index.entries || index.tools)) || [];
         var featured = entries.filter(function (e) {
-          return e && e.featured && (!e.featured_until || e.featured_until >= today);
+          return e && e.featured && e.featured_until && e.featured_until >= today && (!e.featured_from || e.featured_from <= today);
         });
         if (!featured.length) return;
         featured.forEach(function (e) {

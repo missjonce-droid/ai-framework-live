@@ -807,7 +807,7 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
           el.textContent = Number(count).toLocaleString("en-US");
         });
         var featured = entries.filter(function (e) {
-          return e && e.featured && (!e.featured_until || e.featured_until >= today);
+          return e && e.featured && e.featured_until && e.featured_until >= today && (!e.featured_from || e.featured_from <= today);
         });
         var wrap = document.getElementById("af-home-featured");
         var list = document.getElementById("af-home-featured-list");
