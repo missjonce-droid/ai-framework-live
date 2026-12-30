@@ -171,7 +171,7 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Clash Display","Satoshi",sans-serif;fo
         <li>Plain description, pricing label, link to your site</li>
         <li>We verify details against your site before it goes live</li>
       </ul>
-      <a class="cta ghost" href="mailto:hello@ai-framework.io?subject=Tool%20submission%20%E2%80%94%20%5Btool%20name%5D&amp;body=Tool%20name%3A%0AWebsite%3A%0ACategory%3A%0ADescription%3A%0APricing%20(free%20%2F%20freemium%20%2F%20paid)%3A%0A">Submit your tool — free</a>
+      <a class="cta ghost" href="#claim" data-claim-type="submit">Submit your tool — free</a>
     </section>
 
     <section class="card featured" aria-label="Featured placement">
@@ -207,9 +207,55 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Clash Display","Satoshi",sans-serif;fo
     <p>Verified is $99 for 90 days. Claim free first. If we can't verify your page, full refund. Otherwise refundable within 24 days minus 10%. Paying never buys the badge — checks must pass.</p>
     <p class="price">$99 <small>/ 90 days</small></p>
     <a class="cta" href="https://buy.stripe.com/8x23cvgir1nDcX2cgl0Jq06">Get Verified — $99</a>
-    <a class="cta ghost" href="mailto:hello@ai-framework.io?subject=Claim%20my%20page&amp;body=Tool%20name%3A%0APage%20URL%3A%0AYour%20website%3A%0A">Claim your page — free</a>
+    <a class="cta ghost" href="#claim" data-claim-type="claim">Claim your page — free</a>
   </section>
 
+
+  <section id="claim" aria-label="Claim or submit your tool" style="background:#0A0A0A;color:#F4F1EA;border:1px solid #C9A25E;padding:24px;margin:28px 0">
+    <p style="color:#C9A25E;letter-spacing:.14em;font-size:12px;margin:0 0 8px">CLAIM FREE — NO EMAIL CLIENT NEEDED</p>
+    <h2 style="margin:0 0 8px">Claim your page, or submit your tool</h2>
+    <p>Claiming is free and stays free. A person reviews every claim — sending from your company domain speeds up owner confirmation. You'll get a reference number here and by email.</p>
+    <form id="af-claim-form" novalidate style="display:grid;gap:14px;margin-top:18px">
+      <div>
+        <label for="af-claim-type" style="display:block;font-weight:700;margin-bottom:6px">What are you doing?</label>
+        <select id="af-claim-type" name="type" required style="width:100%;padding:12px;background:#111;color:#F4F1EA;border:1px solid rgba(244,241,234,.4);font:inherit">
+          <option value="claim">Claim my existing page</option>
+          <option value="submit">Submit a new tool</option>
+        </select>
+      </div>
+      <div>
+        <label for="af-claim-tool" style="display:block;font-weight:700;margin-bottom:6px">Tool name</label>
+        <input id="af-claim-tool" name="tool_name" type="text" required maxlength="120" autocomplete="organization" style="width:100%;padding:12px;background:#111;color:#F4F1EA;border:1px solid rgba(244,241,234,.4);font:inherit">
+      </div>
+      <div>
+        <label for="af-claim-page" style="display:block;font-weight:700;margin-bottom:6px">Your AI Framework page URL <span style="font-weight:400;color:#A8A294">(if listed)</span></label>
+        <input id="af-claim-page" name="page_url" type="url" inputmode="url" placeholder="https://ai-framework.io/tool/your-tool/" style="width:100%;padding:12px;background:#111;color:#F4F1EA;border:1px solid rgba(244,241,234,.4);font:inherit">
+      </div>
+      <div>
+        <label for="af-claim-site" style="display:block;font-weight:700;margin-bottom:6px">Tool website</label>
+        <input id="af-claim-site" name="website_url" type="url" inputmode="url" required placeholder="https://yourtool.com" style="width:100%;padding:12px;background:#111;color:#F4F1EA;border:1px solid rgba(244,241,234,.4);font:inherit">
+      </div>
+      <div>
+        <label for="af-claim-role" style="display:block;font-weight:700;margin-bottom:6px">Your role</label>
+        <input id="af-claim-role" name="role" type="text" required maxlength="80" autocomplete="organization-title" placeholder="Founder, marketing lead, developer…" style="width:100%;padding:12px;background:#111;color:#F4F1EA;border:1px solid rgba(244,241,234,.4);font:inherit">
+      </div>
+      <div>
+        <label for="af-claim-email" style="display:block;font-weight:700;margin-bottom:6px">Work email</label>
+        <input id="af-claim-email" name="email" type="email" required autocomplete="email" placeholder="you@yourtool.com" style="width:100%;padding:12px;background:#111;color:#F4F1EA;border:1px solid rgba(244,241,234,.4);font:inherit">
+      </div>
+      <div>
+        <label for="af-claim-notes" style="display:block;font-weight:700;margin-bottom:6px">Anything we should fix or know? <span style="font-weight:400;color:#A8A294">(optional)</span></label>
+        <textarea id="af-claim-notes" name="notes" maxlength="1000" rows="4" style="width:100%;padding:12px;background:#111;color:#F4F1EA;border:1px solid rgba(244,241,234,.4);font:inherit"></textarea>
+      </div>
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+        <label for="af-claim-website">Website</label>
+        <input id="af-claim-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button id="af-claim-submit" type="submit" class="cta" style="border:0;cursor:pointer;font:inherit">Send claim — free</button>
+      <p id="af-claim-status" role="status" aria-live="polite" style="margin:0"></p>
+      <p style="margin:0;font-size:14px;color:#A8A294">Prefer email? <a href="mailto:hello@ai-framework.io">hello@ai-framework.io</a> — a person reads it.</p>
+    </form>
+  </section>
 
   <h2>Show your listing</h2>
   <p>Listed tools get a free badge for their own site. It links back to your tool page, so your visitors land on your facts. Verified tools get the Verified badge — only after the five checks pass.</p>
@@ -221,7 +267,7 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Clash Display","Satoshi",sans-serif;fo
 
   <h2>How it works</h2>
   <div class="steps">
-    <div class="step"><b>1. Submit free</b><p>Email us your tool. We check it against your site and write the listing.</p></div>
+    <div class="step"><b>1. Submit free</b><p>Use the claim form above. We check your tool against your site and write the listing.</p></div>
     <div class="step"><b>2. Listing goes live</b><p>We email you the link when it's in the directory.</p></div>
     <div class="step"><b>3. Upgrade anytime</b><p>Pay for Featured or Sponsored and placement runs 30 days from payment.</p></div>
   </div>
@@ -259,6 +305,70 @@ h1,h2,h3,h4,.brand,.wordmark{font-family:"Clash Display","Satoshi",sans-serif;fo
   <div class="af-footer-legal"><span>&copy; <span id="year">2026</span> AI Framework LLC</span><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:hello@ai-framework.io">hello@ai-framework.io</a><span>Some links may earn us a commission.</span></div>
 </footer>
 <script>(function(){var t=document.getElementById("navToggle"),n=document.getElementById("navLinks");if(t&&n){t.addEventListener("click",function(){var o=n.classList.toggle("open");t.setAttribute("aria-expanded",o?"true":"false");t.setAttribute("aria-label",o?"Close menu":"Open menu");});}})();</script>
+<script>
+(function () {
+  var form = document.getElementById("af-claim-form");
+  if (!form) return;
+  var status = document.getElementById("af-claim-status");
+  var button = document.getElementById("af-claim-submit");
+  var params = new URLSearchParams(window.location.search);
+  function set(id, value) {
+    var el = document.getElementById(id);
+    if (el && value) el.value = value;
+  }
+  var type = params.get("type");
+  if (type === "claim" || type === "submit") set("af-claim-type", type);
+  set("af-claim-tool", params.get("tool"));
+  set("af-claim-page", params.get("page"));
+  document.querySelectorAll("[data-claim-type]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      set("af-claim-type", a.getAttribute("data-claim-type"));
+    });
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var data = {
+      type: document.getElementById("af-claim-type").value,
+      tool_name: document.getElementById("af-claim-tool").value.trim(),
+      page_url: document.getElementById("af-claim-page").value.trim(),
+      website_url: document.getElementById("af-claim-site").value.trim(),
+      role: document.getElementById("af-claim-role").value.trim(),
+      email: document.getElementById("af-claim-email").value.trim(),
+      notes: document.getElementById("af-claim-notes").value.trim(),
+      website: document.getElementById("af-claim-website").value,
+      source: params.get("source") || "advertise",
+      utm_source: params.get("utm_source") || "",
+      utm_medium: params.get("utm_medium") || "",
+      utm_campaign: params.get("utm_campaign") || ""
+    };
+    button.disabled = true;
+    status.textContent = "Sending…";
+    fetch("/api/v1/claim", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        return { ok: res.ok, body: body };
+      });
+    }).then(function (r) {
+      if (r.ok && r.body.ok) {
+        status.textContent = r.body.reference
+          ? "Received. Your reference is " + r.body.reference + ". A person will review it and email you — replying from your company domain speeds up owner confirmation."
+          : "Received. A person will review it and email you.";
+        form.reset();
+      } else {
+        status.textContent = (r.body.error || "Something went wrong.") +
+          " You can also email hello@ai-framework.io.";
+      }
+    }).catch(function () {
+      status.textContent = "Could not send. Check your connection, or email hello@ai-framework.io.";
+    }).finally(function () {
+      button.disabled = false;
+    });
+  });
+})();
+</script>
 <script src="/static/js/af-auth.js" defer></script>
 </body>
 </html>

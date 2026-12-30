@@ -151,7 +151,7 @@ function renderToolBody(slug, entry, official) {
 <p><a class="af-ssr-visit" href="/go/${esc(slug)}" rel="noopener${entry.affiliate ? " sponsored" : ""}">Visit ${esc(entry.name)}</a>${host ? `<span class="af-ssr-official">Official site: ${esc(host)}</span>` : ""}</p>
 ${entry.affiliate ? `<p class="af-ssr-affiliate">Affiliate link: AI Framework may earn a commission if you buy through the Visit link, at no extra cost to you.</p>` : ""}
 ${tagList}
-<div class="af-ssr-claim">Own ${esc(entry.name)}? <a href="/tool/${esc(slug)}#claim">Claim this page free</a> — kind of like Google Business, for AI tools. Verified is $99 for 90 days; paying never buys the badge, the checks must pass.</div>
+<div class="af-ssr-claim">Own ${esc(entry.name)}? <a href="/advertise/?type=claim&amp;tool=${encodeURIComponent(entry.name)}&amp;page=${encodeURIComponent(`https://ai-framework.io/tool/${slug}/`)}&amp;source=tool-page#claim">Claim this page free</a> — kind of like Google Business, for AI tools. Verified is $99 for 90 days; paying never buys the badge, the checks must pass.</div>
 <p class="af-ssr-more">Browse more ${catLinks} tools, or <a href="/find/?q=${encodeURIComponent(entry.name)}">find alternatives in the finder</a>.</p>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </main>`;
