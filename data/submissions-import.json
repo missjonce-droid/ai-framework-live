@@ -1,0 +1,182 @@
+{
+ "schemaVersion": 1,
+ "source": "Vendor submissions via hello@ai-framework.io",
+ "imported": "2026-12-30",
+ "note": "Original descriptions. Websites verified live 2026-12-30; pricing from vendor submission/site where stated, unknown otherwise.",
+ "count": 8,
+ "entries": [
+  {
+   "slug": "4-0-labs",
+   "name": "4.0 Labs",
+   "description": "Family homework and study app with a due-date calendar and optional AI tools that turn class notes into flashcards and practice quizzes.",
+   "category": "Education",
+   "categories": [
+    "Education",
+    "Productivity"
+   ],
+   "tags": [
+    "homework",
+    "study",
+    "flashcards",
+    "families"
+   ],
+   "pricing": "paid",
+   "website_url": "https://www.fourpointolabs.com/",
+   "kind": "tool",
+   "path": "/tool/4-0-labs",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "ubun-one",
+   "name": "UBUN.ONE",
+   "description": "AI self-reflection web app in English and German that responds to written or spoken entries with a short question or thought instead of ready-made advice.",
+   "category": "AI Chatbots / LLMs",
+   "categories": [
+    "AI Chatbots / LLMs",
+    "Lifestyle"
+   ],
+   "tags": [
+    "self-reflection",
+    "journaling",
+    "chatbot"
+   ],
+   "pricing": "freemium",
+   "website_url": "https://info.en.ubun.one/",
+   "kind": "tool",
+   "path": "/tool/ubun-one",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "nestreal",
+   "name": "NestReal",
+   "description": "Real estate assistant that turns property details into listing descriptions and marketing material, then drafts replies to interested buyers.",
+   "category": "Real Estate",
+   "categories": [
+    "Real Estate",
+    "Marketing",
+    "Text & Writing"
+   ],
+   "tags": [
+    "real-estate",
+    "listings",
+    "marketing"
+   ],
+   "pricing": "paid",
+   "website_url": "https://nestreal.ai",
+   "kind": "tool",
+   "path": "/tool/nestreal",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "openorion",
+   "name": "OpenOrion",
+   "description": "Free MIT-licensed Windows desktop AI assistant with voice or text control, file organization, coding help, web research, and local model support via Ollama or llama.cpp.",
+   "category": "Automation & Agents",
+   "categories": [
+    "Automation & Agents",
+    "Productivity"
+   ],
+   "tags": [
+    "desktop-assistant",
+    "windows",
+    "local-models",
+    "open-source"
+   ],
+   "pricing": "free",
+   "website_url": "https://github.com/joakxx7/OpenOrion",
+   "kind": "tool",
+   "path": "/tool/openorion",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "shirtiya",
+   "name": "Shirtiya",
+   "description": "Custom shirt and hoodie design and printing service for groups with an idea but no finished artwork, with no minimum order.",
+   "category": "Fashion",
+   "categories": [
+    "Fashion",
+    "Design",
+    "AI for Physical Products"
+   ],
+   "tags": [
+    "custom-shirts",
+    "apparel",
+    "print-on-demand"
+   ],
+   "pricing": "paid",
+   "website_url": "https://shirtiya.com/",
+   "kind": "tool",
+   "path": "/tool/shirtiya",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "mljar-studio",
+   "name": "MLJAR Studio",
+   "description": "Desktop AI data analyst that answers questions about spreadsheets and databases with visible SQL and Python, then turns findings into reports and slide decks.",
+   "category": "Data & Analytics",
+   "categories": [
+    "Data & Analytics",
+    "Development"
+   ],
+   "tags": [
+    "data-analysis",
+    "notebooks",
+    "sql",
+    "reports"
+   ],
+   "pricing": "freemium",
+   "website_url": "https://mljar.com",
+   "kind": "tool",
+   "path": "/tool/mljar-studio",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "happy-wan-ai",
+   "name": "Happy Wan AI by Opencreati",
+   "description": "AI video generator that creates clips from camera-movement descriptions or visual references.",
+   "category": "Video Generation",
+   "categories": [
+    "Video Generation",
+    "Video & Animation"
+   ],
+   "tags": [
+    "video-generation",
+    "camera-movement"
+   ],
+   "pricing": "unknown",
+   "website_url": "https://opencreati.com/model/happy-wan",
+   "kind": "tool",
+   "path": "/tool/happy-wan-ai",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "muse-art-ai",
+   "name": "Muse Art AI",
+   "description": "All-in-one AI image and video studio that turns social trends into content using multiple leading models in one place.",
+   "category": "Creative Media",
+   "categories": [
+    "Creative Media",
+    "Image Generation",
+    "Video Generation"
+   ],
+   "tags": [
+    "image-generation",
+    "video",
+    "social-content"
+   ],
+   "pricing": "unknown",
+   "website_url": "https://www.museartai.com/",
+   "kind": "tool",
+   "path": "/tool/muse-art-ai",
+   "affiliate": false,
+   "source": "submission"
+  }
+ ]
+}
