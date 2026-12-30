@@ -2,12 +2,13 @@
    AI Framework — Billing UI (Phase 5, Step B)
    Pricing buttons become real Checkout buttons ONLY when
    /api/v1/me reports billing_ready. Otherwise they stay as
-   "Notify me" mailto links. No fake checkout, ever.
+   Stripe payment links. No fake checkout, ever.
    ============================================================ */
 (function () {
   "use strict";
 
   var PLAN_PRICES = { pro: "29", business: "99", agency: "299" };
+  var PLAN_LINKS = { pro: "https://buy.stripe.com/14A9ATeajaYdbSY1BH0Jq0i", business: "https://buy.stripe.com/3cI14naY71nD8GMgwB0Jq0h", agency: "https://buy.stripe.com/aFa6oH5DN8Q53msgwB0Jq0g" };
 
   function startCheckout(plan, btn) {
     var original = btn.textContent;
@@ -60,7 +61,7 @@
       if (!auth.billing_ready) {
         document.querySelectorAll("[data-plan-checkout]").forEach(function (btn) {
           var plan = btn.getAttribute("data-plan-checkout");
-          btn.setAttribute("href", "mailto:hello@ai-framework.io?subject=" + encodeURIComponent(plan + " plan $" + (PLAN_PRICES[plan] || "") + "/mo"));
+          btn.setAttribute("href", PLAN_LINKS[plan] || "#pricing");
         });
         return;
       }
