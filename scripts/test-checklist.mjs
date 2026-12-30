@@ -1,0 +1,23 @@
+import { readFileSync, existsSync } from 'node:fs';
+let pass=0, fail=0;
+const ok=(c,m)=>{c?pass++:fail++; console.log((c?'PASS ':'FAIL ')+m)};
+const page=existsSync('checklist/index.html')?readFileSync('checklist/index.html','utf8'):'';
+ok(page.length>0,'checklist page exists');
+for(const t of ['Owner confirmed','Price current','Link works','Description accurate','Support contact real'])
+  ok(page.includes(t),'check present: '+t);
+ok(page.includes('Red flags'),'red flags section');
+ok(page.includes('If a check fails'),'failure guidance');
+ok(page.includes('/receipt/'),'CTA to AI Receipt');
+ok(page.includes('/advertise/#claim'),'CTA to claim');
+ok(page.includes('Paying never buys the badge'),'honest badge copy');
+ok(page.includes('/api/v1/subscribe'),'subscribe endpoint wired');
+ok(page.includes('"checklist"'),'source=checklist');
+ok(page.includes('name="website"'),'honeypot present');
+ok(page.includes('aria-live'),'confirmation state aria-live');
+ok(!/email(ed)? (you )?(a )?pdf/i.test(page),'no promised emailed PDF');
+ok(page.includes('@media print'),'print styles');
+const home=readFileSync('index.html','utf8');
+ok(home.includes('/checklist/'),'homepage links checklist');
+ok(home.includes('Check-Before-You-Pay checklist'),'homepage offers checklist');
+console.log(`\n${pass} pass, ${fail} fail`);
+process.exit(fail?1:0);
