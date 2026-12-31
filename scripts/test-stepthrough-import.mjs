@@ -25,7 +25,8 @@ for (const name of ['QuillBot', 'Figma', 'Buffer', 'Manychat', 'Capsule CRM', 'J
 }
 for (const f of ['index.html', 'directory/index.html', 'advertise/index.html']) {
   const html = fs.readFileSync(f, 'utf8');
-  ok(html.includes('https://ynteractive.com/') && html.includes('CC BY 4.0'), `${f} attribution`);
+  ok(html.includes('Thanks to our data partners: <a href="https://ynteractive.com/">Stepthrough by Ynteractive</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adapted)'), `${f} attribution wording/link/license/adapted`);
+  ok(!html.includes('Directory data: <a href="https://ynteractive.com/">'), `${f} old attribution wording removed`);
   ok(!html.includes('rel="nofollow" href="https://ynteractive.com/"') && !html.includes('href="https://ynteractive.com/" rel="nofollow"'), `${f} attribution followed`);
   ok(html.includes(idx.count.toLocaleString('en-US')), `${f} count updated`);
 }
