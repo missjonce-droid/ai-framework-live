@@ -1,4 +1,4 @@
-// Builds /adult/ — Adult / 18+ tools organized by subcategory with
+// Builds /adult/ — Adult / 18+ tools grouped by subcategory with
 // filter chips + search. Not linked from homepage/main nav by design.
 // Re-run after risque import updates: node scripts/build-adult.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -40,14 +40,20 @@ ${g.tools.map(t => `<article class="card" data-group="${g.id}" data-pricing="${e
 
 const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Adult / 18+ AI Tools by Category | AI Framework</title>
-<meta name="description" content="${total} adults-only AI tools organized by category: companion, image/video, chat/roleplay, writing/audio. 18+ only. Check pricing, age rules, and content limits before you pay.">
+<meta name="description" content="${total} adults-only AI tools across companion, image/video, chat/roleplay, writing/audio. 18+ only. Check pricing, age rules, and content limits before you pay.">
 <meta name="rating" content="adult">
 <link rel="canonical" href="https://ai-framework.io/adult/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0A0A0A;color:#F4F1EA;font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
 .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
 a{color:#C9A25E}.eyebrow{color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-h1{font-size:clamp(32px,7vw,52px);line-height:1.02;margin:10px 0}
+h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(36px,7.5vw,58px);font-weight:800;line-height:1.02;margin:10px 0}
+h1 em{font-style:normal;color:#C9A25E}
+h2{font-size:clamp(24px,4vw,32px);font-weight:800;margin:34px 0 4px}
 .sub{color:#A8A294;font-size:17px;max-width:720px}
 .age{border:1px solid #C9A25E;padding:14px 18px;margin:22px 0;background:#141311}
 .controls{position:sticky;top:0;background:#0A0A0A;padding:14px 0;z-index:5;border-bottom:1px solid rgba(244,241,234,.18)}
@@ -67,7 +73,7 @@ input[type=search]{flex:1;min-width:200px}
 .muted{color:#A8A294;font-size:14px}.hidden{display:none!important}
 </style></head><body><main class="wrap">
 <p class="eyebrow"><a href="/" style="text-decoration:none">AI Framework</a> · Adult / 18+</p>
-<h1>Adult AI tools, organized.</h1>
+<h1>Adult AI tools, <em>after dark.</em></h1>
 <p class="sub">${total} adults-only tools sorted by what they do — no endless scroll. Pick a category, search, or filter by pricing. Every tool has its own page.</p>
 <div class="age"><strong>18+ adults only.</strong> Listings here are for fictional-adult use. Check each official site for current pricing, age rules, and content limits before paying. Inclusion is not an endorsement.</div>
 <div class="controls">
