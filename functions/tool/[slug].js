@@ -104,6 +104,17 @@ async function lookupOfficial(env, request, slug) {
 function catSlug(c) {
   return String(c || "").toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
+// Categories without a /category/<slug>/ page link to their real home instead
+// of a dead category URL (Adult lives at /adult/, the rest at the directory).
+function catHref(c) {
+  const map = {
+    "Adult / 18+": "/adult/",
+    "Education (Expanded)": "/category/education/",
+    "Other": "/directory/",
+    "Underground / TikTok-Viral AI": "/directory/",
+  };
+  return map[c] || `/category/${catSlug(c)}/`;
+}
 function pricingLabel(pricing) {
   const map = { free: "Free", freemium: "Freemium", paid: "Paid" };
   return map[String(pricing || "").toLowerCase()] || "Pricing not listed";
@@ -154,7 +165,7 @@ function renderToolBody(slug, entry, official, badges) {
     ld.offers = { "@type": "Offer", price: "0", priceCurrency: "USD" };
   }
   const catLinks = cats.map((c) =>
-    `<a href="/category/${catSlug(c)}">${esc(c)}</a>`).join(" · ");
+    `<a href="${catHref(c)}">${esc(c)}</a>`).join(" · ");
   const tagList = tags.length
     ? `<p class="af-ssr-tags">${tags.map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : "";
   return `<main class="af-ssr-tool">

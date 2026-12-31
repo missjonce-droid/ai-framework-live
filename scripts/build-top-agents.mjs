@@ -165,7 +165,7 @@ h1{font-size:clamp(34px,8vw,56px);line-height:1.02;margin:10px 0}
 </style></head><body><main class="wrap">
 <p class="eyebrow"><a href="/" style="text-decoration:none">AI Framework</a> · Top 300 AI Agents</p>
 <h1>Top 300 AI agents. All roles. All tasks.</h1>
-<p class="sub">We indexed 11,800+ AI tools so you don't have to. This is the agent shortlist: 300 tools across 10 roles, every one linked to its own page. Find it. Check it before you pay. Claim it free.</p>
+<p class="sub">We indexed ${dir.count.toLocaleString('en-US')} AI tools so you don't have to. This is the agent shortlist: 300 tools across 10 roles, every one linked to its own page. Find it. Check it before you pay. Claim it free.</p>
 
 <div class="box"><h2>How this list was picked — read this first</h2>
 <ul>
