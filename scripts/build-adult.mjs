@@ -1,5 +1,6 @@
 // Builds /adult/ — Adult / 18+ tools grouped by subcategory with
-// filter chips + search. Not linked from homepage/main nav by design.
+// filter chips + search. Discreet footer + directory category links only;
+// not promoted in homepage hero/main nav by design.
 // Re-run after risque import updates: node scripts/build-adult.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 

@@ -2,7 +2,7 @@ import fs from 'node:fs'; import assert from 'node:assert';
 const imp=JSON.parse(fs.readFileSync('data/risque-import.json','utf8'));
 const idx=JSON.parse(fs.readFileSync('data/directory-index.json','utf8'));
 const go=JSON.parse(fs.readFileSync('data/go-map.json','utf8'));
-assert.equal(imp.entries.length,100);
+assert.equal(imp.entries.length,101);
 assert.equal(idx.count,idx.entries.length);
 const slugs=new Set(idx.entries.map(e=>e.slug)); assert.equal(slugs.size,idx.entries.length);
 for(const e of imp.entries){
@@ -17,4 +17,4 @@ for(const f of ['index.html','directory/index.html','advertise/index.html'])
  assert(fs.readFileSync(f,'utf8').includes(idx.count.toLocaleString('en-US')),f);
 const sm=fs.readFileSync('sitemap-tools-12.xml','utf8');
 for(const e of imp.entries) assert(sm.includes(`/tool/${e.slug}<`),e.slug);
-console.log('risque-import 100/100, count',idx.count);
+console.log('risque-import 101/101, count',idx.count);

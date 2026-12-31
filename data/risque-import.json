@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "source": "Risqu\u00e9/uncensored research list approved by Nicole 2026-12-30",
  "imported": "2026-12-30",
- "note": "Original descriptions. Adults-only fictional-adult tools; undressing/deepfake/minor/non-consent tools excluded. No affiliate links joined yet, so outbound links are direct official sites and affiliate=false.",
- "count": 100,
+ "note": "Original descriptions. Adults-only fictional-adult tools; undressing/deepfake/minor/non-consent tools excluded. JOI AI added 2026-12-30 with Nicole approval. No affiliate links joined yet, so outbound links are direct official sites and affiliate=false.",
+ "count": 101,
  "entries": [
   {
    "slug": "candy-ai",
@@ -2479,6 +2479,31 @@
    "adult_18_plus": true,
    "source": "risque-100-2026-12-30",
    "affiliate_program_note": "Not stated in sources checked"
+  },
+  {
+   "slug": "joi-ai",
+   "name": "JOI AI",
+   "description": "18+ adults only. Adult AI companion chat with ready-made and build-your-own characters, image/video generation. Listed for fictional-adult use; check the official site for current pricing, age rules, and content limits before paying.",
+   "category": "Adult / 18+",
+   "categories": [
+    "Adult / 18+",
+    "Virtual Humans"
+   ],
+   "tags": [
+    "18-plus",
+    "adult",
+    "companion",
+    "girlfriend",
+    "uncensored"
+   ],
+   "pricing": "freemium",
+   "website_url": "https://joi.com/",
+   "kind": "tool",
+   "path": "/tool/joi-ai",
+   "affiliate": false,
+   "adult_18_plus": true,
+   "source": "adult-direct-affiliate-2026-12-30",
+   "affiliate_program_note": "yes \u2014 official affiliate page: up to 80% lifetime RevShare until 2026-12-31, CPS from $50, $500 minimum, NET15 wire/crypto; direct outreach pending via Telegram @verajoiai"
   }
  ]
 }
