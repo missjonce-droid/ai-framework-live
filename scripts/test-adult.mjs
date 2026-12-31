@@ -3,6 +3,8 @@ const page = fs.readFileSync('adult/index.html', 'utf8');
 const imp = JSON.parse(fs.readFileSync('data/risque-import.json', 'utf8'));
 let n = 0; const ok = (c, m) => { assert(c, m); n++; };
 ok(page.includes('18+ adults only'), 'age notice');
+ok(!/organiz/i.test(page), 'no organized wording');
+ok(page.includes('Bricolage+Grotesque') && page.includes("h1,h2{font-family:'Bricolage Grotesque'"), 'fun display font headings');
 ok(page.includes('rel="canonical" href="https://ai-framework.io/adult/"'), 'canonical');
 for (const id of ['companion', 'image-video', 'chat-roleplay', 'writing-audio-other']) {
   ok(page.includes(`data-filter="${id}"`), `chip ${id}`);
