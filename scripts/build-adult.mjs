@@ -80,6 +80,13 @@ input[type=search]{flex:1;min-width:200px}
 input:focus,select:focus,button:focus-visible{outline:2px solid #FF2E88;outline-offset:2px}
 h2 .count{color:#FF8FBF}
 .pass label{flex-basis:100%;color:#A8A294;font-size:14px}
+.rate{border:1px solid rgba(245,193,92,.55);background:linear-gradient(135deg,rgba(245,193,92,.14),rgba(255,46,136,.12) 55%,rgba(230,30,60,.10)),#160812;box-shadow:0 0 32px rgba(245,193,92,.20);padding:22px;margin:36px 0}
+.rate h2{margin-top:0}.rate .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:16px 0}
+.rate .tier{border:1px solid rgba(255,143,191,.35);background:rgba(13,5,9,.55);padding:18px}
+.rate .tier h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:22px;margin:0 0 4px}
+.rate .amount{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:34px;font-weight:800;background:linear-gradient(92deg,#FF2E88,#FF3B30 55%,#F5C15C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rate ul{margin:10px 0;padding-left:20px;color:#D8D3C8}.rate .order{display:inline-block;margin-top:8px;background:linear-gradient(92deg,#D1006B,#E61E3C 58%,#C98A1B);color:#FFF;text-decoration:none;box-shadow:0 0 18px rgba(255,46,136,.5);padding:12px 20px;font-weight:800}
+.rate .terms{color:#A8A294;font-size:13px}
 </style></head><body><main class="wrap">
 <p class="eyebrow"><a href="/" style="text-decoration:none">AI Framework</a> · Adult / 18+</p>
 <h1>Adult AI tools, <em>after dark.</em></h1>
@@ -102,6 +109,19 @@ ${sections}
 <label><input type="checkbox" id="af-adult-pass-age" required> I confirm I am 18 or older.</label></form>
 <p class="muted" id="af-adult-pass-status" role="status" aria-live="polite"></p>
 <p class="muted">One email when Adult Pass launches. Your email is used only for that launch notice; unsubscribe anytime. We will not charge you unless you later sign up at checkout and agree to the final terms.</p></section>
+<section class="rate" id="adult-advertise"><p class="eyebrow">Advertise here · 18+ vendors</p><h2>Adult sponsored slots</h2>
+<p class="muted">Paid placement inside this Adult / 18+ section only — never on the AI Framework homepage. Every paid slot is labeled, so visitors always know what is an ad.</p>
+<div class="tiers">
+<div class="tier"><h3>Sponsored</h3><p><span class="amount">$99</span> <span class="muted">/ 30 days</span></p>
+<ul><li>Top of one subcategory (Companion, Image/Video, Chat/Roleplay, or Writing/Audio/Other)</li><li>Clearly labeled <strong>“Sponsored”</strong></li><li>Link to your official site</li></ul>
+<a class="order" href="mailto:hello@ai-framework.io?subject=Adult%20Sponsored%20slot%20%2499%2F30%20days&amp;body=Tool%20name%3A%0AOfficial%20website%3A%0ASubcategory%3A%0APreferred%20start%20date%3A%0APayment%20preference%20(invoice%20%2F%20crypto%20%2F%20adult%20processor)%3A">Order Sponsored — email us</a></div>
+<div class="tier"><h3>Featured Adult</h3><p><span class="amount">$49</span> <span class="muted">/ 30 days</span></p>
+<ul><li>Highlighted card inside your subcategory</li><li>Clearly labeled <strong>“Featured”</strong></li><li>Link to your official site</li></ul>
+<a class="order" href="mailto:hello@ai-framework.io?subject=Featured%20Adult%20slot%20%2449%2F30%20days&amp;body=Tool%20name%3A%0AOfficial%20website%3A%0ASubcategory%3A%0APreferred%20start%20date%3A%0APayment%20preference%20(invoice%20%2F%20crypto%20%2F%20adult%20processor)%3A">Order Featured — email us</a></div>
+</div>
+<p class="terms"><strong>How ordering works:</strong> email us with your tool, official website, subcategory, and preferred start date. We review every advertiser before accepting payment. Payment is by direct invoice, crypto, or an adult-friendly payment processor — <strong>no Stripe checkout for adult placements</strong>. Placement starts after payment clears and copy is approved.</p>
+<p class="terms"><strong>Terms:</strong> Prices in USD for 30 days; taxes may apply where required by law. Ads must be for fictional-adult (18+) products only, with non-explicit copy — no minors or teen-coded content, no non-consensual or deepfake/undressing tools, no misleading claims. We may reject or remove any ad that breaks these rules or the law. Paid placement is labeled Sponsored/Featured, does not buy a Verified badge, ranking, endorsement, traffic, or sales, and does not change editorial listings. Cancel before your start date for a full refund; once live, fees are non-refundable except a pro-rata refund if we remove your ad without cause or fail to run it. Renewal is never automatic — we email you before expiry and only renew with your confirmation and payment.</p>
+</section>
 <p class="muted">List compiled ${today} from AI Framework directory data. Spot an error or a missing tool? <a href="mailto:hello@ai-framework.io">hello@ai-framework.io</a> · Built one of these? <a href="/advertise/?utm_source=adult&utm_medium=organic#claim">Claim your page free</a>.</p>
 </main>
 <script>
