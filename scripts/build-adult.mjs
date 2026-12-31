@@ -71,6 +71,13 @@ input[type=search]{flex:1;min-width:200px}
 .badge{color:#0A0A0A;background:#C9A25E;font-size:11px;font-weight:800;padding:2px 7px;border-radius:2px;vertical-align:middle}
 .count{color:#A8A294;font-size:16px}.blurb{color:#A8A294;margin-top:-6px}
 .muted{color:#A8A294;font-size:14px}.hidden{display:none!important}
+.pass{border:1px solid #C9A25E;background:#141311;padding:22px;margin:36px 0}
+.pass h2{margin-top:0}.pass ul{margin:10px 0;padding-left:20px;color:#D8D3C8}
+.pass .price{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:34px;font-weight:800;color:#C9A25E}
+.pass form{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pass input[type=email]{flex:1;min-width:220px;background:#0A0A0A;color:#F4F1EA;border:1px solid rgba(244,241,234,.35);padding:12px;font-size:15px}
+.pass button{background:#C9A25E;color:#0A0A0A;border:0;padding:12px 20px;font-weight:800;font-size:15px;cursor:pointer}
+.pass label{flex-basis:100%;color:#A8A294;font-size:14px}
 </style></head><body><main class="wrap">
 <p class="eyebrow"><a href="/" style="text-decoration:none">AI Framework</a> · Adult / 18+</p>
 <h1>Adult AI tools, <em>after dark.</em></h1>
@@ -84,6 +91,15 @@ input[type=search]{flex:1;min-width:200px}
 </div>
 ${sections}
 <p class="muted" id="empty" hidden>No tools match. Clear the search or pick another category.</p>
+<section class="pass" id="adult-pass"><p class="eyebrow">Coming soon</p><h2>Adult Pass</h2>
+<p><span class="price">$9/month</span> <span class="muted">planned — not for sale yet. No checkout and no charge today.</span></p>
+<p class="muted">Planned for members: weekly new adult tools, pricing-change checks on listed tools, affiliate deal alerts, and a saved shortlist. Features and price may change before launch; joining the waitlist does not guarantee launch.</p>
+<form id="af-adult-pass-waitlist"><input id="af-adult-pass-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">
+<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<button type="submit">Join the waitlist</button>
+<label><input type="checkbox" id="af-adult-pass-age" required> I confirm I am 18 or older.</label></form>
+<p class="muted" id="af-adult-pass-status" role="status" aria-live="polite"></p>
+<p class="muted">One email when Adult Pass launches. Your email is used only for that launch notice; unsubscribe anytime. We will not charge you unless you later sign up at checkout and agree to the final terms.</p></section>
 <p class="muted">List compiled ${today} from AI Framework directory data. Spot an error or a missing tool? <a href="mailto:hello@ai-framework.io">hello@ai-framework.io</a> · Built one of these? <a href="/advertise/?utm_source=adult&utm_medium=organic#claim">Claim your page free</a>.</p>
 </main>
 <script>
@@ -115,6 +131,18 @@ chips.forEach(function(ch){ch.addEventListener('click',function(){
  apply();
 })});
 q.addEventListener('input',apply);pricing.addEventListener('change',apply);
+var wf=document.getElementById('af-adult-pass-waitlist');
+if(wf){var wst=document.getElementById('af-adult-pass-status');
+wf.addEventListener('submit',function(ev){ev.preventDefault();
+if(!document.getElementById('af-adult-pass-age').checked){wst.textContent='Please confirm you are 18 or older.';return;}
+var email=wf.email.value.trim(),hp=wf.website.value;
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){wst.textContent='Please enter a valid email address.';return;}
+wst.textContent='Joining\u2026';var btn=wf.querySelector('button');btn.disabled=true;
+fetch('/api/v1/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,source:'adult-pass-waitlist',website:hp})})
+.then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
+.then(function(x){btn.disabled=false;if(x.ok&&x.d&&x.d.ok){wst.textContent='You\u2019re on the waitlist. We\u2019ll email you if Adult Pass launches.';wf.reset();}
+else{wst.textContent=(x.d&&x.d.error)||'Could not join. Please try again, or email hello@ai-framework.io.';}})
+.catch(function(){btn.disabled=false;wst.textContent='Could not join. Please try again, or email hello@ai-framework.io.';});});}
 var hash=location.hash.replace('#','');
 var match=chips.filter(function(c){return c.dataset.filter===hash})[0];
 if(match)match.click();
