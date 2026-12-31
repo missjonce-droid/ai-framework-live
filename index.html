@@ -526,7 +526,86 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
 .fg-video p{color:#F7F3E8;font-size:17px;line-height:1.55;margin:0 0 18px;max-width:34em}
 .fg-video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#111;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 64px rgba(139,92,246,.45)}
 @media(max-width:640px){.fg-video{padding:24px 20px 28px}.fg-video-in{grid-template-columns:1fr;gap:20px}.fg-video video{max-width:340px;margin:0 auto}}
-</style></head>
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<style id="af-future-categories">
+/* Futuristic category homepage: existing brand palette — warm black, bone, copper/gold, purple secondary */
+:root{--void:#0A0A0A;--panel:#141311;--panel-2:#1E1B16;--mist:#A8A294;--paper:#F4F1EA;--electric:#C9A25E;--sky:#F0CE7E;--magenta:#8B5CF6;--purple-soft:#A78BFA}
+body{background:var(--void)!important;color:var(--paper)}
+.af-header{background:rgba(10,10,10,.92)!important;border-bottom:1px solid rgba(201,162,94,.18)!important}
+.af-nav>a:hover,.af-menu a:hover{color:var(--sky)!important}
+.af-cat-title{color:var(--sky)!important}
+.af-toggle{border-color:rgba(201,162,94,.5)!important;border-radius:999px!important}
+.af-menu{background:var(--panel)!important;border-color:rgba(201,162,94,.28)!important;border-radius:18px!important}
+.pub{max-width:none!important;padding:0!important}
+.i-hero{background:radial-gradient(900px 480px at 50% -10%,rgba(201,162,94,.20),transparent 65%),var(--void)!important;border-bottom:1px solid rgba(201,162,94,.18)!important;padding:26px max(20px,calc((100vw - 1160px)/2)) 92px!important}
+.i-hero::before{background:radial-gradient(circle,rgba(201,162,94,.34) 0%,rgba(201,162,94,.14) 42%,transparent 72%)!important}
+.i-hero::after{content:"";position:absolute;left:50%;bottom:-150px;width:min(1200px,150vw);height:300px;transform:translateX(-50%);border-radius:50%;background-image:radial-gradient(circle,rgba(201,162,94,.95) 1.6px,transparent 1.8px);background-size:17px 17px;-webkit-mask-image:radial-gradient(ellipse 52% 52% at 50% 50%,transparent 58%,#000 62%,transparent 78%);mask-image:radial-gradient(ellipse 52% 52% at 50% 50%,transparent 58%,#000 62%,transparent 78%);filter:drop-shadow(0 0 12px rgba(201,162,94,.85));pointer-events:none;z-index:0}
+.i-corner{color:var(--mist)!important;font-family:"Spline Sans Mono",monospace!important}
+.i-corner .p{color:var(--sky)!important}
+.i-ai{color:var(--sky)!important}
+.i-word{color:var(--paper)!important}
+.i-word.out{-webkit-text-stroke-color:var(--electric)!important}
+.i-disc{filter:drop-shadow(0 0 34px rgba(201,162,94,.75)) drop-shadow(0 0 90px rgba(139,92,246,.35))!important}
+.i-guide{color:var(--paper)!important;text-transform:uppercase}
+.i-guide em{color:var(--sky)!important;text-shadow:2px 0 rgba(139,92,246,.55),-2px 0 rgba(201,162,94,.55)}
+.i-sub p{color:#D8D2C4!important}
+.i-claim{color:var(--magenta)!important}
+.i-count{color:var(--paper)!important}.i-count small{color:var(--sky)!important}
+a.i-cta{background:var(--electric)!important;color:#180F06!important;border-radius:999px!important;padding:15px 26px!important;box-shadow:0 0 28px rgba(201,162,94,.45);text-transform:uppercase;letter-spacing:.06em}
+a.i-cta:hover{background:#F0CE7E!important}
+.i-links{border-top-color:rgba(201,162,94,.25)!important}
+.i-links a{color:var(--paper)!important;border-right-color:rgba(201,162,94,.2)!important}
+.i-links a:hover{color:var(--sky)!important}
+.aw-marquee{background:var(--void);border-color:rgba(201,162,94,.22)!important;color:var(--paper)}
+.aw-marquee-track b{color:var(--electric)!important}.aw-marquee-track i{color:var(--magenta)!important}
+.af-cats{max-width:1160px;margin:0 auto;padding:72px 20px 30px;box-sizing:border-box}
+.af-cats-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:34px}
+.af-cats-kicker{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sky);margin:0 0 14px}
+.af-cats h2{font-size:clamp(38px,6.5vw,76px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase;margin:0;color:var(--paper)}
+.af-cats h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--sky)}
+.af-cats-note{color:var(--mist);max-width:300px;line-height:1.55;margin:0;font-size:15px}
+.af-cat-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.af-tile{position:relative;display:flex;flex-direction:column;min-height:218px;padding:24px;background:linear-gradient(160deg,rgba(201,162,94,.10),transparent 55%),linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid rgba(201,162,94,.22);color:var(--paper)!important;text-decoration:none;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;box-sizing:border-box;overflow:hidden}
+.af-tile:nth-child(-n+4){grid-column:span 3}
+.af-tile:nth-child(n+5){grid-column:span 4}
+.af-tile::after{content:"";position:absolute;right:-70px;bottom:-90px;width:210px;height:150px;border-radius:50%;background-image:radial-gradient(circle,rgba(201,162,94,.8) 1.4px,transparent 1.6px);background-size:14px 14px;opacity:0;transition:opacity .25s ease;pointer-events:none}
+.af-tile:hover,.af-tile:focus-visible{transform:translateY(-4px);border-color:var(--electric);box-shadow:0 18px 44px rgba(201,162,94,.28);outline:none}
+.af-tile:hover::after,.af-tile:focus-visible::after{opacity:.75}
+.af-tile-idx{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.24em;color:var(--sky)}
+.af-tile h3{font-size:clamp(24px,2.6vw,34px);line-height:1.02;text-transform:uppercase;letter-spacing:-.02em;margin:auto 0 10px;padding-top:44px}
+.af-tile p{color:var(--mist);font-size:14.5px;line-height:1.5;margin:0;max-width:34ch}
+.af-tile-go{margin-top:18px;font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--paper)}
+.af-tile-go span{color:var(--sky);font-size:16px;letter-spacing:0}
+.af-tile.invert{background:var(--paper);color:#0A0A0A!important;border-color:var(--paper)}
+.af-tile.invert p{color:#33302A}.af-tile.invert .af-tile-idx{color:var(--magenta)}
+.af-tile.invert .af-tile-go{color:#0A0A0A}.af-tile.invert .af-tile-go span{color:var(--magenta)}
+.af-tile.invert:hover{border-color:var(--magenta);box-shadow:0 18px 44px rgba(139,92,246,.30)}
+.af-featured{max-width:1160px;margin:0 auto;padding:44px 20px 10px;box-sizing:border-box}
+.af-featured-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid rgba(201,162,94,.25);padding-top:26px;margin-bottom:6px}
+.af-featured h2{font-size:clamp(26px,4vw,42px);text-transform:uppercase;margin:0;color:var(--paper)}
+.af-featured-head a{color:var(--sky);font-weight:700;text-decoration:none;white-space:nowrap}
+.af-featured .pub-latest a{color:var(--paper)}
+.fg-video{background:var(--void)!important;border-bottom:1px solid rgba(201,162,94,.18)!important}
+.fg-video h2 em{color:var(--sky)!important}
+.fg-video video{box-shadow:0 0 64px rgba(201,162,94,.40)!important;border-color:rgba(201,162,94,.35)!important}
+.af-footer{background:var(--void)!important;border-top:1px solid rgba(201,162,94,.18)!important;overflow:hidden}
+.af-footer a:hover{color:var(--sky)!important}
+.af-wordmark{font-family:"Clash Display","Satoshi",sans-serif;font-weight:700;font-size:clamp(54px,11.5vw,168px);line-height:.82;letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap;text-align:center;margin:26px 0 -0.18em;background:linear-gradient(180deg,#F4F1EA 0%,#A8A294 48%,#C9A25E 105%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.92;pointer-events:none;user-select:none}
+
+/* Orbitron display font (owner choice): headings only; body Satoshi, mono microcopy unchanged */
+.i-guide,.af-cats h2,.af-tile h3,.af-featured h2,.af-wordmark{font-family:"Orbitron","Clash Display","Satoshi",sans-serif!important}
+.i-guide{font-weight:900;font-size:clamp(36px,8.5vw,92px);line-height:1.08;letter-spacing:.01em}
+.af-cats h2{font-weight:700;font-size:clamp(32px,5.6vw,62px);letter-spacing:.01em;line-height:1.05}
+.af-tile h3{font-weight:700;font-size:clamp(19px,2.2vw,27px);letter-spacing:.02em;line-height:1.15}
+.af-featured h2{font-weight:700;letter-spacing:.01em}
+.af-wordmark{font-weight:900;letter-spacing:.01em}
+@media(max-width:560px){.i-guide{font-size:clamp(32px,10.5vw,44px)}.af-cats h2{font-size:clamp(28px,9vw,40px)}.af-tile h3{font-size:21px}}
+@media(max-width:900px){.af-tile:nth-child(-n+4),.af-tile:nth-child(n+5){grid-column:span 6}.af-cats-head{display:block}.af-cats-note{margin-top:16px}}
+@media(max-width:560px){.af-cats{padding:48px 16px 20px}.af-tile{grid-column:span 12!important;min-height:178px}.i-hero{padding-bottom:72px!important}.af-featured{padding:36px 16px 6px}}
+@media(prefers-reduced-motion:reduce){.af-tile{transition:none}.af-tile:hover{transform:none}}
+</style>
+</head>
 <body><!-- ================= NAV ================= -->
   <header class="af-header">
   <div class="af-header-in">
@@ -554,7 +633,7 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
   <!-- ================= PUBLICATION FRONT PAGE (preview Dec 27, 2026) ================= -->
   <div class="pub">
     <section class="i-hero">
-<div class="i-corner"><span>AI tools, indexed</span><span class="p">11,977</span></div>
+<div class="i-corner"><span>[ AI tools, indexed ]</span><span class="p">[ 11,977 ]</span></div>
 <div class="i-ai">AI</div>
 <div class="i-word">FRAMEWORK</div>
 <img class="i-disc" src="/static/images/logo-disc.svg" alt="AI Framework Disc logo">
@@ -562,9 +641,37 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
 <div class="i-sub"><p>Every tool has a page. Find it.<br>Check it before you pay.<br><span class="i-claim">Claim it free.</span></p>
 <div class="i-row"><div class="i-count">11,977<small>tools indexed</small></div>
 <a class="i-cta" href="/find/">Find a tool by task →</a></div>
-<div class="i-links"><a href="/#directory">Directory</a><a href="/money/">Money</a><a href="/reclaim/">DataReclaim</a></div></div>
+<div class="i-links"><a href="/directory/">Directory</a><a href="/money/">Money</a><a href="/reclaim/">DataReclaim</a></div></div>
 </section>
 <div class="aw-marquee" aria-hidden="true"><span class="aw-marquee-track">A field guide to the new world <b>·</b> 11,977 AI tools <i>·</i> Every tool has a page <b>·</b> Find it <i>·</i> Check it <b>·</b> Claim it free <i>·</i> A field guide to the new world <b>·</b> 11,977 AI tools <i>·</i> Every tool has a page <b>·</b> Find it <i>·</i> Check it <b>·</b> Claim it free <i>·</i> </span></div>
+
+<section class="af-cats" aria-label="Categories">
+  <div class="af-cats-head">
+    <div><p class="af-cats-kicker">[ Choose a category ]</p><h2>What do you<br>want to <em>do?</em></h2></div>
+    <p class="af-cats-note">Seven doors. Click one and see only that — no scrolling through every box on the site.</p>
+  </div>
+  <div class="af-cat-grid">
+    <a class="af-tile" href="/directory/"><span class="af-tile-idx">[ 01 ]</span><h3>Find a Tool</h3><p>Search 11,977 indexed AI tools by task, price, and category — plus the finder and awesome websites.</p><span class="af-tile-go">Open directory <span aria-hidden="true">&#8594;</span></span></a><a class="af-tile" href="/build-my-framework/"><span class="af-tile-idx">[ 02 ]</span><h3>Build &amp; Learn</h3><p>Build your AI system step by step, with Prompt Lab and 100 playbooks.</p><span class="af-tile-go">Start building <span aria-hidden="true">&#8594;</span></span></a><a class="af-tile" href="/money/"><span class="af-tile-idx">[ 03 ]</span><h3>Make Money</h3><p>Pick a path in four taps — service, content, or products. Honest first steps, no promises.</p><span class="af-tile-go">Pick a path <span aria-hidden="true">&#8594;</span></span></a><a class="af-tile" href="/receipt/"><span class="af-tile-idx">[ 04 ]</span><h3>Check Before You Pay</h3><p>Paste a tool link for a plain verdict, plus the checklist, comparisons, and accuracy report.</p><span class="af-tile-go">Check a tool <span aria-hidden="true">&#8594;</span></span></a><a class="af-tile invert" href="/delete/"><span class="af-tile-idx">[ 05 ]</span><h3>Privacy &amp; Delete My Data</h3><p>Free California deletion requests — even data they bought — and DataReclaim tracking.</p><span class="af-tile-go">Delete my data <span aria-hidden="true">&#8594;</span></span></a><a class="af-tile" href="/advertise/"><span class="af-tile-idx">[ 06 ]</span><h3>For Tool Owners</h3><p>Claim your page free, submit your tool, or get featured where buyers and AI assistants look.</p><span class="af-tile-go">Claim your page <span aria-hidden="true">&#8594;</span></span></a><a class="af-tile" href="/#pricing"><span class="af-tile-idx">[ 07 ]</span><h3>Pricing &amp; Account</h3><p>Start free. Pro, Business, and Agency plans when you outgrow it.</p><span class="af-tile-go">See pricing <span aria-hidden="true">&#8594;</span></span></a>
+  </div>
+</section>
+<section class="af-featured" aria-label="Featured tools">
+  <div class="af-featured-head"><h2>Featured tools</h2><a href="/directory/">All <span class="af-tool-count">11,977</span> &#8594;</a></div>
+  <div id="af-home-featured" data-featured-until="2027-01-14" style="padding:26px 0 0;border:0;border-top:2px solid #F4F1EA;border-radius:0;background:none;box-shadow:none;">
+        <div id="af-home-featured-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;"><a href="/tool/notfair" style="display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A"><span style="display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;margin:0 0 14px">&#9733; Featured</span><div style="font-size:18px;font-weight:bold;margin:0 0 4px">NotFair</div><div style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px">Marketing</div><p style="font-size:14px;line-height:1.45;margin:0">Connect your AI assistant to Google Ads, Meta Ads, analytics, and your CRM, then review performance and update campaigns in one conversation.</p></a><a href="/tool/jynno" style="display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A"><span style="display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;margin:0 0 14px">&#9733; Featured</span><div style="font-size:18px;font-weight:bold;margin:0 0 4px">Jynno</div><div style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px">Image &amp; Design</div><p style="font-size:14px;line-height:1.45;margin:0">AI creative studio for images, short videos, product ads, and stories.</p></a><a href="/tool/watermarkremovervideo" style="display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A"><span style="display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;margin:0 0 14px">&#9733; Featured</span><div style="font-size:18px;font-weight:bold;margin:0 0 4px">WatermarkRemoverVideo</div><div style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px">Video Generation</div><p style="font-size:14px;line-height:1.45;margin:0">Remove watermarks, logos, and burned-in text from MP4 videos you own or have permission to edit.</p></a><a href="/tool/forme" style="display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A"><span style="display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;margin:0 0 14px">&#9733; Featured</span><div style="font-size:18px;font-weight:bold;margin:0 0 4px">FORME</div><div style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px">Fashion</div><p style="font-size:14px;line-height:1.45;margin:0">Preview five outfits on a photo of yourself before you buy.</p></a><a href="/tool/orima" style="display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A"><span style="display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;margin:0 0 14px">&#9733; Featured</span><div style="font-size:18px;font-weight:bold;margin:0 0 4px">Orima</div><div style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px">Automation &amp; Agents</div><p style="font-size:14px;line-height:1.45;margin:0">An AI website manager for small businesses, improving your site for Google and AI answers.</p></a><a href="/tool/fluxwriter" style="display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A"><span style="display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;margin:0 0 14px">&#9733; Featured</span><div style="font-size:18px;font-weight:bold;margin:0 0 4px">FluxWriter</div><div style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px">Text &amp; Writing</div><p style="font-size:14px;line-height:1.45;margin:0">Turn a topic into an SEO-ready blog article and publish it to WordPress, Shopify, Wix, Webflow, or Ghost.</p></a></div>
+      </div>
+<p id="af-home-featured-fallback" hidden style="text-align:center;color:var(--muted)">Browse the <a href="/directory/" style="color:var(--accent)">full directory</a> to see featured tools.</p>
+  <p style="margin:18px 0 0"><a href="/advertise/" style="color:var(--sky);font-weight:700;text-decoration:none">Get featured &#8594;</a></p>
+  <h3 style="color:var(--paper);text-transform:uppercase;letter-spacing:.04em;margin:34px 0 4px">Latest in the directory</h3>
+  <div id="af-home-recent"><ul class="pub-latest" id="af-home-recent-list">
+            <li><a href="/tool/autogrow-os">AutoGrow OS <span>Marketing</span></a></li>
+            <li><a href="/tool/revfunl">RevFunl <span>Business</span></a></li>
+            <li><a href="/tool/adproofengine-meta-ad-audit">AdProofEngine Meta Ad Audit <span>Marketing</span></a></li>
+            <li><a href="/tool/ollamac-pro">Ollamac Pro <span>Productivity</span></a></li>
+            <li><a href="/tool/quizicy">QuizIcy <span>Education</span></a></li>
+            <li><a href="/tool/drapub">DraPub <span>Marketing</span></a></li>
+          </ul></div>
+</section>
+
 <section class="fg-video" aria-label="AI Framework field guide video">
 <div class="fg-video-in">
 <div><h2>Watch the<br><em>field guide.</em></h2>
@@ -573,126 +680,7 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
 <video id="fgVideo" src="/static/video/field-guide-808.mp4" poster="/static/video/field-guide-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AI Framework — A field guide to the new world"></video>
 </div>
 </section>
-<div class="pub-front"><aside class="pub-rail" aria-label="In today's edition">
-        <h2 class="pub-rail-title">In today&rsquo;s edition<span class="aw-big-num">11,977</span></h2>
-        <ul class="pub-index">
-          <li><a href="/directory/"><span class="n">01</span><span><b>The Directory</b><small><span class="af-tool-count">11,977</span> AI tools, every tool has a page.</small></span></a></li>
-          <li><a href="/money/"><span class="n">02</span><span><b>Make Money picker</b><small>Four taps. A path, no promises.</small></span></a></li>
-          <li><a href="/receipt/"><span class="n">03</span><span><b>AI Receipt</b><small>Saw it on TikTok? Check it before you pay.</small></span></a></li>
-          <li><a href="#battle"><span class="n">04</span><span><b>AI Tool Battle</b><small>Two tools. Tap your winner. Real votes.</small></span></a></li>
-          <li><a href="/advertise/"><span class="n">05</span><span><b>Claim your page</b><small>Built a tool? Listed free, like Google Business.</small></span></a></li>
-        </ul>
-        <p class="ed-margin">Editor&rsquo;s note — start with the job you need done, not the tool name. The directory is sorted that way on purpose.</p><div class="pub-rail-box">
-          <p class="pub-kicker purple">Find it fast</p>
-          <h3>What do you want to do?</h3>
-          <p>Type the task. See just that part of the directory &mdash; sort cheapest, compare picks.</p>
-          <a class="pub-btn purple" href="/find/">Open the finder &#8594;</a>
-        </div>
-      </aside>
-    </div>
-
-    <aside class="pub-supplement" id="privacy-tools" aria-label="Privacy Tools supplement">
-      <p class="sup-label">Separate supplement &middot; Privacy Tools &middot; DataReclaim</p>
-      <h2>Delete your data. Even data they bought.</h2>
-      <p>California deletion help, kept in its own space. From January 1, 2027, deletion requests cover personal information a covered business bought about you. Free check, request builder, and tracker &mdash; or use official DROP for data brokers. Never pay anyone for DROP.</p>
-      <div class="pub-ctas">
-        <a class="pub-btn" href="/reclaim/">Open DataReclaim &#8594;</a>
-        <a class="pub-link" href="/delete/">Delete my data &mdash; free &#8594;</a>
-      </div>
-    </aside>
-
-    <section class="pub-dept" id="tools">
-      <div class="pub-dept-head"><span class="no">01</span><h2>The Directory</h2><a class="more" href="/directory/">All <span class="af-tool-count">11,977</span> &#8594;</a></div>
-      <p class="pub-dept-sub">&#9733; Featured tools, seen first &mdash; read by people choosing tools, and by AI assistants answering &ldquo;what should I use?&rdquo;</p>
-      <div id="af-home-featured" data-featured-until="2027-01-14" style="padding:26px 0 0;border:0;border-top:2px solid #F4F1EA;border-radius:0;background:none;box-shadow:none;">
-        <div id="af-home-featured-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;"><a href="/tool/notfair" style="display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A"><span style="display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;margin:0 0 14px">&#9733; Featured</span><div style="font-size:18px;font-weight:bold;margin:0 0 4px">NotFair</div><div style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px">Marketing</div><p style="font-size:14px;line-height:1.45;margin:0">Connect your AI assistant to Google Ads, Meta Ads, analytics, and your CRM, then review performance and update campaigns in one conversation.</p></a><a href="/tool/jynno" style="display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A"><span style="display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;margin:0 0 14px">&#9733; Featured</span><div style="font-size:18px;font-weight:bold;margin:0 0 4px">Jynno</div><div style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px">Image &amp; Design</div><p style="font-size:14px;line-height:1.45;margin:0">AI creative studio for images, short videos, product ads, and stories.</p></a><a href="/tool/watermarkremovervideo" style="display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A"><span style="display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;margin:0 0 14px">&#9733; Featured</span><div style="font-size:18px;font-weight:bold;margin:0 0 4px">WatermarkRemoverVideo</div><div style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px">Video Generation</div><p style="font-size:14px;line-height:1.45;margin:0">Remove watermarks, logos, and burned-in text from MP4 videos you own or have permission to edit.</p></a><a href="/tool/forme" style="display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A"><span style="display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;margin:0 0 14px">&#9733; Featured</span><div style="font-size:18px;font-weight:bold;margin:0 0 4px">FORME</div><div style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px">Fashion</div><p style="font-size:14px;line-height:1.45;margin:0">Preview five outfits on a photo of yourself before you buy.</p></a><a href="/tool/orima" style="display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A"><span style="display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;margin:0 0 14px">&#9733; Featured</span><div style="font-size:18px;font-weight:bold;margin:0 0 4px">Orima</div><div style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px">Automation &amp; Agents</div><p style="font-size:14px;line-height:1.45;margin:0">An AI website manager for small businesses, improving your site for Google and AI answers.</p></a><a href="/tool/fluxwriter" style="display:block;border:1px solid rgba(244,241,234,0.32);border-top:2px solid #C9A25E;border-radius:2px;padding:20px;text-decoration:none;color:inherit;background:#0A0A0A"><span style="display:inline-block;background:#F4F1EA;color:#0A0A0A;font-weight:700;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;padding:4px 8px;margin:0 0 14px">&#9733; Featured</span><div style="font-size:18px;font-weight:bold;margin:0 0 4px">FluxWriter</div><div style="color:#C9A25E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin:0 0 8px">Text &amp; Writing</div><p style="font-size:14px;line-height:1.45;margin:0">Turn a topic into an SEO-ready blog article and publish it to WordPress, Shopify, Wix, Webflow, or Ghost.</p></a></div>
-      </div>
-      <p id="af-home-featured-fallback" hidden style="text-align:center;color:var(--muted)">Browse the <a href="/directory/" style="color:var(--accent)">full directory</a> to see featured tools.</p>
-      <p style="margin:18px 0 0"><a class="pub-link gold" href="/advertise/">Get featured &#8594;</a></p>
-      <div class="pub-cols">
-        <div class="pub-col">
-          <p class="pub-kicker">Just listed</p>
-          <h3>Latest in the directory</h3>
-          <div id="af-home-recent"><ul class="pub-latest" id="af-home-recent-list">
-            <li><a href="/tool/autogrow-os">AutoGrow OS <span>Marketing</span></a></li>
-            <li><a href="/tool/revfunl">RevFunl <span>Business</span></a></li>
-            <li><a href="/tool/adproofengine-meta-ad-audit">AdProofEngine Meta Ad Audit <span>Marketing</span></a></li>
-            <li><a href="/tool/ollamac-pro">Ollamac Pro <span>Productivity</span></a></li>
-            <li><a href="/tool/quizicy">QuizIcy <span>Education</span></a></li>
-            <li><a href="/tool/drapub">DraPub <span>Marketing</span></a></li>
-          </ul></div>
-        </div>
-        <div class="pub-col">
-          <p class="pub-kicker">For tool owners</p>
-          <h3>Claim your page free.</h3>
-          <p>Kind of like Google Business, for AI tools. Claim free, keep your listing accurate. Verified is $99 for 90 days &mdash; paying never buys the badge, the checks must pass.</p>
-          <div class="pub-ctas"><a class="pub-btn" href="/advertise/">Submit free / Advertise &#8594;</a></div>
-          <p style="margin-top:16px">Or tap a system and it builds itself:</p>
-          <div class="pub-chars">
-            <a href="/build-my-framework/?character=nova">Nova &middot; content</a>
-            <a href="/build-my-framework/?character=recon">Recon &middot; leads</a>
-            <a href="/build-my-framework/?character=flip">Flip &middot; resale</a>
-            <a href="/build-my-framework/?character=saver">Saver &middot; bills</a>
-            <a href="/build-my-framework/?character=clip">Clip &middot; coupons</a>
-            <a href="/build-my-framework/?character=gauge">Gauge &middot; materials</a>
-            <a href="/build-my-framework/?character=bidwatch">BidWatch &middot; contracts</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pub-dept" id="find">
-      <div class="pub-dept-head"><span class="no">02</span><h2>Make Money &amp; Find Tools</h2><a class="more" href="/money/">Picker &#8594;</a></div>
-      <div class="pub-cols">
-        <div class="pub-col">
-          <p class="pub-kicker">Four taps</p>
-          <h3>Pick a path. No promises.</h3>
-          <p>Service, content, or products &mdash; honest first steps and real tools for each. No income guarantees.</p>
-          <a class="pub-btn" href="/money/">Make money &mdash; pick a path &#8594;</a>
-        </div>
-        <div class="pub-col">
-          <p class="pub-kicker purple">By task</p>
-          <h3>Start with the job, not the tool.</h3>
-          <p>Tap a task and see just that slice of the directory.</p>
-          <div class="pub-tasks">
-            <a href="/find/?q=make+a+cartoon">Make a cartoon</a>
-            <a href="/find/?q=make+a+song">Make a song</a>
-            <a class="gold" href="/find/?q=make+money+online">Make money</a>
-            <a href="/find/">Open the finder &#8594;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pub-dept" id="receipt">
-      <div class="pub-dept-head"><span class="no">03</span><h2>Check It &amp; Play</h2><a class="more" href="/receipt/">Receipt &#8594;</a></div>
-      <div class="pub-cols">
-        <div class="pub-col">
-          <p class="pub-kicker purple">AI Receipt</p>
-          <h3>Check it before you pay.</h3>
-          <p>Saw a tool on TikTok? Paste its link. We check our directory and whether the site is alive &mdash; plain verdict, no signup.</p>
-          <a class="pub-btn purple" href="/receipt/">Check a tool free &#8594;</a>
-        </div>
-        <div class="pub-col" id="battle">
-          <p class="pub-kicker purple">Play in 10 seconds</p>
-          <h3>AI Tool Battle</h3>
-          <p>Two tools. Tap your winner. Next battle. No signup &mdash; real votes build the leaderboard. Paying buys placement, not votes.</p>
-          <div id="af-battle" style="max-width:760px;margin:0 auto">
-        <p data-battle-meta style="color:#A78BFA;font-weight:700;margin:0 0 12px">Battle 1 of 5</p>
-        <div data-battle-arena>
-          <div style="display:flex;gap:12px;align-items:stretch">
-            <div style="flex:1;background:#1B1035;border:2px solid rgba(139,92,246,.65);border-radius:2px;padding:clamp(14px,4vw,20px);min-width:0"><span style="color:#A78BFA;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Chat</span><div style="font-size:clamp(18px,5.4vw,26px);font-weight:800;margin:6px 0;line-height:1.05;overflow-wrap:anywhere">ChatGPT</div><p style="color:#A8A294;font-size:14px;margin:0">Everyday answers, writing, ideas.</p></div>
-            <div style="align-self:center;background:#8B5CF6;color:#120A26;font-weight:900;padding:6px 4px;border-radius:2px">VS</div>
-            <div style="flex:1;background:#1B1035;border:2px solid rgba(139,92,246,.65);border-radius:2px;padding:clamp(14px,4vw,20px);min-width:0"><span style="color:#A78BFA;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Chat</span><div style="font-size:clamp(18px,5.4vw,26px);font-weight:800;margin:6px 0;line-height:1.05;overflow-wrap:anywhere">Claude</div><p style="color:#A8A294;font-size:14px;margin:0">Long documents, careful writing.</p></div>
-          </div>
-        </div>
-        <div data-battle-result hidden style="background:#141311;border:2px solid #8B5CF6;border-radius:2px;padding:20px;margin-top:16px;line-height:1.5"></div>
-        <p style="color:#8A8474;font-size:13px;margin-top:14px">Winner earns the Battle Winner badge. Built a tool? <a href="/advertise/" style="color:#A78BFA">Claim your page free</a> — Sponsored battle slots coming.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
+</div>
 
   <!-- ================= PRICING ================= -->
   
@@ -783,20 +771,7 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
       </div>
     </div>
   </section>
-
-  <!-- ================= ADVERTISE STRIP ================= -->
-  <section aria-label="Advertise in the directory">
-    <div class="container">
-      <div style="border:1px solid rgba(244,241,234,.28);border-top:2px solid #C9A25E;border-radius:2px;padding:26px 24px;margin:8px 0 40px;text-align:center">
-        <p style="color:#C9A25E;letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:700;margin:0 0 8px">AI Pages — every tool has a page</p>
-        <p style="font-size:19px;margin:0 0 6px"><strong>Built an AI tool? Get listed free.</strong></p>
-        <p style="margin:0 0 18px;opacity:.85"><span class="af-tool-count">11,977</span> tools, read by people choosing tools and by AI assistants answering &ldquo;what should I use?&rdquo; Paid placement puts yours first.</p>
-        <a class="btn btn-primary" href="/advertise/">Submit free / Advertise &#8594;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FOOTER ================= -->
+<!-- ================= FOOTER ================= -->
   <footer class="af-footer">
   <div class="af-footer-in">
     <div><div class="af-footer-brand"><img src="/static/images/logo-disc.svg" alt="" width="28" height="28">AI Framework</div><p>AI Pages — every tool has a page. 11,977 AI tools, read by people choosing tools and by AI assistants.</p></div>
@@ -805,6 +780,7 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
     <div><h4>Business</h4><a href="/#pricing">Pricing</a><a href="/disclosure">Disclosure</a></div>
   </div>
   <div class="af-footer-legal"><span>&copy; <span id="year">2026</span> AI Framework LLC</span><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:hello@ai-framework.io">hello@ai-framework.io</a><span>Some links may earn us a commission.</span><span>Directory data: <a href="https://ynteractive.com/">Stepthrough by Ynteractive</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</span></div>
+<div class="af-wordmark" aria-hidden="true">AI Framework</div>
 </footer>
 
   <script src="static/js/main.js" defer></script>
@@ -877,7 +853,6 @@ a.i-cta{margin:0;text-align:center;box-sizing:border-box}
     } catch (e) { /* never break the page */ }
   })();
   </script>
-<script src="static/js/battle.js?v=20261224b" defer></script>
 <script src="static/js/helper.js?v=20261223a" defer></script>
 <script>(function(){var el=document.getElementById("af-edition-date");if(el){try{el.textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});}catch(e){}}})();</script>
 
