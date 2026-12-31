@@ -21,4 +21,9 @@ const chipCounts = [...page.matchAll(/data-filter="([\w-]+)"[^>]*>[^<]*\((\d+)\)
 ok(chipCounts === imp.entries.length, `chip counts sum ${chipCounts}`);
 ok(fs.readFileSync('sitemap-pages.xml', 'utf8').includes('https://ai-framework.io/adult/'), 'sitemap');
 ok(!fs.readFileSync('index.html', 'utf8').includes('/adult/'), 'not promoted on homepage');
+ok(page.includes('id="adult-pass"') && page.includes('$9/month'), 'adult pass section');
+ok(page.includes('not for sale yet') && page.includes('no charge today'), 'honest coming soon');
+ok(page.includes("source:'adult-pass-waitlist'"), 'waitlist source tagged');
+ok(page.includes('af-adult-pass-age'), '18+ confirmation');
+ok(!/buy\.stripe\.com/.test(page), 'no stripe checkout on adult page');
 console.log(`adult ${n}/${n}`);
