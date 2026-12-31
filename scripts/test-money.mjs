@@ -1,0 +1,10 @@
+import {readFileSync} from 'fs';
+const h=readFileSync('money/index.html','utf8');let p=0,f=0;
+const t=(n,c)=>{c?p++:(f++,console.log('FAIL',n))};
+t('logo',h.includes('logo-disc.svg'));t('disclosure',/Disclosure — read this first/.test(h));
+t('no guarantee',/No income guarantees/.test(h));t('adult link',h.includes('/adult/'));
+t('casino CA',/California:/.test(h)&&/no casino affiliate links/.test(h));
+t('no casino outbound',!/(stake\.com|betmgm|draftkings|fanduel)/i.test(h));
+t('gambler',h.includes('1-800-GAMBLER'));t('predictor scam',/Predictor/.test(h));
+t('legal states',/New Jersey/.test(h));t('canonical',h.includes('https://ai-framework.io/money/'));
+console.log(`money ${p}/${p+f}`);process.exit(f?1:0);
