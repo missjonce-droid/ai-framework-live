@@ -5,6 +5,9 @@ let n = 0; const ok = (c, m) => { assert(c, m); n++; };
 ok(page.includes('18+ adults only'), 'age notice');
 ok(!/organiz/i.test(page), 'no organized wording');
 ok(page.includes('Bricolage+Grotesque') && page.includes("h1,h2{font-family:'Bricolage Grotesque'"), 'fun display font headings');
+ok(page.includes('linear-gradient(92deg,#FF2E88,#FF3B30') && page.includes('#F5C15C'), 'spicy magenta/red/gold gradient');
+ok(page.includes('box-shadow:0 0 18px rgba(255,46,136,.55)'), 'glow chips');
+ok(page.includes('radial-gradient(900px 520px'), 'spicy page glow');
 ok(page.includes('rel="canonical" href="https://ai-framework.io/adult/"'), 'canonical');
 for (const id of ['companion', 'image-video', 'chat-roleplay', 'writing-audio-other']) {
   ok(page.includes(`data-filter="${id}"`), `chip ${id}`);
