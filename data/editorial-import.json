@@ -1,0 +1,36 @@
+{
+ "schemaVersion": 1,
+ "source": "Editorial additions verified against official vendor pages",
+ "imported": "2026-12-30",
+ "note": "Original descriptions. Official source checked 2026-12-30. App pricing free; individual model licenses vary.",
+ "count": 1,
+ "entries": [
+  {
+   "slug": "unsloth-creative-studio",
+   "name": "Unsloth Creative Studio",
+   "description": "Free local AI media studio inside Unsloth for creating and editing images, turning pictures into video with sound, generating speech and songs, and splitting audio into stems on your own computer. The app is free; each model you download carries its own license terms, so check commercial-use and regional limits before publishing or selling output.",
+   "category": "Creative Media",
+   "categories": [
+    "Creative Media",
+    "Image Generation",
+    "Video Generation",
+    "Music & Audio",
+    "Audio & Voice"
+   ],
+   "tags": [
+    "local-ai",
+    "image-generation",
+    "video-generation",
+    "text-to-speech",
+    "music-generation",
+    "open-source"
+   ],
+   "pricing": "free",
+   "website_url": "https://www.unsloth.ai/creative",
+   "kind": "tool",
+   "path": "/tool/unsloth-creative-studio",
+   "affiliate": false,
+   "source": "editorial-2026-12-30"
+  }
+ ]
+}
