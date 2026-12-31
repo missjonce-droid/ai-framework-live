@@ -30,6 +30,6 @@
     {"slug": "watermarkremovervideo", "kind": "featured", "starts_at": "2026-12-15", "expires_at": "2027-01-14", "source": "comp", "claimed": false},
     {"slug": "forme", "kind": "featured", "starts_at": "2026-12-15", "expires_at": "2027-01-14", "source": "comp", "claimed": false},
     {"slug": "orima", "kind": "featured", "starts_at": "2026-12-15", "expires_at": "2027-01-14", "source": "comp", "claimed": false},
-    {"slug": "fluxwriter", "kind": "featured", "starts_at": "2026-12-15", "expires_at": "2027-01-14", "source": "comp", "claimed": false}
+    {"slug": "fluxwriter", "kind": "featured", "starts_at": "2026-12-15", "expires_at": "2027-01-14", "source": "comp", "claimed": true}
   ]
 }
