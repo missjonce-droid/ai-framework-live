@@ -18,7 +18,8 @@ h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.01
 h1{font-size:clamp(36px,7.5vw,56px);font-weight:800;line-height:1.02;margin:22px 0 8px}
 h1 em{font-style:normal;background:linear-gradient(92deg,#FF2E88,#FF3B30 52%,#F5C15C);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:clamp(24px,4vw,32px);font-weight:800;margin:0 0 8px}
-.sub{color:#C9C4B8;font-size:17px;max-width:720px;margin:0 0 20px}
+.sub{color:#C9C4B8;font-size:17px;max-width:720px;margin:0 0 14px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.jump a{border:1px solid rgba(245,193,92,.55);color:#F5C15C;text-decoration:none;padding:8px 14px;font-weight:700;font-size:14px}.jump a:hover{border-color:#FF2E88;color:#FF8FBF}
 .disclosure{border:1px solid rgba(255,46,136,.55);background:rgba(255,46,136,.07);padding:16px 20px;margin:0 0 26px}
 .disclosure h2{font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:#FF8FBF;margin:0 0 10px}
 .disclosure ul{margin:0;padding-left:20px;color:#E8E3D8;font-size:15px}
@@ -67,8 +68,9 @@ footer{color:#A8A294;font-size:14px;margin-top:36px;border-top:1px solid rgba(24
 <header class="top"><a href="/" aria-label="AI Framework home"><img src="/static/images/logo-disc.svg" alt="AI Framework logo" width="44" height="44"></a><a class="brand" href="/">AI Framework</a><span class="pill">ADULT / 18+</span></header>
 <h1>Adult AI tools, <em>after dark.</em></h1>
 <p class="sub">101 adults-only tools. Six simple categories. Pick one, search, compare pricing — every tool has its own page.</p>
+<nav class="jump" aria-label="On this page"><a href="#browse">Browse tools</a><a href="#affiliate">Affiliate partners</a><a href="#adult-advertise">Advertise — $99 / $49</a><a href="#adult-pass">Adult Pass waitlist</a><a href="#disclosure">Disclosure</a></nav>
 
-<div class="disclosure" role="note" aria-label="Disclosure">
+<div class="disclosure" id="disclosure" role="note" aria-label="Disclosure">
 <h2>Disclosure — read before you click</h2>
 <ul>
 <li><strong>18+ adults only.</strong> Everything here is for fictional-adult use.</li>
@@ -91,7 +93,7 @@ footer{color:#A8A294;font-size:14px;margin-top:36px;border-top:1px solid rgba(24
 <a class="cta" href="#adult-pass">Join the waitlist</a></div>
 </div>
 
-<nav class="tiles" aria-label="Filter by category">
+<nav class="tiles" id="browse" aria-label="Filter by category">
 <button class="tile active" data-filter="all" aria-pressed="true"><strong>All</strong><span>101 tools</span></button>
 <button class="tile" data-filter="chat" aria-pressed="false"><strong>Chat</strong><span>29 tools · Uncensored chat &amp; roleplay</span></button>
 <button class="tile" data-filter="girlfriend" aria-pressed="false"><strong>Girlfriend</strong><span>32 tools · AI girlfriends, boyfriends &amp; companions</span></button>

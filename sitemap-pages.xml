@@ -237,10 +237,6 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://ai-framework.io/category/featured/</loc>
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
     <loc>https://ai-framework.io/category/finance/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
@@ -429,4 +425,7 @@
   <url><loc>https://ai-framework.io/news/california-saas-ai-tax-2027/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ai-framework.io/news/unsloth-creative-studio/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://ai-framework.io/adult/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ai-framework.io/receipt/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ai-framework.io/checklist/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://ai-framework.io/find/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
