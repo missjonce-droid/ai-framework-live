@@ -2,11 +2,17 @@
 // Selection is editorial and deterministic; paid placement never affects
 // inclusion or order. Featured/Sponsored entries are labeled from
 // data/placements.json. Re-run after directory updates: node scripts/build-top-agents.mjs
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 const dir = JSON.parse(readFileSync('data/directory-index.json', 'utf8'));
 const placements = JSON.parse(readFileSync('data/placements.json', 'utf8')).placements || [];
 const today = new Date().toISOString().slice(0, 10);
+// Pricing verification overlay (display only; never affects selection/order).
+const pricingOverlay = {};
+for (const b of [1, 2]) {
+  const p = `data/top-agents-pricing-batch${b}.json`;
+  if (existsSync(p)) Object.assign(pricingOverlay, JSON.parse(readFileSync(p, 'utf8')).entries || {});
+}
 const badge = {};
 for (const p of placements) {
   if ((p.kind === 'featured' || p.kind === 'sponsored') && p.starts_at <= today && today <= p.expires_at)
@@ -99,7 +105,7 @@ const sections = groups.map((g, i) => `
 <section id="g${i + 1}"><h2>${i + 1}. ${esc(g.name)} <span class="count">(${g.tools.length})</span></h2>
 <p class="blurb">${esc(g.blurb)}</p>
 <div class="grid">
-${g.tools.map(t => `<article class="card"><h3><a href="/tool/${esc(t.slug)}/">${esc(t.name)}</a>${badge[t.slug] ? ` <span class="badge">${badge[t.slug]}</span>` : ''}</h3><p>${esc(t.description)}</p><p class="meta">${priceLabel(t.pricing)} · ${esc(t.category)}</p></article>`).join('\n')}
+${g.tools.map(t => `<article class="card"><h3><a href="/tool/${esc(t.slug)}/">${esc(t.name)}</a>${badge[t.slug] ? ` <span class="badge">${badge[t.slug]}</span>` : ''}</h3><p>${esc(t.description)}</p><p class="meta">${priceLabel(pricingOverlay[t.slug]?.pricing || t.pricing)}${pricingOverlay[t.slug]?.status === 'verified' ? ` · pricing verified ${pricingOverlay[t.slug].last_verified}` : pricingOverlay[t.slug] ? ' · pricing unverifiable ' + pricingOverlay[t.slug].last_verified : ''} · ${esc(t.category)}</p></article>`).join('\n')}
 </div></section>`).join('\n');
 
 const toc = groups.map((g, i) => `<li><a href="#g${i + 1}">${esc(g.name)}</a> (${g.tools.length})</li>`).join('');

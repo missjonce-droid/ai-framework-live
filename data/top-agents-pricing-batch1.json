@@ -1,0 +1,1063 @@
+{
+ "checked": "2026-12-30",
+ "batch": 1,
+ "groups": [
+  "Coding & developer agents",
+  "Customer support agents",
+  "General-purpose & multi-agent",
+  "Marketing & content agents",
+  "Sales & outreach agents"
+ ],
+ "entries": {
+  "aim": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://aim.vision/",
+   "evidence": "Official homepage shows commercial deployment and 'Request an AIM platform overview' with no pricing, free plan, or trial listed."
+  },
+  "airia": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://airia.com",
+   "evidence": "Official homepage/terms reference fees and a pricing page/order form, but no current own free/paid plan tiers were retrieved; third-party tier listings conflict (free+$50/$250 vs $25 Professional trial)."
+  },
+  "art-of-x": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://getminds.ai/llm-info",
+   "evidence": "Own Minds page: Pay as you go $0.12/response, Pro $199/user/month, Enterprise custom; 'Minds does not sell Free... plans.'"
+  },
+  "auto-gpt": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://agpt.co/pricing",
+   "evidence": "Own pricing as reported from agpt.co/pricing: self-host $0, hosted Pro $50/mo (7-day trial), Max $320/mo; no free hosted plan."
+  },
+  "autogen-microsoft": {
+   "pricing": "free",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://github.com/microsoft/autogen",
+   "evidence": "Official GitHub repo: open-source framework, code MIT/docs CC-BY-4.0; no paid tier. Repo now archived/no longer maintained."
+  },
+  "capably": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.capably.ai/",
+   "evidence": "Official homepage is enterprise sales-led with no pricing, free plan, or trial listed."
+  },
+  "chatsistant": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://chatsistant.com/llms/",
+   "evidence": "Own site references Launch Free plan plus Essential $10/mo and higher paid tiers; 30-day trial also offered."
+  },
+  "claude-computer-use": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.anthropic.com/news/claude-opus-4-5",
+   "evidence": "Anthropic: computer-use capable models via Claude API at per-token pricing (e.g. Opus 4.5 $5/$25 per million tokens); no free computer-use tier."
+  },
+  "crewai": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://crewai.com/pricing",
+   "evidence": "Own pricing: Basic Free (50 workflow executions/month), Enterprise Custom."
+  },
+  "eternalai": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://eternalai.org/create-an-ai-girlfriend",
+   "evidence": "Own page: diamond packs $0.99-$199.99 / creator cost 100 diamonds, with 50 lifetime free preview messages; free text/limited access plus paid media/subscriptions."
+  },
+  "flova": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.flova.ai/en/ai-info-page/",
+   "evidence": "Own page: 'free access to try core workflow' / limited free allowance; Personal Starter $20/mo, Basic $50, Plus $100, Pro $200."
+  },
+  "google-adk": {
+   "pricing": "free",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://github.com/google/adk-docs",
+   "evidence": "Official GitHub: open-source toolkit, Apache-2.0 license."
+  },
+  "jinxo": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://getjinxo.com/llms.txt",
+   "evidence": "Own llms.txt: 'Jinxo Free costs nothing... Plus is $7.99 a month and Max is $14.99 a month.'"
+  },
+  "langflow": {
+   "pricing": "free",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.langflow.org/",
+   "evidence": "MIT open-source; self-hosted package and Desktop $0. Hosted DataStax version removed 2026-04-09; IBM support sold separately."
+  },
+  "langgraph": {
+   "pricing": "free",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.langchain.com/langgraph",
+   "evidence": "MIT open-source library, free for commercial use; LangSmith tracing/deployment is a separate paid service."
+  },
+  "metis-ai": {
+   "pricing": "free",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://metis.f1shy312.com",
+   "evidence": "Own site FAQ: 'Is Metis free? Source code available under MIT license. You provide machine/server; model providers may charge separately.'"
+  },
+  "microsoft-agent-framework": {
+   "pricing": "free",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://learn.microsoft.com/agent-framework/",
+   "evidence": "MIT-licensed open-source framework, $0; costs are model/Azure services used."
+  },
+  "mistral-ai": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://mistral.ai/pricing/",
+   "evidence": "Own pricing: Free plan, Pro $14.99/mo, Max $74.99/mo, Team $24.99/user/mo, plus pay-as-you-go API."
+  },
+  "nextbrowser": {
+   "pricing": "free",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://nextbrowser.com/llms.txt",
+   "evidence": "Own llms.txt: 'Completely free \u2014 no profile limits... AGPL-3.0 open source, no paid tiers.'"
+  },
+  "penetrify-cloud": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.penetrify.cloud/en/pricing/penetrify/",
+   "evidence": "Own pricing: Starter $100/mo to Enterprise $7,500/mo; first full scan $29. Free security grade is a lead-in check, not a free plan."
+  },
+  "polymath-robotics-autonomous-navigation-modules": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.polymathrobotics.com/",
+   "evidence": "Official homepage: 'Talk to an expert', no pricing/free plan listed. Free-in-simulation claim is from 2022 launch post, not current pricing."
+  },
+  "pydantic-ai": {
+   "pricing": "free",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://ai.pydantic.dev/",
+   "evidence": "MIT open-source SDK, free; optional Logfire observability is separate (free Personal, paid Team/Growth)."
+  },
+  "smurf-ai": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://smurfai.com/",
+   "evidence": "Listed domain smurfai.com now resolves to a GoDaddy domain-for-sale page ($995 for domain); no product/pricing found."
+  },
+  "soul-machines-studio": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.soulmachines.com/studio-pricing",
+   "evidence": "Own Studio pricing: Free $0 forever (0 interactive minutes), Basic/Plus/Pro paid (e.g. Plus $1,069/yr, Pro $29,160/yr annual)."
+  },
+  "stackgen": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://docs.stackgen.com/sre/community-edition",
+   "evidence": "Own docs: 'Aiden for SRE Community Edition is a free account... SSO/audit/advanced RBAC/dedicated support are on paid plans. Contact sales.'"
+  },
+  "swarm-openai": {
+   "pricing": "free",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://github.com/openai/swarm",
+   "evidence": "Official GitHub: MIT License, public educational framework; replaced by OpenAI Agents SDK for production."
+  },
+  "travelplan": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.guidego.app/",
+   "evidence": "Own GuideGo site: Starter Free (3 one-day plans), Pro Monthly $7/mo, Pro Yearly $29/yr."
+  },
+  "voltagent": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://voltagent.dev/",
+   "evidence": "Framework free/MIT; VoltOps console Developer $0, Core $50/mo, Pro $250/mo, Enterprise custom on own pricing page."
+  },
+  "werd-vibe-write-with-multi-agent-ai": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://werd.ai/",
+   "evidence": "Own homepage pricing: Hobby $7/mo, Pro $16/mo, Business 'Let's talk'; no free plan (7-day trial in terms)."
+  },
+  "zenduty": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://zenduty.com/pricing/",
+   "evidence": "Own pricing (now Xurrent IMR): Starter $6/user/mo, Growth $16/user/mo, Enterprise quote; 'FREE 14 DAY TRIAL' only, no free plan."
+  },
+  "bennu-agent-screw-prompts-run-infra": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.ai.bennudata.com/",
+   "evidence": "Official homepage shows 'Try Now' with no pricing, plans, or free/paid terms."
+  },
+  "bluebox-ai": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://bluebox.ai/pricing/",
+   "evidence": "Official pricing: Free $0 (5 GiB/month, 100 AI units, no credit card) and Pro $75/month."
+  },
+  "browserbase": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://docs.browserbase.com/account/billing/plans",
+   "evidence": "Official docs/pricing: Free $0, Developer $20, Startup $99."
+  },
+  "bugster": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.bugster.dev/",
+   "evidence": "Official homepage pricing: Starter $0 (70 E2E runs/month) and Team tier (custom volume, contact)."
+  },
+  "copilot4devops": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://copilot4devops.com/copilot4devops-vs-github-copilot/",
+   "evidence": "Official site: Plus $30/user/mo billed annually ($40 monthly), Ultimate $40 ($50 monthly), Enterprise custom; 15-day free trial."
+  },
+  "cursor": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://cursor.com/start",
+   "evidence": "Official Cursor page: Hobby Free (limited Agent/Tab), paid Start and Individual plans."
+  },
+  "dasha": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://dasha.ai/pricing",
+   "evidence": "Official pricing: Free trial $10 welcome credit; Pay as you go $0.08 per connected minute, top up from $10; Enterprise custom."
+  },
+  "duosoft": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://duosoft.co/",
+   "evidence": "Official homepage describes custom software/consulting and a 30-minute discovery call, with no pricing or plan terms."
+  },
+  "gitmore": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://gitmore.io/",
+   "evidence": "Official homepage pricing: Free $0 forever, Starter $4.99/month, Pro $8.99/month."
+  },
+  "greptile-ai": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.greptile.com/content-library/what-is-code-review",
+   "evidence": "Official Greptile page: 'There is no permanent free plan'; 100 free credits valid 2 weeks, then Pro $1/credit."
+  },
+  "hol-guard": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://hol.org/pricing",
+   "evidence": "Official HOL pricing: HOL Guard on own computer always free; paid plans Blue $8/month, Gold $20, Gold+ $50 for Guard Cloud."
+  },
+  "jazzberry": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://cartpole.com/",
+   "evidence": "Official cartpole.com homepage contains only 'Cartpole / Contact Us' with no pricing."
+  },
+  "kindo-ai": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.kindo.ai/company",
+   "evidence": "Official Kindo company page: 'Pricing: Custom, quoted after a demo.'"
+  },
+  "kosuke": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://kosuke.ai/docs/get-started/quickstart",
+   "evidence": "Official Kosuke docs: after 7-day Premium trial users are on Free (1,200 sandbox credits, granted once, never refill); Premium $19/month."
+  },
+  "linked-api": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://linkedapi.io",
+   "evidence": "Official homepage pricing: Core \u20ac70/seat/mo, Plus \u20ac105/seat/mo, start with 7-day free trial."
+  },
+  "litescrape": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://litescrape.com/pricing",
+   "evidence": "Official pricing: $0.15 per 1,000 requests, $10 top-ups; 2,500 free credits on signup."
+  },
+  "localazy": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://localazy.com/pricing",
+   "evidence": "Official pricing/FAQ: free plan for up to 200 source keys; paid plans (e.g. Autopilot $94/mo, Business $210/mo)."
+  },
+  "mastra": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://mastra.ai/ai-agent-platform",
+   "evidence": "Official Mastra platform pricing: Free $0/month, Starter $25/month, Team $250/month, Enterprise custom; framework open source Apache 2.0."
+  },
+  "nelly": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://nelly.is/pricing",
+   "evidence": "Official pricing: Free $0/month, Pro $9/month, Pro+ $20/month."
+  },
+  "octuo": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.tutuo.ai/en/octuo/pricing/",
+   "evidence": "Official pricing: Starter $20 USD/month; eligible new accounts get 150 OC trial credits once, no card."
+  },
+  "openai-agents-sdk": {
+   "pricing": "free",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://github.com/openai/openai-agents-python",
+   "evidence": "Official OpenAI repository: MIT License; SDK installed via pip with no SDK fee."
+  },
+  "qa-tech": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://qa.tech/pricing",
+   "evidence": "Official pricing: Free Trial $0 with 10 credits; Starter $89/month; Growth/Enterprise custom."
+  },
+  "retell-ai": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.retellai.com/comparisons/retell-vs-livekit",
+   "evidence": "Official Retell page: pay as you go from $0.07/min, $10 free credits for new accounts, no platform fee."
+  },
+  "runcell-jupyter-ai-agent": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.runcell.dev/",
+   "evidence": "No official pricing snippet retrieved from runcell.dev in search; direct official page fetch was rate-limited (429) and not retried."
+  },
+  "snorkell": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.penify.dev/",
+   "evidence": "No official pricing found on penify.dev/docs in search; direct official page fetch was rate-limited (429) and not retried."
+  },
+  "testlabs": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://testlabs.ai/faq",
+   "evidence": "Official TestLabs FAQ: Basic $19, Standard $34, Premium $49."
+  },
+  "trellis-ai": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://runtrellis.com/",
+   "evidence": "Official runtrellis.com shows 'Book demo' with no pricing or plan terms."
+  },
+  "trymito": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.trymito.io/plans",
+   "evidence": "Official Mito plans: $0 plan (150 AI completions/month) and $20/user/month paid plan."
+  },
+  "turingmind-ai": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.turingmind.ai/terms",
+   "evidence": "Official Terms define 'Free Software' as a feature-limited version at no/reduced cost, distinct from paid/commercial versions."
+  },
+  "unimus": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://unimus.net/pricing.html",
+   "evidence": "Official pricing: Free tier 10 device licenses, no time limit, $0; Standard $6.90/device/year."
+  },
+  "aircover": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.aircover.ai/pricing",
+   "evidence": "Official pricing: per-user pricing by team size, custom quote/proposal; build first agent free (trial), no free plan listed."
+  },
+  "callbooker": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://callbooker.com/",
+   "evidence": "Official site/terms: Free plan with 10 AI talk minutes once, no card; paid plans from $39/mo (200 min)."
+  },
+  "chronox-ai": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://chronox.ai/pricing-plan",
+   "evidence": "Official pricing/terms: Growth and Business subscriptions with monthly AI credits; terms reference free accounts and free credits."
+  },
+  "convoso": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.convoso.com/pricing",
+   "evidence": "Official pricing page is quote-based (per-agent, annual plans, carrier fees separate); no free plan/trial, live demo instead."
+  },
+  "flowise": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://flowiseai.com/",
+   "evidence": "Official homepage pricing: Free $0 (2 flows, 100 predictions/mo), Starter $35/mo, Pro $65/mo; self-hosted open source free."
+  },
+  "goagentic": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.goagentic.com/",
+   "evidence": "Official site: founding plan $750/mo month-to-month for up to 1,000 prospects/mo; no free plan listed."
+  },
+  "haystack": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.deepset.ai/pricing",
+   "evidence": "Haystack framework is Apache-2.0 free/open source; deepset platform pricing: Studio $0, Enterprise custom."
+  },
+  "hello-fr": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://hello.fr/",
+   "evidence": "Official pricing reported as single plan \u20ac20/mo excl. VAT up to 200 calls, \u20ac0.15/call beyond; no permanent free plan."
+  },
+  "kylon": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://kylon.io/pricing",
+   "evidence": "Official pricing: Bring Your Own Agent $0/mo, Core from $50/mo, Pro/Ultra custom; new workspaces get 100 free credits."
+  },
+  "leadmagic": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://leadmagic.io/pricing",
+   "evidence": "Official pricing: Essential $99/mo, Growth $249, Professional $499, Ultimate $849; no free plan (trial credits for approved workspaces only)."
+  },
+  "lemlist": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.lemlist.com/pricing",
+   "evidence": "Official pricing: Email from $55/mo billed yearly ($69 monthly), Multichannel $87/user/mo yearly; 14-day trial, no free plan listed."
+  },
+  "linkrobot": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://linkrobot.ai/",
+   "evidence": "Pricing reported from vendor: Free $0 (1 project, 50 URLs), Basic $19/mo, Advanced $45/mo."
+  },
+  "manychat": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://manychat.com/pricing",
+   "evidence": "Official pricing: Free $0 (25 active contacts/mo), Essential $17/mo, Pro $39, Business $99, Advanced $199."
+  },
+  "manyreach": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.manyreach.com/pricing",
+   "evidence": "Official pages: 250 free credits on signup, then pay-as-you-go packs from $99 or Business $79/mo, Agency $299/mo; no permanent free plan."
+  },
+  "nooks": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.nooks.ai/pricing",
+   "evidence": "Official pricing page: custom quote across five modules, no published prices, no free plan/trial; demo/quote form."
+  },
+  "novius": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.novius.ai/",
+   "evidence": "No indexed official novius.ai pricing page found; third-party prices conflict (~$179/mo vs ~$314/mo Basic) and one source says tool no longer available."
+  },
+  "overloop-ai": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://overloop.com/pricing",
+   "evidence": "Official pricing: Starter $69/user/mo, Growth $99/user/mo, Enterprise custom; 7-day free trial, no permanent free plan."
+  },
+  "pancake": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://pancake.ai/pricing",
+   "evidence": "Official pricing: pay-as-you-go $1/1,000 credits and Growth $995/mo (Dec 2026; older self-serve from $99/mo); 7-day card trial, no free plan."
+  },
+  "repbot": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://repbot.ai/pricing/",
+   "evidence": "Official pricing: continuing Free plan $0 (10 credits/30 days, 1 profile), paid plans $39/$65/$95 per profile/mo."
+  },
+  "run-solo-studio": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://runsolostudio.com",
+   "evidence": "Official site/Gumroad: Solo Operator Stack $79 one-time, smaller kit $29; free Sunday Review template is a lead magnet, no free plan for main product."
+  },
+  "salesforge": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.salesforge.ai/pricing",
+   "evidence": "Official pricing: Pro $48/mo ($40 annual), Growth $96/mo ($80 annual), Agent Frank from $499/mo; 14-day trial, no permanent free plan."
+  },
+  "saleshandy": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.saleshandy.com/pricing",
+   "evidence": "Official pricing: Starter $41/mo ($34 annual), Pro $99 ($76), Scale $189 ($149); 7-day trial, no free plan."
+  },
+  "scalarvoice": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://scalarvoice.com/",
+   "evidence": "Vendor site checked 2026-12-30: $279/mo (300 connected minutes, then $0.25/min), free 7-day pilot; no free plan found."
+  },
+  "seamless-ai": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://seamless.ai/pricing",
+   "evidence": "Official pages/help: Free license $0 with 50 credits (non-replenishing); Basic/Pro paid licenses quote-only."
+  },
+  "strictly": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://strictly.ai/",
+   "evidence": "Official pricing: Start $297/mo, Grow $497, Thrive $997 (yearly discounts); free mockup before purchase, no free plan/trial."
+  },
+  "systeme-io": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://systeme.io/",
+   "evidence": "Official pricing: Free $0 (2,000 contacts, no card, no time limit), Startup $17/mo, Webinar $47, Unlimited $97."
+  },
+  "vapi": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://vapi.ai/pricing",
+   "evidence": "Official pricing: usage-based $0.05/min hosting plus provider costs, $5 starting credits; optional Core $29/mo; no free plan."
+  },
+  "wiza": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://wiza.co/pricing",
+   "evidence": "Official pricing: Free $0 (20 valid emails, 5 phone numbers), Starter $49/user/mo, Email $99, Email+Phone $199."
+  },
+  "woodpecker": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://woodpecker.co/pricing/",
+   "evidence": "Official pricing: paid usage tiers (Email from $39/mo for 5,000 emails; LinkedIn $29/mo); 14-day trial, no free plan."
+  },
+  "yena": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.yena.ai/blog/free-ats-system-complete-guide-2026",
+   "evidence": "Official Yena pages: no permanent free tier, free trial only, plans from \u20ac99/user/mo."
+  },
+  "agent-brennan-geo": {
+   "pricing": "free",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://agentbrennan.com/geo-evidence-lab/",
+   "evidence": "Official page: 'A separate free, read-only working tool' and 'Use the free Agent Brennan GEO Tool'."
+  },
+  "agentwp": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://wordpress.com/ai/",
+   "evidence": "Official WordPress AI page: external AI agent 'Included with all paid and free plans'; 'WordPress Agent' cost 'Included with paid plans'; FAQ: MCP on every paid and free plan, Agent with paid plans."
+  },
+  "ai-auto-blogger": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://ai-autoblogger.com/",
+   "evidence": "Official site returned only 'Error. Page cannot be displayed.' No official pricing evidence found in search."
+  },
+  "alli-ai": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.alliai.com/",
+   "evidence": "Official homepage: 'Start your free trial', '10 days free. Cancel anytime', '30 Day, Money-Back Guarantee... refund every cent'. Trial-only, no free plan."
+  },
+  "articly-ai": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://lp.articly.ai/",
+   "evidence": "Official landing page fetched contains no pricing/free-plan information; official pricing page fetch was rate-limited (429) and not retried."
+  },
+  "atoms": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://help.atoms.dev/en/articles/12129587-plans-and-credits",
+   "evidence": "Official Atoms Help: 'Free remains available'; table Free $0, Basic $20/month, Pro/Max paid tiers."
+  },
+  "engauge-ai": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.engaugeai.net/",
+   "evidence": "Official homepage: 'choose a plan that fits your needs. New users can enjoy a free trial of 7 days or 15,000 credits'. Trial-only."
+  },
+  "founderpal": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://founderpal.ai/blog/best-ai-blog-writer",
+   "evidence": "Official FounderPal pages: free Business Plan Generator (no email required); paid one-time Starter $49 / Founder $99 lifetime."
+  },
+  "groas": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://groas.com/",
+   "evidence": "Official homepage: 'Start for free. Card required, so you can start paid jobs any time. Pay as you go. No monthly fee'; '$0 to start... pay only for what groas does'."
+  },
+  "hivehubai": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://creatorroam.com/",
+   "evidence": "Official Creator Roam homepage (search snippet): 'Free is $0... Creator Pro is $19 a month... No card to start'; HiveHub page: 'HiveHubAI is now Creator Roam'."
+  },
+  "imini-ai-agent": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://imini.com",
+   "evidence": "Official homepage: 'Free credits daily' and 'Full access from just $8.33/mo', annual plans/Upgrade."
+  },
+  "juphy": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.juphy.com/pricing/",
+   "evidence": "Official pricing page (search snippet): Starter $19/month, Essentials $49/month, Scale $99/month, each '14-day free trial'; 'All plans include A 14-day free trial'."
+  },
+  "jynno": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://jynno.com",
+   "evidence": "Official homepage metadata: 'Price: 3.99 to 1799.88 USD'; credit-based generation, no free plan stated."
+  },
+  "limechat": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.limechat.ai/pricing",
+   "evidence": "Official pricing page (search snippet): 'Get Personalized Pricing', pricing by suite/volume/tier, 'Talk to Sales'; official comparison lists LimeChat $199/mo + $399/mo."
+  },
+  "meetedgar": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://meetedgar.com/ppc/automate-your-social",
+   "evidence": "Official MeetEdgar pages: Eddie $29.99/mo ($24.91 annual), Edgar $49.99/mo ($41.58 annual); 'Free trial: 30-day free trial'."
+  },
+  "olivya": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://olivya.app/",
+   "evidence": "Official site fetch failed (unresolvable/no HTTP status); not retried per fetch-failure instruction."
+  },
+  "orima": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://orima.tech/",
+   "evidence": "Official site fetch failed (DNS/timeout/connection refused); not retried per fetch-failure instruction."
+  },
+  "pinster-ai": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://pinster.io/",
+   "evidence": "Official homepage Pricing: Free tier listed; Pro Monthly $6.99 / Yearly $59.99."
+  },
+  "pixeldojo": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://pixeldojo.ai",
+   "evidence": "Official homepage: 'Free $0 - 3 video or photo effects a day... No card needed' plus Lite $10/mo, Pro $25/mo, Pro Max $50/mo."
+  },
+  "poptin": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.poptin.com/pricing/",
+   "evidence": "Official pricing page (search snippet): 'FREE, $0' plan, 'open a free account... for 1,000 visitors. No credit card required', plus paid Growth/Enterprise."
+  },
+  "prolevelmax": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://prolevelmax.com",
+   "evidence": "Official homepage: '$2 Free credit for new users', 'Get $2 on sign-up', 'Pay per use, no subscription' with per-call prices."
+  },
+  "quila": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.quila.ai/terms-of-service",
+   "evidence": "Official site: 'Start your free trial'; official Terms refer to purchases, subscription cancellation and 'end of the current paid term'."
+  },
+  "saagasolve": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://saagasolve.com/",
+   "evidence": "Official homepage FAQ: 'The first fix is free. After that, plans start at $3,000 a month.' Price Range: From $3,000 a month."
+  },
+  "seo-optimized-article-writer-aisento": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://aisento.com/agent/seo-optimized-article-writer",
+   "evidence": "Official agent page fetched contains an SEO article only, no pricing; official search returned no pricing page."
+  },
+  "seopress": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.seopress.org/features/openai/ref/621/",
+   "evidence": "Official page: '21 tools in SEOPress Free' vs '39 tools with SEOPress PRO'; AI features 'premium feature. Go PRO'; AI Credits 'from $19/month'."
+  },
+  "snov-io": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://snov.io/",
+   "evidence": "Official homepage: 'Get started absolutely for free and upgrade whenever you want. No credit card necessary.'"
+  },
+  "tesselith": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://tesselith.com/",
+   "evidence": "Official homepage: 'Free account, no card required', 'Compare every plan, including Free', paid Starter $15/mo to Agency $149/mo; price range 0-149 USD."
+  },
+  "vista-social": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://vistasocial.com/insights/vista-social-vs-buffer/",
+   "evidence": "Official Vista pages: Professional $99/month, Advanced $199/month, 'Every plan starts with a 14-day free trial'; Ask Vista usage depends on plan."
+  },
+  "wizishop": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://wizishop.com/",
+   "evidence": "Official homepage: 'Everything is included in your subscription'; 'Free trial - no credit card required - access to all features'."
+  },
+  "zenie": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://zepic.com/latest-news/shopify-app-launch",
+   "evidence": "Official ZEPIC pages: Zenie available across all plans; Shopify launch lists 'Free Plan: Completely free' plus Starter/Growth/Pro, 'plans start at $23/month'; also 14-day trial."
+  },
+  "activechatai": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://activechat.ai/pricing/",
+   "evidence": "Official pricing: Company License $3,995 one-time, Developer License $9,995 one-time; no monthly fees."
+  },
+  "agent-one": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://agnt.one/",
+   "evidence": "Official site: Starter $8/month after 7-day free trial, Basic $50/month, Standard $150/month."
+  },
+  "ai-desk": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://aidesk.sg/",
+   "evidence": "Official site: self-serve Free US$0/mo for 50 chats or US$39/mo for 500 chats; done-for-you builds from S$4,000, running from S$900/month."
+  },
+  "aihelp": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://aihelp.net/Terms-of-Service-AIhelp.net-2017.pdf",
+   "evidence": "Official terms: 21-day free trial, after which payment is required to continue; price shown in order interface/pricing page."
+  },
+  "answer-hq": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://answerhq.co/",
+   "evidence": "Official site: Basic $199/month, Pro $299/month, Growth contact us; 14-day free trial."
+  },
+  "automatic-chat": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://automatic.chat/",
+   "evidence": "Official homepage offers 'Create a Free Bot'/'Try for Free'; official terms state subscription pricing tiers are shown on automatic.chat/pricing with a 7-day trial on new plans."
+  },
+  "cassidy": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.cassidyai.com/pricing",
+   "evidence": "Official pricing page lists Starter, Business and Enterprise plans, a 14-day free trial, and paid credit top-ups/custom plans."
+  },
+  "cobbai": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://cobbai.com/pricing/",
+   "evidence": "Official pricing: Essential \u20ac39, Advanced \u20ac59, Enterprise \u20ac99 per seat/mo billed annually, plus AI credits."
+  },
+  "cosupport-ai": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://cosupport.ai/",
+   "evidence": "Official site: $0.50 per AI-resolved ticket after first 1,000 free AI responses in pilot; unresolved tickets cost nothing."
+  },
+  "feedbackchat": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.feedbackchat.com/faq",
+   "evidence": "Official FAQ: Free plan has no time limit, 50 AI conversations/month; Pro \u20ac29/month incl. VAT or \u20ac290/year."
+  },
+  "freshworks": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.freshworks.com/freshdesk/helpdesk-system/",
+   "evidence": "Official Freshdesk pages: $0 for 1-2 agents for 6 months; paid Growth from $19/agent/month billed annually."
+  },
+  "helpdesk": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.helpdesk.com/pricing-legacy/",
+   "evidence": "Official pricing: Team $29/mo per user billed annually, Business $50/mo per user billed annually, Enterprise individual contract; 14-day free trial."
+  },
+  "helploom": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://helploom.com/",
+   "evidence": "Official site: Free $0/month (50 AI messages), Base $29/month, Plus $59/month."
+  },
+  "intellichat": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://intellichat.io/",
+   "evidence": "Official website in input now serves unrelated casino content; no IntelliChat pricing evidence found on own site."
+  },
+  "intelswift": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://intelswift.com/en/terms-and-conditions/",
+   "evidence": "Official terms: service offered on subscription basis with fixed subscription fee for agent seats plus consumption-based AI component; pricing via order form/pricing calculator."
+  },
+  "jotform-ai-agents": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://m.jotform.com/ai/gmail-agent/pricing/",
+   "evidence": "Official Jotform pricing: Starter FREE with 5 agents/100 monthly conversations; Bronze $34/month."
+  },
+  "landbot": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://landbot.io/pricing",
+   "evidence": "Official pricing: Free \u20ac0 forever, 100 chats/mo, no AI chats; Starter \u20ac32/mo billed annually with 100 AI chats."
+  },
+  "leena-ai": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://leena.ai/pricing",
+   "evidence": "Official pricing page: custom quote; Universal Assistant flat license per employee per year, AI Colleagues platform fee plus token usage."
+  },
+  "needle": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://needle.app/",
+   "evidence": "Official site: $69/month per connected account, lead lists included; 7-day free trial."
+  },
+  "parloa": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.parloa.com/platform/pricing/",
+   "evidence": "Official pricing page: consumption-based pricing, per minute for voice and per interaction for chat, custom plans by deployment."
+  },
+  "raya-by-teammates-ai": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.teammates.ai/customer-service-ai/",
+   "evidence": "Official page: 'Raya starts free and runs on monthly Credit plans'; product offer price listed as 50 USD."
+  },
+  "repli": {
+   "pricing": "unknown",
+   "status": "unverifiable",
+   "last_verified": "2026-12-30",
+   "source_url": "https://loveatwurstsight.com/",
+   "evidence": "Official website in input now serves unrelated gambling/spam-style content; no Repli pricing evidence found on own site."
+  },
+  "ropes-ai": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.ropes.ai/blog/13-essential-tools-transforming-talent-acquisition-in-2025",
+   "evidence": "Official Ropes blog listing for Ropes: 'Contact for pricing (credit based consumption model)'."
+  },
+  "startconvo": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://startconvo.vercel.app/",
+   "evidence": "Official site pricing: Free $0/month, Premium $29/month, Enterprise $89/month."
+  },
+  "supportai": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://supportai.com/",
+   "evidence": "Official site pricing: Free $0/mo (20 messages), Starter $29/mo, Pro $49/mo, Enterprise $89/mo."
+  },
+  "thrivebase": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.thrivebase.ai/terms-of-service",
+   "evidence": "Official terms: some parts of service offered through subscription plans, charged in advance per billing cycle."
+  },
+  "ticketify": {
+   "pricing": "free",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://ticketify.io/terms",
+   "evidence": "Official terms: 'Ticketify is currently offered as a free service'; one ticket without an account, account adds history/preferences."
+  },
+  "unless": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://unless.com/",
+   "evidence": "Official site: Flex \u20ac0.99 per resolution, first 100 resolutions free, then minimum \u20ac99/month; Fixed \u20ac1,999/month."
+  },
+  "whelp": {
+   "pricing": "freemium",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://whelp.co/",
+   "evidence": "Official site pricing: Free $0/month, Standard $29/seat/month, Advanced $79/seat/month, Premium custom."
+  },
+  "word-wandai": {
+   "pricing": "paid",
+   "status": "verified",
+   "last_verified": "2026-12-30",
+   "source_url": "https://www.wordwandai.com/",
+   "evidence": "Official site: $99/month flat (Professional subscription $99 USD/month), 7-day free trial."
+  }
+ }
+}
