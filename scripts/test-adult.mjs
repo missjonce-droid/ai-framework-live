@@ -23,7 +23,11 @@ const chipCounts = [...page.matchAll(/data-filter="([\w-]+)"[^>]*>[^<]*\((\d+)\)
   .filter(m => m[1] !== 'all').reduce((s, m) => s + Number(m[2]), 0);
 ok(chipCounts === imp.entries.length, `chip counts sum ${chipCounts}`);
 ok(fs.readFileSync('sitemap-pages.xml', 'utf8').includes('https://ai-framework.io/adult/'), 'sitemap');
-ok(!fs.readFileSync('index.html', 'utf8').includes('/adult/'), 'not promoted on homepage');
+const home = fs.readFileSync('index.html', 'utf8');
+ok((home.match(/href="\/adult\//g) || []).length === 1 && home.indexOf('href="/adult/"') > home.indexOf('<footer'), 'only discreet homepage footer link, no hero/nav promotion');
+const dir = fs.readFileSync('directory/index.html', 'utf8');
+ok(dir.includes('<a href="/adult/">Adult / 18+</a>') && dir.includes('<a href="/adult/">Adult / 18+ (101)</a>'), 'directory footer + category links');
+ok(page.includes('/tool/joi-ai/') && page.includes('All (101)'), 'JOI AI listed, 101 total');
 ok(page.includes('id="adult-pass"') && page.includes('$9/month'), 'adult pass section');
 ok(page.includes('not for sale yet') && page.includes('no charge today'), 'honest coming soon');
 ok(page.includes("source:'adult-pass-waitlist'"), 'waitlist source tagged');
