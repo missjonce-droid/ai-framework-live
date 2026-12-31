@@ -33,7 +33,7 @@ for(const e of entries){const o=CATEGORY_OVERRIDES[e.slug];if(o){e.category=o;e.
 // the app bundle live in data/stepthrough-import.json and merge here so a
 // catalog export can never silently erase them. Bundle entries win on slug.
 try{
- const imported=[...(JSON.parse(fs.readFileSync(path.join(root,'data/stepthrough-import.json'),'utf8')).entries||[]),...(JSON.parse(fs.readFileSync(path.join(root,'data/submissions-import.json'),'utf8')).entries||[]),...(JSON.parse(fs.readFileSync(path.join(root,'data/risque-import.json'),'utf8')).entries||[])];
+ const imported=[...(JSON.parse(fs.readFileSync(path.join(root,'data/stepthrough-import.json'),'utf8')).entries||[]),...(JSON.parse(fs.readFileSync(path.join(root,'data/submissions-import.json'),'utf8')).entries||[]),...(JSON.parse(fs.readFileSync(path.join(root,'data/risque-import.json'),'utf8')).entries||[]),...(JSON.parse(fs.readFileSync(path.join(root,'data/editorial-import.json'),'utf8')).entries||[])];
  for(const e of imported){
   if(seen.has(e.slug))continue;
   if(!/^[a-z0-9-]+$/.test(e.slug))throw new Error('Invalid import slug: '+e.slug);

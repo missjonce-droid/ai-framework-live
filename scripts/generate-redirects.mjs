@@ -166,7 +166,7 @@ function main() {
   // Stepthrough import (CC BY 4.0): outbound links for imported tools not
   // in the app bundle; bundle destinations win on slug collision.
   try {
-    const imported = [...(JSON.parse(fs.readFileSync(path.join(rootDir, "data/stepthrough-import.json"), "utf8")).entries || []), ...(JSON.parse(fs.readFileSync(path.join(rootDir, "data/submissions-import.json"), "utf8")).entries || []), ...(JSON.parse(fs.readFileSync(path.join(rootDir, "data/risque-import.json"), "utf8")).entries || [])];
+    const imported = [...(JSON.parse(fs.readFileSync(path.join(rootDir, "data/stepthrough-import.json"), "utf8")).entries || []), ...(JSON.parse(fs.readFileSync(path.join(rootDir, "data/submissions-import.json"), "utf8")).entries || []), ...(JSON.parse(fs.readFileSync(path.join(rootDir, "data/risque-import.json"), "utf8")).entries || []), ...(JSON.parse(fs.readFileSync(path.join(rootDir, "data/editorial-import.json"), "utf8")).entries || [])];
     for (const e of imported) {
       const dest = approvedAffiliateUrl(affiliateLinks[e.slug]) ?? normalizedDestination(e.website_url);
       if (e.slug && dest && !map[e.slug]) map[e.slug] = dest;
