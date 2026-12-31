@@ -29,4 +29,14 @@ ok(page.includes('not for sale yet') && page.includes('no charge today'), 'hones
 ok(page.includes("source:'adult-pass-waitlist'"), 'waitlist source tagged');
 ok(page.includes('af-adult-pass-age'), '18+ confirmation');
 ok(!/buy\.stripe\.com/.test(page), 'no stripe checkout on adult page');
+ok(page.includes('id="adult-advertise"') && page.includes('Adult sponsored slots'), 'rate card section');
+ok(page.includes('$99') && page.includes('Sponsored') && page.includes('Top of one subcategory'), 'sponsored $99 tier');
+ok(page.includes('$49') && page.includes('Featured Adult') && page.includes('Highlighted card'), 'featured $49 tier');
+ok(page.includes('mailto:hello@ai-framework.io?subject=Adult%20Sponsored'), 'sponsored mailto order');
+ok(page.includes('mailto:hello@ai-framework.io?subject=Featured%20Adult'), 'featured mailto order');
+ok(page.includes('direct invoice, crypto, or an adult-friendly payment processor'), 'direct payment methods');
+ok(page.includes('no Stripe checkout for adult placements'), 'no stripe for adult ads');
+ok(page.includes('does not buy a Verified badge') && page.includes('traffic, or sales'), 'no guarantees terms');
+ok(page.includes('Cancel before your start date for a full refund'), 'refund terms');
+ok(page.includes('Renewal is never automatic'), 'no auto renewal');
 console.log(`adult ${n}/${n}`);
