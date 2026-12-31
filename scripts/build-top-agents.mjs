@@ -2,6 +2,8 @@
 // Selection is editorial and deterministic; paid placement never affects
 // inclusion or order. Featured/Sponsored entries are labeled from
 // data/placements.json. Re-run after directory updates: node scripts/build-top-agents.mjs
+// Selection is pinned to data/top-agents.json so pricing/display updates never
+// silently reselect tools; set TOP_AGENTS_RESELECT=1 for a deliberate reselection.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 const dir = JSON.parse(readFileSync('data/directory-index.json', 'utf8'));
@@ -97,6 +99,36 @@ if (total !== 300) { console.error(`Expected 300, got ${total}`); process.exit(1
 // Alphabetical inside groups: shortlist, not a quality ranking.
 groups.forEach(g => g.tools.sort((a, b) => a.name.localeCompare(b.name)));
 
+// Pin the published selection. Directory growth alone must not swap tools in
+// or out during a pricing/display regeneration (that would orphan pricing
+// verification). TOP_AGENTS_RESELECT=1 deliberately reruns selection above.
+let compiledDate = today;
+if (process.env.TOP_AGENTS_RESELECT !== '1' && existsSync('data/top-agents.json')) {
+  const pinned = JSON.parse(readFileSync('data/top-agents.json', 'utf8'));
+  const bySlug = new Map(dir.entries.map(t => [t.slug, t]));
+  if (!Array.isArray(pinned.groups) || pinned.groups.length !== groups.length)
+    throw new Error('Pinned Top 300 selection: expected 10 groups');
+  const pinnedSlugs = pinned.groups.flatMap(g => g.tools || []);
+  if (pinnedSlugs.length !== 300 || new Set(pinnedSlugs).size !== 300)
+    throw new Error('Pinned Top 300 selection: expected 300 unique tools');
+  pinned.groups.forEach((g, i) => {
+    if (g.name !== groups[i].name || !Array.isArray(g.tools) || g.tools.length !== PER)
+      throw new Error(`Pinned Top 300 selection: group ${i + 1} mismatch`);
+    groups[i].tools = g.tools.map(slug => {
+      const tool = bySlug.get(slug);
+      if (!tool) throw new Error(`Pinned Top 300 selection: ${slug} missing from directory`);
+      return tool;
+    });
+  });
+  chosen.clear();
+  pinnedSlugs.forEach(slug => chosen.add(slug));
+  if (pinned.compiled) compiledDate = pinned.compiled;
+}
+const pricingChecked = [...chosen].map(slug => pricingOverlay[slug]).filter(Boolean);
+const pricingVerified = pricingChecked.filter(e => e.status === 'verified').length;
+const pricingUnverifiable = pricingChecked.length - pricingVerified;
+const pricingDate = pricingChecked.map(e => e.last_verified).filter(Boolean).sort().at(-1);
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const priceLabel = p => ({ free: 'Free', freemium: 'Freemium', paid: 'Paid', unknown: 'Pricing not listed' }[p] || 'Pricing not listed');
 const featuredCount = [...chosen].filter(s => badge[s]).length;
@@ -141,7 +173,7 @@ h1{font-size:clamp(34px,8vw,56px);line-height:1.02;margin:10px 0}
 <li><strong>Selection:</strong> grouped by role/task, 30 per group. Within a group we preferred tools whose listing is complete — clear description, tags, and known pricing over “pricing not listed.”</li>
 <li><strong>Not a ranking:</strong> entries are alphabetical inside each group. “Top 300” means shortlisted, not scored 1–300, and inclusion is not an endorsement.</li>
 <li><strong>Paid placement does not buy a spot.</strong> ${featuredCount ? `${featuredCount} entr${featuredCount === 1 ? 'y carries' : 'ies carry'} a ★ Featured badge — that placement is labeled on the card and did not affect selection or order.` : 'No entry on this list currently carries a paid Featured or Sponsored badge.'}</li>
-<li><strong>Checked honesty:</strong> listings were compiled ${today}. We have <em>not</em> run our five Verified checks (owner, price, link, description, support) on all 300 — pricing labels come from directory data and can be stale. Run the free <a href="/checklist/">Check-Before-You-Pay checklist</a> before subscribing to any of them.</li>
+<li><strong>Checked honesty:</strong> selection was compiled ${compiledDate}. Pricing labels were checked against each tool's own site on ${pricingDate}: ${pricingVerified} verified, ${pricingUnverifiable} unverifiable and shown as “pricing not listed.” We have <em>not</em> run our five Verified checks (owner, price, link, description, support) on all 300. Run the free <a href="/checklist/">Check-Before-You-Pay checklist</a> before subscribing to any of them.</li>
 </ul></div>
 
 <h2>Jump to a role</h2>
@@ -153,13 +185,13 @@ ${sections}
 <a class="cta" href="/advertise/?utm_source=top-agents&utm_medium=organic&utm_campaign=top300#claim">Claim your page free</a>
 <a class="cta" href="/guide/?utm_source=top-agents">Get Your AI Tool Found — $49 guide</a>
 <p class="muted">Buying instead? Start with the free <a href="/checklist/">5-check checklist</a> before any agent gets your card.</p></div>
-<p class="muted">List compiled ${today} from AI Framework directory data. Spot an error or a missing agent? <a href="mailto:hello@ai-framework.io">hello@ai-framework.io</a></p>
+<p class="muted">Selection compiled ${compiledDate} from AI Framework directory data; pricing checked ${pricingDate}. Spot an error or a missing agent? <a href="mailto:hello@ai-framework.io">hello@ai-framework.io</a></p>
 </main></body></html>`;
 
 mkdirSync('top-agents', { recursive: true });
 writeFileSync('top-agents/index.html', html);
 writeFileSync('data/top-agents.json', JSON.stringify({
-  compiled: today, total, featuredLabeled: featuredCount,
+  compiled: compiledDate, pricingChecked: pricingDate, pricingVerified, pricingUnverifiable, total, featuredLabeled: featuredCount,
   criteria: 'Automation & Agents category plus agent/automation keyword pool; 30 per role group; completeness preferred (description, tags, known pricing); alphabetical within group; paid placement excluded from selection/order and labeled.',
   groups: groups.map(g => ({ name: g.name, tools: g.tools.map(t => t.slug) })),
 }, null, 1));

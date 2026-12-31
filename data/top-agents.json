@@ -1,5 +1,8 @@
 {
  "compiled": "2026-12-30",
+ "pricingChecked": "2026-12-30",
+ "pricingVerified": 250,
+ "pricingUnverifiable": 50,
  "total": 300,
  "featuredLabeled": 2,
  "criteria": "Automation & Agents category plus agent/automation keyword pool; 30 per role group; completeness preferred (description, tags, known pricing); alphabetical within group; paid placement excluded from selection/order and labeled.",
