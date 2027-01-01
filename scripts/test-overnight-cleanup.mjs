@@ -4,7 +4,7 @@ let p = 0, f = 0;
 const t = (n, c) => { c ? p++ : (f++, console.log('FAIL', n)); };
 const read = (x) => readFileSync(x, 'utf8');
 const dir = JSON.parse(read('data/directory-index.json'));
-t('count source 11989', dir.count === 11989 && dir.entries.length === 11989);
+t('count source 11990', dir.count === 11990 && dir.entries.length === 11990);
 for (const page of ['index.html','directory/index.html','advertise/index.html','receipt/index.html','delete/index.html','find/index.html','terms/index.html','disclosure/index.html','app.html','browse/index.html','top-agents/index.html']) {
   const h = read(page);
   t(`${page} no stale count`, !/11,797|11,976|11,800\+|11,700\+/.test(h));
