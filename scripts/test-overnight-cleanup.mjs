@@ -9,15 +9,15 @@ for (const page of ['index.html','directory/index.html','advertise/index.html','
   const h = read(page);
   t(`${page} no stale count`, !/11,797|11,976|11,800\+|11,700\+/.test(h));
 }
-t('checklist floor', read('checklist/index.html').includes('11,900+'));
+t('checklist floor', read('checklist/index.html').includes('11,800+'));
 t('guide floor', read('guide/index.html').includes('11,900+'));
-t('top-agents builder dynamic count', read('scripts/build-top-agents.mjs').includes('dir.count.toLocaleString'));
+t('top-agents builder dynamic count', read('scripts/build-top-agents.mjs').includes('mainCount.toLocaleString'));
 const terms = read('terms/index.html');
 t('terms numbering', terms.includes('<h2>14. Governing law</h2>') && terms.includes('<h2>15. Changes') && terms.includes('<h2>16. Contact</h2>') && !terms.includes('<h2>14. Changes'));
 const directory = read('directory/index.html');
 t('directory no stale date', !directory.includes('November 1, 2026'));
 t('directory disclosure link', directory.includes('href="/disclosure/"'));
-t('directory adult links', directory.includes('<a href="/adult/">Adult / 18+</a>') && directory.includes('Adult / 18+ (101)'));
+t('directory adult separate', directory.includes('<a href="/adult/">Adult / 18+</a>') && !directory.includes('Adult / 18+ (101)') && directory.includes('Adult / 18+ lives separately'));
 const adult = read('adult/index.html');
 for (const s of ['href="#browse"','href="#adult-advertise"','href="#adult-pass"','href="#disclosure"','id="browse"','id="disclosure"'])
   t(`adult jump ${s}`, adult.includes(s));

@@ -211,7 +211,7 @@ fetch("/api/battle").then(function(r){return r.json()}).then(function(d){
   if(current.length)render();
 }).catch(function(){});
 fetch("/data/directory-index.json").then(function(r){return r.json()}).then(function(d){
-  entries=d.entries||[];
+  entries=(d.entries||[]).filter(function(e){return e.category!=='Adult / 18+'&&(e.categories||[]).indexOf('Adult / 18+')===-1});
   buildTiles();
   var params=new URLSearchParams(location.search), q=params.get("q");
   if(q){$("q").value=q;search(q)}

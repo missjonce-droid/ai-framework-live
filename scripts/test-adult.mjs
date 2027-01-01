@@ -73,5 +73,5 @@ ok(fs.readFileSync('sitemap-pages.xml', 'utf8').includes('https://ai-framework.i
 const home = fs.readFileSync('index.html', 'utf8');
 ok((home.match(/href="\/adult\//g) || []).length === 1 && home.indexOf('href="/adult/"') > home.indexOf('<footer'), 'only discreet homepage footer link, no hero/nav promotion');
 const dir = fs.readFileSync('directory/index.html', 'utf8');
-ok(dir.includes('<a href="/adult/">Adult / 18+</a>') && dir.includes('<a href="/adult/">Adult / 18+ (101)</a>'), 'directory footer + category links');
+ok(dir.includes('<a href="/adult/">Adult / 18+</a>') && !dir.includes('Adult / 18+ (101)'), 'directory footer only, adult separate from main directory');
 console.log(`adult ${n}/${n}`);
