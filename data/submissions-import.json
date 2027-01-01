@@ -1,9 +1,9 @@
 {
  "schemaVersion": 1,
  "source": "Vendor submissions via hello@ai-framework.io",
- "imported": "2026-12-31",
+ "imported": "2027-01-01",
  "note": "Original descriptions. Websites verified live 2026-12-30 and 2026-12-31; pricing from vendor submission/site where stated, unknown otherwise.",
- "count": 20,
+ "count": 21,
  "entries": [
   {
    "slug": "4-0-labs",
@@ -455,6 +455,28 @@
    "website_url": "https://www.cadprops.com/connector/",
    "kind": "tool",
    "path": "/tool/cadprops-connector",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "visageiq",
+   "name": "VisageIQ",
+   "description": "Browser-based facial analysis that measures facial proportions from a photo without uploading it for the free test, with optional paid reports and AI styling previews.",
+   "category": "Entertainment",
+   "categories": [
+    "Entertainment",
+    "Photography"
+   ],
+   "tags": [
+    "face-analysis",
+    "facial-proportions",
+    "photo",
+    "privacy"
+   ],
+   "pricing": "freemium",
+   "website_url": "https://visageiq.com/",
+   "kind": "tool",
+   "path": "/tool/visageiq",
    "affiliate": false,
    "source": "submission"
   }
