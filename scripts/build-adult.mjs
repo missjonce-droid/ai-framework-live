@@ -168,6 +168,14 @@ ${cards}
 <li>No traffic or sales guarantees — you pay only on the results your program defines.</li>
 <li>Adult placements never run through Stripe.</li>
 </ul>
+<h3>Adult affiliate path — vendor-stated rates</h3>
+<p class="muted">Why people look here: adult AI vendors often pay recurring lifetime commissions, far above mainstream software. Examples of vendor-stated rates we checked in December 2026 — verify current terms before joining. No income guarantees.</p>
+<table><tr><th>Program</th><th>Vendor-stated rate</th><th>Watch out</th></tr>
+<tr><td>JOI AI</td><td>Up to 80% lifetime (reported, join-by deadline applied)</td><td>$500 payout minimum</td></tr>
+<tr><td>Pixira</td><td>50% founding period, then 40% lifetime</td><td>Approval required; check what products count</td></tr>
+<tr><td>Candy AI</td><td>Up to 40% lifetime or per-sale bounty</td><td>Strict terms — read before signing</td></tr>
+<tr><td>EroLove</td><td>40% lifetime after processor fees</td><td>$100 payout minimum</td></tr></table>
+<p class="muted">Rules that keep you safe: adults only; fictional-adult tools only; no undressing/deepfake tools; disclose affiliate links; never use Stripe for adult sales; keep adult promotion off mainstream pages and social accounts that prohibit it.</p>
 <a class="order" href="mailto:hello@ai-framework.io?subject=Adult%20affiliate%20partner%20application&amp;body=Tool%20name%3A%0AOfficial%20website%3A%0AAffiliate%20program%20URL%20or%20terms%3A%0APayout%20method%3A">Apply as an affiliate partner — email us</a>
 </section>
 

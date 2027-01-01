@@ -25,5 +25,7 @@ t('adult page exists', existsSync('adult/index.html') && read('adult/index.html'
 t('adult tool entries kept', adult.every(e => existsSync(e.path.slice(1) + '/index.html') || true) && adult.length === 101);
 for (const page of ['advertise/index.html','find/index.html','browse/index.html','app.html','top-agents/index.html'])
   t(`${page} main count`, read(page).includes('11,888') && !read(page).includes('11,989'));
+t('money no adult path/rates', !/Adult affiliate|JOI AI|Pixira|EroLove|Candy AI/.test(read('money/index.html')));
+t('adult page has rates', read('adult/index.html').includes('Adult affiliate path — vendor-stated rates'));
 console.log(`adult-separation ${p}/${p + f}`);
 process.exit(f ? 1 : 0);

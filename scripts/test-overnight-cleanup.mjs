@@ -27,8 +27,10 @@ t('adult builder jump', read('scripts/build-adult.mjs').includes('class="jump"')
 const money = read('money/index.html');
 const hubAt = money.indexOf('id="hub"'), scriptAt = money.indexOf('<script>');
 t('money hub static before script', hubAt > -1 && hubAt < scriptAt);
-for (const s of ['href="#quick-cash"','href="#adult-affiliate"','href="#casino"','href="#disclosure"','id="quick-cash"','id="disclosure"','href="/adult/"','href="/advertise/#claim"'])
+for (const s of ['href="#quick-cash"','href="#casino"','href="#disclosure"','id="quick-cash"','id="disclosure"','href="/advertise/#claim"'])
   t(`money ${s}`, money.includes(s));
+t('money no adult', !/Adult affiliate|JOI AI|Pixira|EroLove/.test(money));
+t('adult rates moved', adult.includes('Adult affiliate path — vendor-stated rates') && adult.includes('JOI AI'));
 t('money disclosure static', money.indexOf('Disclosure — read this first') < scriptAt);
 t('money no casino outbound', !/(stake\.com|betmgm|draftkings|fanduel)/i.test(money));
 const home = read('index.html');
