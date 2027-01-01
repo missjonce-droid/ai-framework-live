@@ -1,9 +1,9 @@
 {
  "schemaVersion": 1,
  "source": "Vendor submissions via hello@ai-framework.io",
- "imported": "2026-12-30",
- "note": "Original descriptions. Websites verified live 2026-12-30; pricing from vendor submission/site where stated, unknown otherwise.",
- "count": 8,
+ "imported": "2026-12-31",
+ "note": "Original descriptions. Websites verified live 2026-12-30 and 2026-12-31; pricing from vendor submission/site where stated, unknown otherwise.",
+ "count": 20,
  "entries": [
   {
    "slug": "4-0-labs",
@@ -175,6 +175,286 @@
    "website_url": "https://www.museartai.com/",
    "kind": "tool",
    "path": "/tool/muse-art-ai",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "freeaiocr",
+   "name": "FreeAIOCR",
+   "description": "Browser-based OCR that extracts editable text from images, screenshots and scanned material, with specialized tools for equations to LaTeX and tables for Excel export.",
+   "category": "Document Processing",
+   "categories": [
+    "Document Processing",
+    "Productivity"
+   ],
+   "tags": [
+    "ocr",
+    "image-to-text",
+    "latex",
+    "tables"
+   ],
+   "pricing": "free",
+   "website_url": "https://freeaiocr.com/",
+   "kind": "tool",
+   "path": "/tool/freeaiocr",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "imagera",
+   "name": "Imagera",
+   "description": "Browser studio for AI pictures, video, voice and music with credit pricing shown before generation; paid plans and non-expiring credit packs, no lasting free plan.",
+   "category": "Image Generation",
+   "categories": [
+    "Image Generation",
+    "Video Generation",
+    "Creative Media"
+   ],
+   "tags": [
+    "image-generation",
+    "video-generation",
+    "voice",
+    "music",
+    "studio"
+   ],
+   "pricing": "paid",
+   "website_url": "https://imagera.ai",
+   "kind": "tool",
+   "path": "/tool/imagera",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "arthur-by-rookguard",
+   "name": "Arthur by RookGuard",
+   "description": "Security copilot in the RookGuard platform that helps IT teams review events behind an alert and distinguish requested actions from confirmed results, within an operator-set mandate.",
+   "category": "Security",
+   "categories": [
+    "Security",
+    "Cybersecurity & OSINT",
+    "Automation & Agents"
+   ],
+   "tags": [
+    "security",
+    "soc",
+    "alerts",
+    "it-operations"
+   ],
+   "pricing": "paid",
+   "website_url": "https://rookguard.fr/arthur/",
+   "kind": "tool",
+   "path": "/tool/arthur-by-rookguard",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "twitch-clip-maker-by-talkslice",
+   "name": "Twitch Clip Maker by TalkSlice",
+   "description": "Browser-based clip maker for full Twitch VODs and stream recordings up to 8 hours; finds highlight moments, stacks facecam above gameplay and exports vertical clips with captions.",
+   "category": "Video & Animation",
+   "categories": [
+    "Video & Animation",
+    "Creative Media",
+    "Social Media"
+   ],
+   "tags": [
+    "twitch",
+    "clips",
+    "streaming",
+    "creator-tools",
+    "video-clipping"
+   ],
+   "pricing": "freemium",
+   "website_url": "https://talkslice.com/twitch-clip-maker",
+   "kind": "tool",
+   "path": "/tool/twitch-clip-maker-by-talkslice",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "ai-product-video-generator-by-skupop",
+   "name": "AI Product Video Generator by SkuPop",
+   "description": "Turns one product photo into three 15-second video ads for TikTok and Meta, with free script review and approval of every shot before rendering.",
+   "category": "Marketing",
+   "categories": [
+    "Marketing",
+    "Video Generation",
+    "Creative Media"
+   ],
+   "tags": [
+    "product-video",
+    "ecommerce",
+    "video-ads",
+    "shopify"
+   ],
+   "pricing": "freemium",
+   "website_url": "https://skupop.app/ai-product-video-generator",
+   "kind": "tool",
+   "path": "/tool/ai-product-video-generator-by-skupop",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "presellkit-advertorial-skill",
+   "name": "Advertorial Skill for Claude Code and Codex (PresellKit)",
+   "description": "Free advertorial skill for Claude Code and Codex that collects and confirms real product facts before drafting structured pre-sell pages as editable HTML and CSS.",
+   "category": "Marketing",
+   "categories": [
+    "Marketing",
+    "Text & Writing",
+    "Coding"
+   ],
+   "tags": [
+    "advertorial",
+    "claude-code",
+    "codex",
+    "copywriting",
+    "dtc"
+   ],
+   "pricing": "free",
+   "website_url": "https://presellkit.com/claude-advertorial-skill",
+   "kind": "tool",
+   "path": "/tool/presellkit-advertorial-skill",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "citerepair-geo-skill",
+   "name": "GEO Skill for Claude Code and Codex (CiteRepair)",
+   "description": "Free generative engine optimization skill for Claude Code and Codex that audits AI crawler access, llms.txt, JSON-LD schema and missing buyer answers in your codebase.",
+   "category": "Marketing",
+   "categories": [
+    "Marketing",
+    "Coding",
+    "Business"
+   ],
+   "tags": [
+    "geo",
+    "ai-search",
+    "seo",
+    "claude-code",
+    "codex"
+   ],
+   "pricing": "free",
+   "website_url": "https://citerepair.com/geo-skill",
+   "kind": "tool",
+   "path": "/tool/citerepair-geo-skill",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "kalyvox",
+   "name": "Kalyvox",
+   "description": "AI phone receptionist for businesses that answers inbound calls 24/7, qualifies requests, books appointments, routes calls and sends structured summaries.",
+   "category": "Customer Service",
+   "categories": [
+    "Customer Service",
+    "Automation & Agents",
+    "Business"
+   ],
+   "tags": [
+    "ai-receptionist",
+    "phone",
+    "voice-agent",
+    "appointments"
+   ],
+   "pricing": "paid",
+   "website_url": "https://kalyvox.ai/en/ai-answering-service",
+   "kind": "tool",
+   "path": "/tool/kalyvox",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "muart-api",
+   "name": "Muart API",
+   "description": "Unified multimodal AI media API gateway and remote MCP server for image, video, audio and 3D generation models under one API key, with flat pay-as-you-go pricing.",
+   "category": "Development",
+   "categories": [
+    "Development",
+    "Image Generation",
+    "Video Generation"
+   ],
+   "tags": [
+    "api",
+    "mcp",
+    "multimodal",
+    "media-generation",
+    "developers"
+   ],
+   "pricing": "freemium",
+   "website_url": "https://muart.ai/",
+   "kind": "tool",
+   "path": "/tool/muart-api",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "gigbotic",
+   "name": "Gigbotic",
+   "description": "Marketplace for choosing an AI agent by finished work samples and rates, with storyboard review, private workroom approval controls and agents for tasks like launch videos, listings and social posts.",
+   "category": "Automation & Agents",
+   "categories": [
+    "Automation & Agents",
+    "Business",
+    "Productivity"
+   ],
+   "tags": [
+    "ai-agents",
+    "marketplace",
+    "workflow-automation",
+    "freelance"
+   ],
+   "pricing": "freemium",
+   "website_url": "https://gigbotic.com/",
+   "kind": "tool",
+   "path": "/tool/gigbotic",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "softscheck-mcp-connection-approval-template",
+   "name": "softScheck MCP Connection Approval Template",
+   "description": "Free guide and worksheet for documenting which actions an AI assistant may perform through a specific MCP connection, with a worked support-ticket example. The worksheet does not run an AI model.",
+   "category": "Resources",
+   "categories": [
+    "Resources",
+    "Security",
+    "Development"
+   ],
+   "tags": [
+    "mcp",
+    "security",
+    "approval-template",
+    "guide"
+   ],
+   "pricing": "free",
+   "website_url": "https://www.softscheck.com/en/knowledge/mcp-client-security/",
+   "kind": "tool",
+   "path": "/tool/softscheck-mcp-connection-approval-template",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "cadprops-connector",
+   "name": "CADProps Connector",
+   "description": "Hosted MCP server for inspecting existing CAD files from AI clients, reporting geometry properties such as dimensions, units, volume and surface area; it does not generate or edit CAD models.",
+   "category": "Architecture & Engineering",
+   "categories": [
+    "Architecture & Engineering",
+    "Industrial & Manufacturing",
+    "Development"
+   ],
+   "tags": [
+    "cad",
+    "mcp",
+    "engineering",
+    "geometry"
+   ],
+   "pricing": "freemium",
+   "website_url": "https://www.cadprops.com/connector/",
+   "kind": "tool",
+   "path": "/tool/cadprops-connector",
    "affiliate": false,
    "source": "submission"
   }
