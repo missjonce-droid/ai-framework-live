@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 const dir = JSON.parse(readFileSync('data/directory-index.json', 'utf8'));
+const mainCount = dir.entries.filter(t => t.category !== 'Adult / 18+').length;
 const placements = JSON.parse(readFileSync('data/placements.json', 'utf8')).placements || [];
 const today = new Date().toISOString().slice(0, 10);
 // Pricing verification overlay (display only; never affects selection/order).
@@ -165,11 +166,11 @@ h1{font-size:clamp(34px,8vw,56px);line-height:1.02;margin:10px 0}
 </style></head><body><main class="wrap">
 <p class="eyebrow"><a href="/" style="text-decoration:none">AI Framework</a> · Top 300 AI Agents</p>
 <h1>Top 300 AI agents. All roles. All tasks.</h1>
-<p class="sub">We indexed ${dir.count.toLocaleString('en-US')} AI tools so you don't have to. This is the agent shortlist: 300 tools across 10 roles, every one linked to its own page. Find it. Check it before you pay. Claim it free.</p>
+<p class="sub">We indexed ${mainCount.toLocaleString('en-US')} AI tools in the main directory (Adult / 18+ lives separately) so you don't have to. This is the agent shortlist: 300 tools across 10 roles, every one linked to its own page. Find it. Check it before you pay. Claim it free.</p>
 
 <div class="box"><h2>How this list was picked — read this first</h2>
 <ul>
-<li><strong>Source:</strong> the AI Framework directory (${dir.count.toLocaleString('en-US')} tools). Pool: every tool in Automation &amp; Agents, plus agent/automation tools in other categories.</li>
+<li><strong>Source:</strong> the AI Framework main directory (${mainCount.toLocaleString('en-US')} tools). Pool: every tool in Automation &amp; Agents, plus agent/automation tools in other categories.</li>
 <li><strong>Selection:</strong> grouped by role/task, 30 per group. Within a group we preferred tools whose listing is complete — clear description, tags, and known pricing over “pricing not listed.”</li>
 <li><strong>Not a ranking:</strong> entries are alphabetical inside each group. “Top 300” means shortlisted, not scored 1–300, and inclusion is not an endorsement.</li>
 <li><strong>Paid placement does not buy a spot.</strong> ${featuredCount ? `${featuredCount} entr${featuredCount === 1 ? 'y carries' : 'ies carry'} a ★ Featured badge — that placement is labeled on the card and did not affect selection or order.` : 'No entry on this list currently carries a paid Featured or Sponsored badge.'}</li>

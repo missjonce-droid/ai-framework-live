@@ -144,7 +144,7 @@
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (data) {
         state.entries = window.FrameworkDirectory.prepare(data);
-        state.categories = (data.categories || []).slice().sort();
+        state.categories = (data.categories || []).filter(function (c) { return c !== 'Adult / 18+'; }).slice().sort();
         var sel = document.getElementById("dirCat");
         state.categories.forEach(function (c) {
           var o = document.createElement("option");

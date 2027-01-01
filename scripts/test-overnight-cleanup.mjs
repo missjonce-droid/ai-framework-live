@@ -9,15 +9,15 @@ for (const page of ['index.html','directory/index.html','advertise/index.html','
   const h = read(page);
   t(`${page} no stale count`, !/11,797|11,976|11,800\+|11,700\+/.test(h));
 }
-t('checklist floor', read('checklist/index.html').includes('11,900+'));
+t('checklist floor', read('checklist/index.html').includes('11,800+'));
 t('guide floor', read('guide/index.html').includes('11,900+'));
-t('top-agents builder dynamic count', read('scripts/build-top-agents.mjs').includes('dir.count.toLocaleString'));
+t('top-agents builder dynamic count', read('scripts/build-top-agents.mjs').includes('mainCount.toLocaleString'));
 const terms = read('terms/index.html');
 t('terms numbering', terms.includes('<h2>14. Governing law</h2>') && terms.includes('<h2>15. Changes') && terms.includes('<h2>16. Contact</h2>') && !terms.includes('<h2>14. Changes'));
 const directory = read('directory/index.html');
 t('directory no stale date', !directory.includes('November 1, 2026'));
 t('directory disclosure link', directory.includes('href="/disclosure/"'));
-t('directory adult links', directory.includes('<a href="/adult/">Adult / 18+</a>') && directory.includes('Adult / 18+ (101)'));
+t('directory adult separate', directory.includes('<a href="/adult/">Adult / 18+</a>') && !directory.includes('Adult / 18+ (101)') && directory.includes('Adult / 18+ lives separately'));
 const adult = read('adult/index.html');
 for (const s of ['href="#browse"','href="#adult-advertise"','href="#adult-pass"','href="#disclosure"','id="browse"','id="disclosure"'])
   t(`adult jump ${s}`, adult.includes(s));
@@ -27,8 +27,10 @@ t('adult builder jump', read('scripts/build-adult.mjs').includes('class="jump"')
 const money = read('money/index.html');
 const hubAt = money.indexOf('id="hub"'), scriptAt = money.indexOf('<script>');
 t('money hub static before script', hubAt > -1 && hubAt < scriptAt);
-for (const s of ['href="#quick-cash"','href="#adult-affiliate"','href="#casino"','href="#disclosure"','id="quick-cash"','id="disclosure"','href="/adult/"','href="/advertise/#claim"'])
+for (const s of ['href="#quick-cash"','href="#casino"','href="#disclosure"','id="quick-cash"','id="disclosure"','href="/advertise/#claim"'])
   t(`money ${s}`, money.includes(s));
+t('money no adult', !/Adult affiliate|JOI AI|Pixira|EroLove/.test(money));
+t('adult rates moved', adult.includes('Adult affiliate path — vendor-stated rates') && adult.includes('JOI AI'));
 t('money disclosure static', money.indexOf('Disclosure — read this first') < scriptAt);
 t('money no casino outbound', !/(stake\.com|betmgm|draftkings|fanduel)/i.test(money));
 const home = read('index.html');
