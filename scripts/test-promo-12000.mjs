@@ -5,12 +5,12 @@ const read=x=>readFileSync(x,'utf8');
 const dir=JSON.parse(read('data/directory-index.json'));
 const adult=dir.entries.filter(e=>e.category==='Adult / 18+').length;
 const main=dir.entries.length-adult;
-t('main 11889 adult 101', main===11889 && adult===101);
-t('111 to go math', 12000-main===111);
+t('main 11892 adult 101', main===11892 && adult===101);
+t('108 to go math', 12000-main===108);
 for (const page of ['index.html','advertise/index.html']) {
   const s=read(page);
-  t(page+' headline', s.includes('111 TO GO') && s.includes('Listing #12,000 gets Featured free for 30 days.'));
-  t(page+' main only adult excluded', s.includes('11,889') && /Adult \/ 18\+.*(separate|excluded)/.test(s));
+  t(page+' headline', s.includes('108 TO GO') && s.includes('Listing #12,000 gets Featured free for 30 days.'));
+  t(page+' main only adult excluded', s.includes('11,892') && /Adult \/ 18\+.*(separate|excluded)/.test(s));
   t(page+' no guarantee', s.includes('no Verified') || s.includes('No Verified'));
   t(page+' no auto-renewal', s.includes('no auto-renewal') || s.includes('No auto-renewal'));
   t(page+' CTA claim', s.includes('/advertise/#claim') || s.includes('href="#claim"'));

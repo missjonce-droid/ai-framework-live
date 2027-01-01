@@ -3,7 +3,7 @@
  "source": "Vendor submissions via hello@ai-framework.io",
  "imported": "2027-01-01",
  "note": "Original descriptions. Websites verified live 2026-12-30 and 2026-12-31; pricing from vendor submission/site where stated, unknown otherwise.",
- "count": 21,
+ "count": 24,
  "entries": [
   {
    "slug": "4-0-labs",
@@ -477,6 +477,69 @@
    "website_url": "https://visageiq.com/",
    "kind": "tool",
    "path": "/tool/visageiq",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "drento",
+   "name": "Drento",
+   "description": "AI interior design tool that generates room redesign concepts from a photo, with a free first design and paid plans for more generations.",
+   "category": "Design",
+   "categories": [
+    "Design",
+    "Image & Design"
+   ],
+   "tags": [
+    "interior-design",
+    "room-design",
+    "home"
+   ],
+   "pricing": "freemium",
+   "website_url": "https://drento.app/",
+   "kind": "tool",
+   "path": "/tool/drento",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "freejobprep",
+   "name": "FreeJobPrep",
+   "description": "AI job-interview practice with free daily sessions across multiple job categories and languages, plus an optional short-term pass for more practice.",
+   "category": "Education",
+   "categories": [
+    "Education",
+    "Money & Careers"
+   ],
+   "tags": [
+    "interview-practice",
+    "careers",
+    "job-search"
+   ],
+   "pricing": "freemium",
+   "website_url": "https://freejobprep.com/",
+   "kind": "tool",
+   "path": "/tool/freejobprep",
+   "affiliate": false,
+   "source": "submission"
+  },
+  {
+   "slug": "lora-pro",
+   "name": "Lora Pro",
+   "description": "AI image and video generation service with starter tokens via Telegram and paid token top-ups for additional generations.",
+   "category": "Image Generation",
+   "categories": [
+    "Image Generation",
+    "Video Generation"
+   ],
+   "tags": [
+    "image-generation",
+    "video-generation",
+    "telegram"
+   ],
+   "pricing": "freemium",
+   "website_url": "https://lora.pro/",
+   "kind": "tool",
+   "path": "/tool/lora-pro",
    "affiliate": false,
    "source": "submission"
   }
