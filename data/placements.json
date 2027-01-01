@@ -32,6 +32,7 @@
     {"slug": "orima", "kind": "featured", "starts_at": "2026-12-15", "expires_at": "2027-01-14", "source": "comp", "claimed": false},
     {"slug": "fluxwriter", "kind": "featured", "starts_at": "2026-12-15", "expires_at": "2027-01-14", "source": "comp", "claimed": true},
     {"slug": "crawlcheck", "kind": "claim", "claimed": true},
-    {"slug": "shirtiya", "kind": "claim", "claimed": true}
+    {"slug": "shirtiya", "kind": "claim", "claimed": true},
+    {"slug": "noviaro", "kind": "claim", "claimed": true}
   ]
 }
