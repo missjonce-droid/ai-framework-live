@@ -48,5 +48,5 @@ ok('placements.json has exactly the 6 comps', comps.length === 6 && comps.every(
 ok('all placement slugs exist in directory', real.every((p) => slugs.has(p.slug)));
 ok('all 6 badges show on 2026-12-29', comps.every((p) => badgeFor(real, p.slug, 'featured', TODAY)));
 ok('all 6 badges drop on 2027-01-15', comps.every((p) => !badgeFor(real, p.slug, 'featured', '2027-01-15')));
-ok('nobody verified; fluxwriter+crawlcheck+shirtiya claimed in real data', real.every((p) => !badgeFor(real, p.slug, 'verified', TODAY)) && real.filter((p) => isClaimed(real, p.slug)).map((p) => p.slug).join() === 'fluxwriter,crawlcheck,shirtiya');
+ok('nobody verified; fluxwriter+crawlcheck+shirtiya+noviaro claimed in real data', real.every((p) => !badgeFor(real, p.slug, 'verified', TODAY)) && real.filter((p) => isClaimed(real, p.slug)).map((p) => p.slug).join() === 'fluxwriter,crawlcheck,shirtiya,noviaro');
 console.log(`\nAll ${n} placement tests passed`);
